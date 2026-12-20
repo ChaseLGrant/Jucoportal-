@@ -1,51 +1,48 @@
-import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/db";
 import { getSession } from "@/lib/auth";
-import { TRANSFER_STATUSES, VERIFICATION_LEVELS } from "@/lib/constants";
+import { json, bad, str, optStr } from "@/lib/http";
+
+export const dynamic = "force-dynamic";
 
 export async function POST(req: Request) {
-  const session = await getSession();
-  if (!session || session.role !== "ADMIN") {
-    return NextResponse.json({ error: "Admin only." }, { status: 403 });
-  }
-
-  const { entity, id, action, value } = await req.json();
-
-  try {
-    if (entity === "athlete") {
-      if (action === "verify" && (VERIFICATION_LEVELS as readonly string[]).includes(value)) {
-        await prisma.athlete.update({ where: { id }, data: { verification: value } });
-      } else if (action === "status" && (TRANSFER_STATUSES as readonly string[]).includes(value)) {
-        await prisma.athlete.update({ where: { id }, data: { transferStatus: value } });
-      } else if (action === "approve") {
-        await prisma.athlete.update({ where: { id }, data: { approved: value !== false } });
-      } else if (action === "publish") {
-        await prisma.athlete.update({ where: { id }, data: { published: value !== false } });
-      } else if (action === "delete") {
-        await prisma.athlete.delete({ where: { id } });
-      } else {
-        return NextResponse.json({ error: "Unknown action." }, { status: 400 });
-      }
-    } else if (entity === "coach") {
-      if (action === "verify") {
-        await prisma.coach.update({ where: { id }, data: { verified: value !== false } });
-      }
-    } else if (entity === "report") {
-      if (action === "resolve") {
-        await prisma.report.update({ where: { id }, data: { status: "resolved" } });
-      } else if (action === "delete") {
-        await prisma.report.delete({ where: { id } });
-      }
-    } else if (entity === "sport") {
-      if (action === "active") {
-        await prisma.sport.update({ where: { id }, data: { active: value !== false } });
-      }
-    } else {
-      return NextResponse.json({ error: "Unknown entity." }, { status: 400 });
+  const s = await getSession();
+  if (s?.role !== "ADMIN") return bad("Admins only.", 403);
+  const b = await req.json().catch(() => ({}));
+  const id = str(b.id, 40);
+  switch (b.action) {
+    case "player.publish": {
+      const p = await prisma.player.update({ where: { id }, data: { published: !!b.value } });
+      revalidatePath(`/players/${p.slug}`); revalidatePath("/"); return json({ ok: true });
     }
-    return NextResponse.json({ ok: true });
-  } catch (e) {
-    console.error(e);
-    return NextResponse.json({ error: "Action failed." }, { status: 500 });
+    case "player.feature": {
+      const p = await prisma.player.update({ where: { id }, data: { featured: !!b.value } });
+      revalidatePath(`/players/${p.slug}`); revalidatePath("/"); return json({ ok: true });
+    }
+    case "player.delete": {
+      const p = await prisma.player.findUnique({ where: { id } });
+      if (!p) return bad("Not found", 404);
+      if (p.userId) await prisma.user.delete({ where: { id: p.userId } }); else await prisma.player.delete({ where: { id } });
+      revalidatePath("/"); return json({ ok: true });
+    }
+    case "coach.verify": {
+      await prisma.coachProfile.update({ where: { id }, data: { verified: !!b.value } }); return json({ ok: true });
+    }
+    case "user.delete": {
+      if (id === s.uid) return bad("You can't delete your own account here.");
+      await prisma.user.delete({ where: { id } }); return json({ ok: true });
+    }
+    case "program.update": {
+      const f = b.fields || {};
+      const data: Record<string, unknown> = {};
+      for (const k of ["headCoachName", "headCoachTitle", "headCoachEmail", "headCoachPhone", "athleticsPhone", "coachSourceUrl", "athleticsUrl"]) if (k in f) data[k] = optStr(f[k], 300);
+      data.coachCheckedAt = new Date();
+      const p = await prisma.program.update({ where: { id }, data });
+      revalidatePath(`/programs/${p.slug}`); revalidatePath("/programs"); return json({ ok: true });
+    }
+    case "correction.resolve": {
+      await prisma.correction.update({ where: { id }, data: { resolved: true } }); return json({ ok: true });
+    }
+    default: return bad("Unknown action");
   }
 }

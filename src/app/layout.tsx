@@ -1,51 +1,41 @@
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Fraunces, Inter_Tight, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { getSession } from "@/lib/auth";
+import { JsonLd } from "@/components/json-ld";
+import { SITE } from "@/lib/site";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-});
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const serif = Fraunces({ subsets: ["latin"], variable: "--f-serif", axes: ["opsz", "SOFT"], style: ["normal", "italic"], display: "swap" });
+const sans = Inter_Tight({ subsets: ["latin"], variable: "--f-sans", display: "swap" });
+const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--f-mono", display: "swap" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: {
-    default: "The JUCO Portal — The National Database for Junior College Athletes",
-    template: "%s | The JUCO Portal",
-  },
-  description:
-    "The free national database connecting junior-college athletes with four-year programs. Search available JUCO athletes by sport, position, academics, performance and transfer status.",
-  keywords: [
-    "JUCO", "junior college athletes", "JUCO transfers", "college recruiting",
-    "JUCO baseball", "JUCO basketball", "JUCO soccer", "transfer portal",
-  ],
-  openGraph: {
-    title: "The JUCO Portal",
-    description: "Every JUCO athlete. One database. Completely free.",
-    type: "website",
-    url: siteUrl,
-    siteName: "The JUCO Portal",
-  },
-  twitter: { card: "summary_large_image", title: "The JUCO Portal" },
+  metadataBase: new URL(SITE.url),
+  title: { default: `${SITE.name}: JUCO baseball players & coach contacts`, template: `%s | ${SITE.name}` },
+  description: SITE.description,
+  applicationName: SITE.name,
+  alternates: { canonical: "/" },
+  openGraph: { type: "website", siteName: SITE.name, url: SITE.url, locale: "en_US" },
+  twitter: { card: "summary_large_image", site: SITE.x },
+  verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
+  icons: { icon: "/icon.svg" },
+  formatDetection: { telephone: false },
 };
+export const viewport: Viewport = { themeColor: "#F3EFE6", width: "device-width", initialScale: 1 };
 
-export default async function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  const session = await getSession();
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={inter.variable}>
-      <body className="min-h-screen flex flex-col antialiased">
-        <SiteHeader session={session} />
-        <main className="flex-1">{children}</main>
+    <html lang="en" className={`${serif.variable} ${sans.variable} ${mono.variable}`}>
+      <body className="min-h-screen">
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded focus:bg-ink focus:px-3 focus:py-2 focus:text-paper">Skip to content</a>
+        <JsonLd data={[
+          { "@context": "https://schema.org", "@type": "Organization", "@id": SITE.url + "/#org", name: SITE.name, url: SITE.url, logo: SITE.url + "/icon.svg", description: SITE.description },
+          { "@context": "https://schema.org", "@type": "WebSite", "@id": SITE.url + "/#website", name: SITE.name, url: SITE.url, publisher: { "@id": SITE.url + "/#org" },
+            potentialAction: { "@type": "SearchAction", target: { "@type": "EntryPoint", urlTemplate: SITE.url + "/players?q={search_term_string}" }, "query-input": "required name=search_term_string" } },
+        ]} />
+        <SiteHeader />
+        <main id="main">{children}</main>
         <SiteFooter />
       </body>
     </html>
