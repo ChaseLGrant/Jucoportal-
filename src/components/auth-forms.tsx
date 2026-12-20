@@ -33,7 +33,7 @@ export function LoginForm({ next }: { next?: string }) {
     <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); submit("/api/auth/login", { email, password }, next); }}>
       <F label="Email"><input className="input" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} /></F>
       <F label="Password"><input className="input" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} /></F>
-      {err && <p role="alert" className="rounded-lg bg-clay-soft px-3 py-2 text-sm text-clay">{err}</p>}
+      {err && <p role="alert" className="rounded-lg bg-alert-soft px-3 py-2 text-sm text-alert">{err}</p>}
       <button className="btn-ink w-full" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
       <p className="text-center text-sm text-ink-3">New here? <Link href="/join" className="link">Create a free account</Link></p>
     </form>
@@ -78,8 +78,8 @@ export function PlayerSignup({ initialSchool, initialSport }: { initialSchool?: 
         <F label="Email"><input className="input" type="email" required autoComplete="email" value={f.email} onChange={set("email")} /></F>
         <F label="Password" hint="8+ characters"><input className="input" type="password" required minLength={8} autoComplete="new-password" value={f.password} onChange={set("password")} /></F>
       </div>
-      {err && <p role="alert" className="rounded-lg bg-clay-soft px-3 py-2 text-sm text-clay">{err}</p>}
-      <button className="btn-clay w-full" disabled={busy || !f.position || !f.sport}>{busy ? "Creating your profile…" : "Create my profile"}</button>
+      {err && <p role="alert" className="rounded-lg bg-alert-soft px-3 py-2 text-sm text-alert">{err}</p>}
+      <button className="btn-gold w-full" disabled={busy || !f.position || !f.sport}>{busy ? "Creating your profile…" : "Create my profile"}</button>
       <p className="text-center text-[12.5px] text-ink-3">Free, forever. Your email and phone are only shown to signed-in college coaches. By joining you agree to the <Link href="/about#terms" className="link">terms</Link>.</p>
     </form>
   );
@@ -105,7 +105,7 @@ export function CoachSignup({ next }: { next?: string }) {
         <F label="Work email" hint="Your .edu email gets you verified faster."><input className="input" type="email" required autoComplete="email" value={f.email} onChange={set("email")} /></F>
         <F label="Password" hint="8+ characters"><input className="input" type="password" required minLength={8} autoComplete="new-password" value={f.password} onChange={set("password")} /></F>
       </div>
-      {err && <p role="alert" className="rounded-lg bg-clay-soft px-3 py-2 text-sm text-clay">{err}</p>}
+      {err && <p role="alert" className="rounded-lg bg-alert-soft px-3 py-2 text-sm text-alert">{err}</p>}
       <button className="btn-ink w-full" disabled={busy}>{busy ? "Setting up your board…" : "Create free coach account"}</button>
     </form>
   );

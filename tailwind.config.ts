@@ -5,11 +5,14 @@ export default {
   theme: {
     extend: {
       colors: {
-        paper: { DEFAULT: "#F3EFE6", 2: "#EAE4D6", 3: "#E0D8C6" },
-        ink: { DEFAULT: "#15140F", 2: "#3A372E", 3: "#6B6658", 4: "#9A9484" },
-        field: { DEFAULT: "#123B2C", 2: "#1B4D3A", 3: "#2C6B52" },
-        clay: { DEFAULT: "#B4461C", 2: "#C9572A", soft: "#F1DCCF" },
-        line: "#D6CDB9",
+        // JUCO Portal brand: deep navy primary, metallic gold accent (from the official logo).
+        paper: { DEFAULT: "#F6F5F1", 2: "#ECEAE3", 3: "#E2DFD6" },
+        ink: { DEFAULT: "#0E1626", 2: "#2F3A4E", 3: "#5E6779", 4: "#8F96A3" },
+        field: { DEFAULT: "#0B1A33", 2: "#13284A", 3: "#1F3A66" },
+        // gold: fills, borders and large display type only; gold-ink is the text-safe gold on light backgrounds.
+        gold: { DEFAULT: "#C9971F", 2: "#D9A92E", light: "#F5D36B", soft: "#F8EDCF", ink: "#86620F" },
+        alert: { DEFAULT: "#B4461C", soft: "#F6E1D6" },
+        line: "#D9D5CA",
       },
       fontFamily: {
         serif: ["var(--f-serif)", "Georgia", "serif"],

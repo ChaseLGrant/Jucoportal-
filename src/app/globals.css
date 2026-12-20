@@ -5,8 +5,8 @@
 @layer base {
   html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
   body { @apply bg-paper text-ink font-sans; font-feature-settings: "ss01", "cv11"; }
-  ::selection { background: #123B2C; color: #F3EFE6; }
-  :focus-visible { outline: 2px solid #B4461C; outline-offset: 2px; }
+  ::selection { background: #0B1A33; color: #F5D36B; }
+  :focus-visible { outline: 2px solid #86620F; outline-offset: 2px; }
   input, select, textarea { font: inherit; }
 }
 
@@ -18,13 +18,13 @@
   .num { font-variant-numeric: tabular-nums; @apply font-mono; }
   .h-display { @apply font-serif font-normal leading-[0.97]; letter-spacing: -0.022em; font-variation-settings: "opsz" 144, "SOFT" 0; word-spacing: 0.04em; }
   .btn { @apply inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-[15px] font-medium transition-colors duration-150 disabled:opacity-50; }
-  .btn-ink { @apply btn bg-ink text-paper hover:bg-field; }
-  .btn-clay { @apply btn bg-clay text-paper hover:bg-clay-2; }
-  .btn-line { @apply btn border border-ink/80 text-ink hover:bg-ink hover:text-paper; }
+  .btn-ink { @apply btn bg-field text-paper hover:bg-field-3; }
+  .btn-gold { @apply btn bg-gold font-semibold text-field hover:bg-gold-2; }
+  .btn-line { @apply btn border border-field/80 text-field hover:bg-field hover:text-paper; }
   .btn-sm { @apply h-9 px-4 text-sm; }
   .field-label { @apply mb-1.5 block font-mono text-[11px] uppercase tracking-[0.12em] text-ink-3; }
-  .input { @apply h-11 w-full rounded-lg border border-line bg-[#FBF9F4] px-3.5 text-[15px] text-ink placeholder:text-ink-4 outline-none transition focus:border-ink focus:bg-white; }
-  .chip { @apply inline-flex items-center gap-1 rounded-full border border-line bg-[#FBF9F4] px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-wider text-ink-2; }
-  .card { @apply rounded-2xl border border-line bg-[#FBF9F4]; }
-  .link { @apply underline decoration-ink/30 underline-offset-4 hover:decoration-clay; }
+  .input { @apply h-11 w-full rounded-lg border border-line bg-white px-3.5 text-[15px] text-ink placeholder:text-ink-4 outline-none transition focus:border-field focus:bg-white; }
+  .chip { @apply inline-flex items-center gap-1 rounded-full border border-line bg-white px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-wider text-ink-2; }
+  .card { @apply rounded-2xl border border-line bg-white; }
+  .link { @apply underline decoration-ink/30 underline-offset-4 hover:decoration-gold; }
 }

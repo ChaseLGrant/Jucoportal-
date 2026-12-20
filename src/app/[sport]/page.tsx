@@ -53,7 +53,7 @@ export default async function SportHub({ params }: { params: P }) {
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link href={`/players?sport=${s}`} className="btn-ink">Search {sport.noun} {sport.athlete}s</Link>
-                <Link href={`/join/player?sport=${s}`} className="btn-clay">List yourself free</Link>
+                <Link href={`/join/player?sport=${s}`} className="btn-gold">List yourself free</Link>
               </div>
             </div>
             <aside className="grid grid-cols-3 gap-4 md:flex md:flex-col md:justify-end md:gap-6 md:border-l md:border-line md:pl-10">

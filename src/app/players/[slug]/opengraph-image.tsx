@@ -31,7 +31,7 @@ export default async function OG({ params }: { params: Promise<{ slug: string }>
           ) : (
             <span style={{ fontFamily: "Fraunces", fontStyle: "italic", fontSize: 220, color: C.paper }}>{p.firstName[0]}{p.lastName[0]}</span>
           )}
-          <div style={{ position: "absolute", left: 28, top: 28, display: "flex", background: C.ink, color: C.paper, fontFamily: "Plex", fontSize: 30, padding: "8px 16px", borderRadius: 8 }}>{p.primaryPosition}</div>
+          <div style={{ position: "absolute", left: 28, top: 28, display: "flex", background: C.gold, color: C.field, fontFamily: "Plex", fontSize: 30, padding: "8px 16px", borderRadius: 8 }}>{p.primaryPosition}</div>
         </div>
         <div style={{ flex: 1, display: "flex", flexDirection: "column", padding: "44px 52px" }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
@@ -53,7 +53,7 @@ export default async function OG({ params }: { params: Promise<{ slug: string }>
               </div>
             ))}
           </div>
-          <span style={{ marginTop: 16, fontSize: 20, color: C.ink3 }}>Stats, video &amp; the coach&rsquo;s direct line on The JUCO Portal</span>
+          <span style={{ marginTop: 16, fontSize: 20, color: C.ink3 }}>Stats, video &amp; the coach&rsquo;s direct line on JUCO Portal</span>
         </div>
       </div>
     ),

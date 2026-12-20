@@ -7,10 +7,10 @@ export default function Join() {
       <p className="eyebrow">Join free</p>
       <h1 className="h-display mt-3 text-5xl md:text-7xl">Which side of the call <span className="italic">are you on?</span></h1>
       <div className="mt-12 grid gap-5 md:grid-cols-2">
-        <Link href="/join/player" className="group rounded-3xl bg-clay p-8 text-paper transition hover:bg-clay-2 md:p-10">
-          <p className="eyebrow !text-paper/70">JUCO athlete · any sport</p>
+        <Link href="/join/player" className="group rounded-3xl bg-gold p-8 text-field transition hover:bg-gold-2 md:p-10">
+          <p className="eyebrow !text-field/75">JUCO athlete · any sport</p>
           <p className="h-display mt-6 text-5xl">Get on the board.</p>
-          <p className="mt-4 max-w-sm text-paper/85">Two minutes to list. Add stats, video and grades later. Coaches see your profile and your coach&rsquo;s line.</p>
+          <p className="mt-4 max-w-sm text-field/90">Two minutes to list. Add stats, video and grades later. Coaches see your profile and your coach&rsquo;s line.</p>
           <span className="mt-10 inline-block font-mono text-sm uppercase tracking-wider">Create my profile →</span>
         </Link>
         <Link href="/join/coach" className="group rounded-3xl bg-field p-8 text-paper transition hover:bg-field-2 md:p-10">

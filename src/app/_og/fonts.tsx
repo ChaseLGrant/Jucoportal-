@@ -1,4 +1,5 @@
 import { readFile } from "node:fs/promises";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const dir = join(process.cwd(), "src/app/_og");
@@ -12,15 +13,19 @@ export function ogFonts() {
   ]);
   return cache;
 }
-export const C = { paper: "#F3EFE6", paper2: "#EAE4D6", ink: "#15140F", ink3: "#6B6658", field: "#123B2C", clay: "#B4461C", line: "#D6CDB9" };
+// JUCO Portal brand: navy + gold from the official logo.
+export const C = { paper: "#F6F5F1", paper2: "#ECEAE3", ink: "#0E1626", ink3: "#5E6779", field: "#0B1A33", clay: "#86620F", gold: "#C9971F", goldLight: "#F5D36B", line: "#D9D5CA" };
 
+const MARK = "data:image/png;base64," + readFileSync(join(dir, "mark.png")).toString("base64");
+const LOGO_LIGHT = "data:image/png;base64," + readFileSync(join(dir, "logo-light.png")).toString("base64");
+
+/** The JUCO Portal "J" app mark (navy tile, gold J). */
 export function MarkOG({ size = 44 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 32 32">
-      <rect x="1" y="1" width="30" height="30" rx="7" fill="#123B2C" />
-      <path d="M16 7.5 24.5 16 16 24.5 7.5 16Z" fill="none" stroke="#F3EFE6" strokeWidth="1.8" />
-      <rect x="14.4" y="22.9" width="3.2" height="3.2" transform="rotate(45 16 24.5)" fill="#B4461C" />
-      <circle cx="16" cy="16" r="1.6" fill="#F3EFE6" />
-    </svg>
-  );
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={MARK} width={size} height={size} alt="" />;
+}
+/** The full logo with white lettering, for navy backgrounds. 480x250 source. */
+export function LogoLightOG({ height = 80 }: { height?: number }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={LOGO_LIGHT} width={Math.round((480 / 250) * height)} height={height} alt="" />;
 }

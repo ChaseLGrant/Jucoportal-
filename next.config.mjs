@@ -3,7 +3,7 @@ const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   eslint: { ignoreDuringBuilds: true },
-  outputFileTracingIncludes: { "/**": ["./src/app/_og/*.ttf"] },
+  outputFileTracingIncludes: { "/**": ["./src/app/_og/*.ttf", "./src/app/_og/*.png"] },
   async redirects() {
     // Pre-multi-sport URLs were baseball-only.
     return [
