@@ -1,32 +1,25 @@
-import Link from "next/link";
-import { cn } from "@/lib/utils";
+export function Mark({ size = 28, className = "", light = false }: { size?: number; className?: string; light?: boolean }) {
+  // A baseball diamond seen from above: home plate at the bottom, the base path drawn as a single stroke.
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" className={className} aria-hidden>
+      <rect x="1" y="1" width="30" height="30" rx="7" fill={light ? "#F3EFE6" : "#123B2C"} />
+      <path d="M16 7.5 24.5 16 16 24.5 7.5 16Z" fill="none" stroke={light ? "#123B2C" : "#F3EFE6"} strokeWidth="1.8" />
+      <rect x="14.4" y="22.9" width="3.2" height="3.2" transform="rotate(45 16 24.5)" fill="#B4461C" />
+      <circle cx="16" cy="16" r="1.6" fill={light ? "#123B2C" : "#F3EFE6"} />
+    </svg>
+  );
+}
 
-export function Logo({
-  className,
-  mark = true,
-  href = "/",
-}: {
-  className?: string;
-  mark?: boolean;
-  href?: string | null;
-}) {
-  const content = (
-    <span className={cn("inline-flex items-center gap-2.5 select-none", className)}>
-      {mark && (
-        <span className="relative grid h-8 w-8 place-items-center rounded-lg bg-ink-900 shadow-sm">
-          <span className="absolute inset-x-1.5 top-1.5 h-[3px] rounded-full bg-accent" />
-          <span className="font-display text-[15px] font-black leading-none text-white">JP</span>
+export function Wordmark({ light = false }: { light?: boolean }) {
+  return (
+    <span className="inline-flex items-center gap-2.5">
+      <Mark light={light} />
+      <span className={`leading-none ${light ? "text-paper" : "text-ink"}`}>
+        <span className="block font-mono text-[9px] uppercase tracking-[0.28em] opacity-70">The</span>
+        <span className="block font-serif text-[21px] tracking-[-0.02em]">
+          JUCO <em className="italic">Portal</em>
         </span>
-      )}
-      <span className="font-display text-[17px] font-extrabold uppercase leading-none tracking-[0.02em] text-ink-900">
-        The<span className="text-accent"> JUCO </span>Portal
       </span>
     </span>
-  );
-  if (href === null) return content;
-  return (
-    <Link href={href} aria-label="The JUCO Portal home">
-      {content}
-    </Link>
   );
 }

@@ -1,124 +1,67 @@
 "use client";
-
-import { useState } from "react";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { Logo } from "./logo";
-import { cn } from "@/lib/utils";
-import type { SessionPayload } from "@/lib/auth";
+import { Wordmark } from "./logo";
+import { CORE_SPORTS } from "@/lib/sports";
+
+type Me = { name: string; role: "PLAYER" | "COACH" | "ADMIN" } | null;
 
 const NAV = [
-  { href: "/search", label: "Search Players" },
-  { href: "/list-athlete", label: "List an Athlete" },
-  { href: "/upload-roster", label: "Upload Roster" },
+  { href: "/players", label: "Athletes" },
+  { href: "/sports", label: "Sports" },
+  { href: "/programs", label: "JUCO Programs" },
+  { href: "/for-coaches", label: "For Coaches" },
 ];
+const QUICK = CORE_SPORTS.map((s) => ({ href: `/${s.slug}`, label: s.name }));
 
-export function SiteHeader({ session }: { session: SessionPayload | null }) {
+export function SiteHeader() {
+  const [me, setMe] = useState<Me | undefined>(undefined);
   const [open, setOpen] = useState(false);
-  const pathname = usePathname();
-
-  const dashHref =
-    session?.role === "ADMIN"
-      ? "/admin"
-      : session?.role === "COACH"
-      ? "/dashboard/coach"
-      : "/dashboard/athlete";
-
+  const path = usePathname();
+  useEffect(() => {
+    fetch("/api/me", { cache: "no-store" }).then((r) => r.json()).then((d) => setMe(d.user)).catch(() => setMe(null));
+  }, [path]);
+  useEffect(() => setOpen(false), [path]);
+  const dash = me?.role === "ADMIN" ? "/admin" : "/dashboard";
   return (
-    <header className="sticky top-0 z-50 border-b border-chalk-200 bg-white/85 backdrop-blur-md">
-      <div className="container-wide flex h-16 items-center justify-between gap-4">
-        <Logo />
-
-        <nav className="hidden items-center gap-1 md:flex">
-          {NAV.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={cn(
-                "rounded-lg px-3 py-2 text-sm font-semibold text-ink-700 transition-colors hover:bg-chalk-100 hover:text-ink-900",
-                pathname === item.href && "text-ink-900"
-              )}
-            >
-              {item.label}
+    <header className="sticky top-0 z-40 border-b border-line bg-paper/92 backdrop-blur supports-[backdrop-filter]:bg-paper/80">
+      <div className="wrap flex h-16 items-center justify-between gap-6">
+        <Link href="/" aria-label="The JUCO Portal home"><Wordmark /></Link>
+        <nav className="hidden items-center gap-7 md:flex">
+          {NAV.map((n) => (
+            <Link key={n.href} href={n.href}
+              className={`text-[14px] ${path?.startsWith(n.href) || (n.href === "/sports" && QUICK.some((q) => path?.startsWith(q.href))) ? "text-ink" : "text-ink-3 hover:text-ink"}`}>
+              {n.label}
             </Link>
           ))}
         </nav>
-
-        <div className="hidden items-center gap-2 md:flex">
-          {session ? (
+        <div className="hidden items-center gap-3 md:flex">
+          {me ? (
+            <Link href={dash} className="btn-ink btn-sm">{me.role === "PLAYER" ? "My profile" : me.role === "ADMIN" ? "Admin" : "My board"}</Link>
+          ) : me === null ? (
             <>
-              <Link href={dashHref} className="btn-ghost btn-md">
-                Dashboard
-              </Link>
-              <form action="/api/auth/logout" method="post">
-                <button type="submit" className="btn-outline btn-md">
-                  Sign out
-                </button>
-              </form>
+              <Link href="/login" className="text-[14px] text-ink-3 hover:text-ink">Sign in</Link>
+              <Link href="/join" className="btn-ink btn-sm">Join free</Link>
             </>
-          ) : (
-            <>
-              <Link href="/login" className="btn-ghost btn-md">
-                Log in
-              </Link>
-              <Link href="/search" className="btn-dark btn-md">
-                Find Players
-              </Link>
-            </>
-          )}
+          ) : <span className="h-9 w-24" />}
         </div>
-
-        <button
-          className="grid h-10 w-10 place-items-center rounded-lg text-ink-900 hover:bg-chalk-100 md:hidden"
-          onClick={() => setOpen((v) => !v)}
-          aria-label="Toggle menu"
-        >
-          <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2.2">
-            {open ? (
-              <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
-            ) : (
-              <path d="M4 7h16M4 12h16M4 17h16" strokeLinecap="round" />
-            )}
-          </svg>
+        <button className="md:hidden -mr-2 p-2" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>
+          <svg width="22" height="22" viewBox="0 0 22 22"><path d={open ? "M5 5l12 12M17 5 5 17" : "M3 7h16M3 15h16"} stroke="currentColor" strokeWidth="1.6" /></svg>
         </button>
       </div>
-
       {open && (
-        <div className="border-t border-chalk-200 bg-white md:hidden">
-          <div className="container-wide flex flex-col gap-1 py-3">
-            {NAV.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className="rounded-lg px-3 py-2.5 text-sm font-semibold text-ink-800 hover:bg-chalk-100"
-              >
-                {item.label}
-              </Link>
-            ))}
-            <div className="my-2 h-px bg-chalk-200" />
-            {session ? (
-              <>
-                <Link href={dashHref} onClick={() => setOpen(false)} className="btn-outline btn-md">
-                  Dashboard
-                </Link>
-                <form action="/api/auth/logout" method="post" className="mt-2">
-                  <button type="submit" className="btn-ghost btn-md w-full">
-                    Sign out
-                  </button>
-                </form>
-              </>
-            ) : (
-              <>
-                <Link href="/login" onClick={() => setOpen(false)} className="btn-outline btn-md">
-                  Log in
-                </Link>
-                <Link href="/search" onClick={() => setOpen(false)} className="btn-dark btn-md mt-2">
-                  Find Players
-                </Link>
-              </>
-            )}
-          </div>
+        <div className="border-t border-line md:hidden">
+          <nav className="wrap flex flex-col py-3">
+            {NAV.map((n) => <Link key={n.href} href={n.href} className="border-b border-line/60 py-3.5 font-serif text-2xl">{n.label}</Link>)}
+            <p className="eyebrow pt-4">Browse by sport</p>
+            <div className="mt-2 flex flex-wrap gap-1.5">{QUICK.map((n) => <Link key={n.href} href={n.href} className="chip">{n.label}</Link>)}</div>
+            <div className="flex gap-3 pt-4">
+              {me ? <Link href={dash} className="btn-ink flex-1">{me.role === "PLAYER" ? "My profile" : "My board"}</Link> : (
+                <><Link href="/login" className="btn-line flex-1">Sign in</Link><Link href="/join" className="btn-ink flex-1">Join free</Link></>
+              )}
+            </div>
+          </nav>
         </div>
       )}
     </header>

@@ -1,6 +1,7 @@
-// The JUCO Portal — data model (PostgreSQL / Supabase).
-// Point DATABASE_URL at your Postgres instance (Supabase, Neon, Vercel Postgres,
-// or a local Postgres). See DEPLOY.md for the full deployment walkthrough.
+// The JUCO Portal — data model (PostgreSQL).
+// Sport-agnostic: every Program and Player carries a `sport` key; sport-specific
+// positions, measurables and stat lines are defined in src/lib/sports.ts and
+// stored as JSON, so adding softball, basketball or football later is config, not a migration.
 
 generator client {
   provider = "prisma-client-js"
@@ -11,192 +12,157 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-// ----------------------------------------------------------------------------
-// Auth / users
-// Note: enums are represented as String for SQLite portability. Allowed values
-// are centralized in src/lib/constants.ts. (Postgres/Supabase can promote these
-// to native enums later.)
-// ----------------------------------------------------------------------------
 model User {
   id           String   @id @default(cuid())
   email        String   @unique
   passwordHash String
   name         String
-  role         String   @default("ATHLETE") // ADMIN | COACH | ATHLETE
+  role         String   @default("PLAYER") // PLAYER | COACH | ADMIN
+  isTest       Boolean  @default(false)
   createdAt    DateTime @default(now())
+  lastLoginAt  DateTime?
 
-  coach          Coach?
-  claimedAthletes Athlete[] @relation("AthleteClaim")
+  player    Player?
+  coach     CoachProfile?
+  shortlist Shortlist[]
 }
 
-// ----------------------------------------------------------------------------
-// Catalog: sports + flexible sport-specific fields
-// ----------------------------------------------------------------------------
-model Sport {
-  id        String  @id @default(cuid())
-  slug      String  @unique
-  name      String
-  gender    String  // "men" | "women" | "coed"
-  active    Boolean @default(true)
-  order     Int     @default(0)
+/// A JUCO program: one school + one sport, each with its own head coach contact.
+/// All sports at a school share `schoolSlug`; /programs/{schoolSlug} shows every sport's coach.
+model Program {
+  id             String   @id @default(cuid())
+  slug           String   @unique // row slug: schoolSlug for baseball (as first seeded), schoolSlug-sport otherwise
+  schoolSlug     String
+  sport          String   @default("baseball")
+  school         String
+  association    String // NJCAA | CCCAA | NWAC
+  division       String // "NJCAA D1" | "NJCAA D2" | "NJCAA D3" | "CCCAA" | "NWAC"
+  region         String? // e.g. "Region 5" (NJCAA)
+  conference     String?
+  conferenceSlug String?
+  city           String?
+  state          String? // 2-letter
+  website        String?
+  athleticsUrl   String?
+  logoUrl        String?
+  nickname       String?
+  athleticsPhone String?
 
-  fields   SportField[]
-  athletes Athlete[]
-}
-
-model SportField {
-  id      String  @id @default(cuid())
-  sportId String
-  sport   Sport   @relation(fields: [sportId], references: [id], onDelete: Cascade)
-
-  key     String  // machine key stored inside Athlete.metrics JSON
-  label   String
-  group   String  // "athletic" | "performance"
-  type    String  // "number" | "text" | "select"
-  unit    String?
-  options String? // JSON array for select types
-  order   Int     @default(0)
-
-  @@unique([sportId, key])
-}
-
-// ----------------------------------------------------------------------------
-// Schools + coaches
-// ----------------------------------------------------------------------------
-model School {
-  id         String  @id @default(cuid())
-  slug       String  @unique
-  name       String
-  city       String?
-  state      String?
-  conference String?
-  division   String  @default("JUCO")
-
-  coaches  Coach[]
-  athletes Athlete[]
-}
-
-model Coach {
-  id       String  @id @default(cuid())
-  userId   String  @unique
-  user     User    @relation(fields: [userId], references: [id], onDelete: Cascade)
-  schoolId String?
-  school   School? @relation(fields: [schoolId], references: [id])
-
-  name     String
-  title    String?
-  email    String
-  phone    String?
-  verified Boolean @default(false)
-
-  uploads RosterUpload[]
-}
-
-// ----------------------------------------------------------------------------
-// Athletes
-// ----------------------------------------------------------------------------
-model Athlete {
-  id        String   @id @default(cuid())
-  slug      String   @unique
-  firstName String
-  lastName  String
-
-  sportId String
-  sport   Sport  @relation(fields: [sportId], references: [id])
-
-  schoolId String?
-  school   School? @relation(fields: [schoolId], references: [id])
-  // denormalized school name for uploads where a school row isn't matched
-  schoolName String?
-
-  // universal athletic fields (real columns for fast filtering)
-  positions        String?  // comma-separated
-  classYear        String?  // "Freshman" | "Sophomore"
-  transferYear     Int?     // e.g. 2027
-  transferSemester String?  // "Fall" | "Spring"
-  transferStatus   String @default("ACTIVELY_SEEKING") // ACTIVELY_SEEKING | OPEN | RETURNING | COMMITTED
-  eligibilityYears Int?     // years remaining
-  heightInches     Int?
-  weightLbs        Int?
-  handedness       String?  // e.g. "R/R", "L", "Right"
-  city             String?
-  state            String?
-
-  // academics
-  gpa                Float?
-  major              String?
-  creditsCompleted   Int?
-  expectedGraduation String?
-  academicInterests  String?
-
-  // sport-specific metrics stored flexibly as JSON keyed by SportField.key
-  metrics String @default("{}")
-
-  // media
-  photoUrl  String?
-  filmLinks String @default("[]") // JSON array of URLs
-  bio       String?
-
-  // contact + privacy
-  playerEmail String?
-  playerPhone String?
-  showEmail   Boolean @default(false)
-  showPhone   Boolean @default(false)
-
-  coachName  String?
-  coachTitle String?
-  coachEmail String?
-  coachPhone String?
-
-  // verification + lifecycle
-  verification String @default("SUBMITTED") // SUBMITTED | COACH_VERIFIED | PORTAL_VERIFIED
-  published    Boolean @default(true)
-  approved     Boolean @default(true)
-  views        Int     @default(0)
-
-  claimedById String?
-  claimedBy   User?   @relation("AthleteClaim", fields: [claimedById], references: [id])
-
-  uploadId String?
-  upload   RosterUpload? @relation(fields: [uploadId], references: [id])
+  headCoachName  String?
+  headCoachTitle String?
+  headCoachEmail String?
+  headCoachPhone String?
+  coachSourceUrl String? // official page the contact was read from
+  coachCheckedAt DateTime?
+  sourceNote     String?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  reports Report[]
+  players Player[]
 
-  @@index([sportId])
-  @@index([transferStatus])
-  @@index([state])
+  @@unique([schoolSlug, sport])
+  @@index([sport, state])
+  @@index([sport, division])
+  @@index([conferenceSlug])
 }
 
-// ----------------------------------------------------------------------------
-// Roster uploads
-// ----------------------------------------------------------------------------
-model RosterUpload {
+model Player {
+  id        String  @id @default(cuid())
+  slug      String  @unique
+  userId    String? @unique
+  user      User?   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sport     String  @default("baseball")
+  firstName String
+  lastName  String
+
+  photo          Bytes?
+  photoType      String?
+  photoUpdatedAt DateTime?
+
+  programId  String?
+  program    Program? @relation(fields: [programId], references: [id])
+  schoolName String? // when the school is not in the directory
+
+  primaryPosition String
+  positions       String[]
+  bats            String?
+  throws          String?
+  heightIn        Int?
+  weightLb        Int?
+  classYear       String? // Freshman | Sophomore | Redshirt Sophomore ...
+  gradYear        Int? // year they leave the JUCO / transfer
+  transferTerm    String? // "Fall 2027"
+  eligibility     Int? // years of 4-year eligibility remaining
+  status          String  @default("AVAILABLE") // AVAILABLE | COMMITTED
+  committedTo     String?
+
+  hometown   String?
+  homeState  String?
+  highSchool String?
+
+  measurables Json    @default("{}")
+  stats       Json    @default("{}")
+  statsSeason String?
+  videos      String[]
+
+  gpa           Float?
+  units         Int?
+  major         String?
+  academicNotes String?
+
+  email   String?
+  phone   String?
+  twitter String?
+  bio     String?
+
+  published Boolean  @default(true)
+  featured  Boolean  @default(false)
+  views     Int      @default(0)
+  isTest    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  shortlistedBy Shortlist[]
+
+  @@index([sport, published])
+  @@index([primaryPosition])
+  @@index([gradYear])
+}
+
+model CoachProfile {
   id        String   @id @default(cuid())
-  coachId   String
-  coach     Coach    @relation(fields: [coachId], references: [id], onDelete: Cascade)
-  filename  String
-  status    String   @default("mapped") // parsed | mapped | published
-  rowsTotal Int      @default(0)
-  rowsReady Int      @default(0)
-  rowsError Int      @default(0)
-  mapping   String   @default("{}") // JSON column->field mapping
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  school    String
+  sport     String   @default("baseball")
+  level     String // NCAA D1 | NCAA D2 | NCAA D3 | NAIA | Other
+  title     String?
+  phone     String?
+  verified  Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model Shortlist {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  playerId  String
+  player    Player   @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  note      String?
   createdAt DateTime @default(now())
 
-  athletes Athlete[]
+  @@unique([userId, playerId])
 }
 
-// ----------------------------------------------------------------------------
-// Reports (report incorrect information)
-// ----------------------------------------------------------------------------
-model Report {
+/// Reports of outdated program or player info, reviewed in /admin.
+model Correction {
   id        String   @id @default(cuid())
-  athleteId String
-  athlete   Athlete  @relation(fields: [athleteId], references: [id], onDelete: Cascade)
-  reason    String
-  details   String?
-  status    String   @default("open") // open | resolved
+  programId String?
+  playerId  String?
+  message   String
+  contact   String?
+  resolved  Boolean  @default(false)
+  isTest    Boolean  @default(false)
   createdAt DateTime @default(now())
 }

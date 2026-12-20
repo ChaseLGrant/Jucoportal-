@@ -1,13 +1,9 @@
 import type { MetadataRoute } from "next";
-import { absoluteUrl } from "@/lib/utils";
-
+import { SITE } from "@/lib/site";
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: {
-      userAgent: "*",
-      allow: "/",
-      disallow: ["/admin", "/dashboard", "/api"],
-    },
-    sitemap: absoluteUrl("/sitemap.xml"),
+    rules: [{ userAgent: "*", allow: ["/", "/api/photo/"], disallow: ["/dashboard", "/admin", "/api/", "/login"] }],
+    sitemap: `${SITE.url}/sitemap.xml`,
+    host: SITE.url,
   };
 }
