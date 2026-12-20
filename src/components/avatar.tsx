@@ -14,7 +14,7 @@ export function Avatar({ p, className = "", text = "text-5xl" }: {
         <path d="M50 18 82 50 50 82 18 50Z" fill="none" stroke="#F5D36B" strokeWidth="0.8" />
         <path d="M50 82 50 18M18 50h64" stroke="#F5D36B" strokeWidth="0.3" />
       </svg>
-      <span className={`relative font-serif italic text-paper ${text}`}>{p.firstName[0]}{p.lastName[0]}</span>
+      <span className={`relative font-display font-extrabold italic text-paper ${text}`}>{p.firstName[0]}{p.lastName[0]}</span>
     </div>
   );
 }

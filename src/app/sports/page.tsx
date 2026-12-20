@@ -26,8 +26,8 @@ export default async function SportsIndex() {
         {SPORT_LIST.map((s) => (
           <li key={s.slug} className="bg-[#FBF9F4]">
             <Link href={`/${s.slug}`} className="group flex h-full flex-col justify-between gap-6 p-6 hover:bg-paper">
-              <span className="font-serif text-3xl leading-tight group-hover:text-field">{s.name}</span>
-              <span className="font-mono text-[11px] uppercase tracking-wider text-ink-3">{[n(players, s.slug) ? `${n(players, s.slug)} ${s.athlete}${n(players, s.slug) === 1 ? "" : "s"}` : "Board open", n(programs, s.slug) ? `${n(programs, s.slug)} program${n(programs, s.slug) === 1 ? "" : "s"}` : null].filter(Boolean).join(" · ")}</span>
+              <span className="font-display font-bold text-3xl leading-tight group-hover:text-field">{s.name}</span>
+              <span className="font-display text-[13px] font-semibold uppercase tracking-label text-ink-3">{[n(players, s.slug) ? `${n(players, s.slug)} ${s.athlete}${n(players, s.slug) === 1 ? "" : "s"}` : "Board open", n(programs, s.slug) ? `${n(programs, s.slug)} program${n(programs, s.slug) === 1 ? "" : "s"}` : null].filter(Boolean).join(" · ")}</span>
             </Link>
           </li>
         ))}

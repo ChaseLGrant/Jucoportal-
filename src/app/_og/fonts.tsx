@@ -3,13 +3,19 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const dir = join(process.cwd(), "src/app/_og");
-let cache: Promise<{ name: string; data: Buffer; weight: 400 | 500; style: "normal" | "italic" }[]> | null = null;
+type W = 400 | 500 | 600 | 700 | 800;
+let cache: Promise<{ name: string; data: Buffer; weight: W; style: "normal" | "italic" }[]> | null = null;
+/** OG fonts (OFL, from google/fonts): "Display" = Barlow Condensed 600/700/800 + 800 italic, "Barlow" = body 400/500. */
 export function ogFonts() {
+  const f = (file: string, name: string, weight: W, style: "normal" | "italic" = "normal") =>
+    readFile(join(dir, file)).then((data) => ({ name, data, weight, style }));
   cache ??= Promise.all([
-    readFile(join(dir, "Fraunces.ttf")).then((data) => ({ name: "Fraunces", data, weight: 400 as const, style: "normal" as const })),
-    readFile(join(dir, "Fraunces-Italic.ttf")).then((data) => ({ name: "Fraunces", data, weight: 400 as const, style: "italic" as const })),
-    readFile(join(dir, "PlexMono.ttf")).then((data) => ({ name: "Plex", data, weight: 500 as const, style: "normal" as const })),
-    readFile(join(dir, "InterTight.ttf")).then((data) => ({ name: "Inter", data, weight: 500 as const, style: "normal" as const })),
+    f("BarlowCondensed-SemiBold.ttf", "Display", 600),
+    f("BarlowCondensed-Bold.ttf", "Display", 700),
+    f("BarlowCondensed-ExtraBold.ttf", "Display", 800),
+    f("BarlowCondensed-ExtraBoldItalic.ttf", "Display", 800, "italic"),
+    f("Barlow-Regular.ttf", "Barlow", 400),
+    f("Barlow-Medium.ttf", "Barlow", 500),
   ]);
   return cache;
 }

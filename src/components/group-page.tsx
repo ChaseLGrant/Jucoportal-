@@ -26,7 +26,7 @@ export async function GroupPage({ kicker, h1, intro, path, where, crumbs, relate
           mainEntity: { "@type": "ItemList", numberOfItems: programs.length, itemListElement: programs.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: abs(`/programs/${p.slug}`), name: `${p.school} ${sport ? sport.name : ""}`.trim() })) } },
         { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [...crumbs, { name: kicker, href: path }].map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: abs(c.href) })) },
       ]} />
-      <nav className="font-mono text-[11px] uppercase tracking-wider text-ink-3" aria-label="Breadcrumb">
+      <nav className="font-display text-[13px] font-semibold uppercase tracking-label text-ink-3" aria-label="Breadcrumb">
         {crumbs.map((c, i) => <span key={c.href}>{i > 0 && " / "}<Link href={c.href} className="hover:text-ink">{c.name}</Link></span>)}
       </nav>
       <header className="mt-4 border-b border-ink pb-6">
@@ -38,7 +38,7 @@ export async function GroupPage({ kicker, h1, intro, path, where, crumbs, relate
         </div>
       </header>
       <section className="mt-12">
-        <h2 className="border-t border-ink pt-4 font-serif text-3xl">{sport ? `${sport.name} ${sport.athlete}s` : "Athletes"} available to transfer</h2>
+        <h2 className="border-t border-ink pt-4 font-display font-bold text-3xl">{sport ? `${sport.name} ${sport.athlete}s` : "Athletes"} available to transfer</h2>
         {players.length ? (
           <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">{players.map((p) => <PlayerCard key={p.id} p={p} showSport={!sport} />)}</div>
         ) : (
@@ -49,7 +49,7 @@ export async function GroupPage({ kicker, h1, intro, path, where, crumbs, relate
         )}
       </section>
       <section className="mt-14">
-        <h2 className="border-t border-ink pt-4 font-serif text-3xl">Programs &amp; head coach contacts</h2>
+        <h2 className="border-t border-ink pt-4 font-display font-bold text-3xl">Programs &amp; head coach contacts</h2>
         <div className="mt-6">{programs.length ? <ProgramTable programs={programs} showSport={!sport} /> : <p className="rounded-2xl border border-dashed border-ink/30 p-8 text-ink-2">{sport ? `The ${sport.noun} coach directory here is being built from official athletics sites.` : "No programs yet."} Every school is in the <Link href="/programs" className="link">full directory</Link>.</p>}</div>
       </section>
       {related && related.length > 0 && (

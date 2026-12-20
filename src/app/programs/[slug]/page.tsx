@@ -70,7 +70,7 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
       ]} />
       <header className="border-b border-ink">
         <div className="wrap py-8 md:py-12">
-          <nav className="font-mono text-[11px] uppercase tracking-wider text-ink-3" aria-label="Breadcrumb">
+          <nav className="font-display text-[13px] font-semibold uppercase tracking-label text-ink-3" aria-label="Breadcrumb">
             <Link href="/programs" className="hover:text-ink">Programs</Link>
             {p.state && <> / <Link href={`/states/${stateSlug(p.state)}`} className="hover:text-ink">{STATES[p.state] || p.state}</Link></>}
           </nav>
@@ -113,15 +113,15 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
                 <p className="eyebrow !text-paper/60">Head {s.name.toLowerCase()} coach</p>
                 {r.headCoachName ? (
                   <>
-                    <p className="mt-2 font-serif text-[34px] leading-tight">{r.headCoachName}</p>
+                    <p className="mt-2 font-display font-bold text-[34px] leading-tight">{r.headCoachName}</p>
                     {r.headCoachTitle && <p className="mt-1 text-paper/70">{r.headCoachTitle}</p>}
-                    <dl className="mt-5 space-y-1.5 font-mono text-[14px]">
+                    <dl className="mt-5 space-y-1.5 font-sans text-[15px] font-medium tabular-nums">
                       {r.headCoachPhone && <div className="flex gap-3"><dt className="w-14 text-paper/50">Phone</dt><dd>{r.headCoachPhone}</dd></div>}
                       {r.headCoachEmail && <div className="flex gap-3"><dt className="w-14 text-paper/50">Email</dt><dd className="break-all">{r.headCoachEmail}</dd></div>}
                       {!r.headCoachPhone && r.athleticsPhone && <div className="flex gap-3"><dt className="w-14 text-paper/50">Office</dt><dd>{r.athleticsPhone}</dd></div>}
                     </dl>
                   </>
-                ) : <p className="mt-2 font-serif text-2xl leading-snug">Not listed on the portal yet.{r.athleticsPhone ? " The athletics office can connect you." : ""}</p>}
+                ) : <p className="mt-2 font-display font-bold text-2xl leading-snug">Not listed on the portal yet.{r.athleticsPhone ? " The athletics office can connect you." : ""}</p>}
                 <div className="mt-6 flex flex-wrap gap-2">
                   {phone && <a href={telHref(phone)} className="btn bg-paper text-ink hover:bg-white">Call {r.headCoachPhone ? "coach" : "athletics office"}</a>}
                   {r.headCoachEmail && <a href={`mailto:${r.headCoachEmail}`} className="btn border border-paper/50 text-paper hover:bg-paper hover:text-ink">Email coach</a>}

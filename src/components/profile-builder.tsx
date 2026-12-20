@@ -19,8 +19,8 @@ export type BuilderPlayer = {
 const Sec = ({ id, n, title, done, children, note }: { id: string; n: number; title: string; done: boolean; children: React.ReactNode; note?: string }) => (
   <section id={id} className="scroll-mt-24 border-t border-ink pt-5">
     <div className="flex items-baseline justify-between gap-4">
-      <h2 className="font-serif text-3xl"><span className="mr-3 font-mono text-sm text-ink-3">{String(n).padStart(2, "0")}</span>{title}</h2>
-      <span className={`font-mono text-[11px] uppercase tracking-wider ${done ? "text-field" : "text-ink-4"}`}>{done ? "✓ Done" : "To do"}</span>
+      <h2 className="font-display font-bold text-3xl"><span className="mr-3 font-display text-[15px] font-semibold text-ink-3">{String(n).padStart(2, "0")}</span>{title}</h2>
+      <span className={`font-display text-[13px] font-semibold uppercase tracking-label ${done ? "text-field" : "text-ink-4"}`}>{done ? "✓ Done" : "To do"}</span>
     </div>
     {note && <p className="mt-1 text-sm text-ink-3">{note}</p>}
     <div className="mt-5">{children}</div>
@@ -117,7 +117,7 @@ export function ProfileBuilder({ initial, adminPlayerId }: { initial: BuilderPla
               <li key={k}><a href={`#${k}`} className="flex justify-between hover:text-field"><span>{l}</span><span className={checks[k as keyof typeof checks] ? "text-field" : "text-ink-4"}>{checks[k as keyof typeof checks] ? "✓" : "○"}</span></a></li>
             ))}
           </ol>
-          <p className="mt-5 border-t border-line pt-4 font-mono text-[11px] uppercase tracking-wider text-ink-3">{p.views} profile views</p>
+          <p className="mt-5 border-t border-line pt-4 font-display text-[13px] font-semibold uppercase tracking-label text-ink-3">{p.views} profile views</p>
         </div>
         <Link href={`/players/${p.slug}`} className="btn-line mt-3 w-full" target="_blank">View public profile ↗</Link>
       </aside>
@@ -136,7 +136,7 @@ export function ProfileBuilder({ initial, adminPlayerId }: { initial: BuilderPla
               {sport.positions.map((x) => (
                 <button type="button" key={x.code} title={x.label} aria-pressed={p.primaryPosition === x.code}
                   onClick={() => { up("primaryPosition", x.code); if (!p.positions.includes(x.code)) up("positions", [x.code, ...p.positions.filter((y) => y !== x.code)]); }}
-                  className={`h-11 rounded-lg border font-mono text-[13px] ${p.primaryPosition === x.code ? "border-ink bg-ink text-paper" : "border-line bg-[#FBF9F4] hover:border-ink"}`}>{x.code}</button>
+                  className={`h-11 rounded-lg border font-display text-[15px] font-semibold ${p.primaryPosition === x.code ? "border-ink bg-ink text-paper" : "border-line bg-[#FBF9F4] hover:border-ink"}`}>{x.code}</button>
               ))}
             </div>
             {sport.positions.length > 1 && <><span className="field-label mt-4">{sport.slug === "track-and-field" ? "Also competes in" : sport.slug === "wrestling" ? "Can also wrestle" : "Also plays"}</span>
@@ -144,7 +144,7 @@ export function ProfileBuilder({ initial, adminPlayerId }: { initial: BuilderPla
               {sport.positions.filter((x) => x.code !== p.primaryPosition).map((x) => {
                 const on = p.positions.includes(x.code);
                 return <button type="button" key={x.code} aria-pressed={on} onClick={() => up("positions", on ? p.positions.filter((y) => y !== x.code) : [...p.positions, x.code])}
-                  className={`h-9 rounded-full border px-3.5 font-mono text-[12px] ${on ? "border-field bg-field text-paper" : "border-line hover:border-ink"}`}>{x.code}</button>;
+                  className={`h-9 rounded-full border px-3.5 font-display text-[13px] font-semibold ${on ? "border-field bg-field text-paper" : "border-line hover:border-ink"}`}>{x.code}</button>;
               })}
             </div></>}
           </div>
@@ -181,7 +181,7 @@ export function ProfileBuilder({ initial, adminPlayerId }: { initial: BuilderPla
           <div className="flex items-center gap-5">
             <div className="h-40 w-32 overflow-hidden rounded-xl border border-line bg-paper-2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              {photo ? <img src={photo} alt="" className="h-full w-full object-cover" /> : <div className="grid h-full place-items-center font-serif text-4xl italic text-ink-4">{p.firstName[0]}{p.lastName[0]}</div>}
+              {photo ? <img src={photo} alt="" className="h-full w-full object-cover" /> : <div className="grid h-full place-items-center font-display text-5xl font-extrabold italic text-ink-4">{p.firstName[0]}{p.lastName[0]}</div>}
             </div>
             <div className="space-y-2">
               <label className="btn-ink cursor-pointer">{photoBusy ? "Uploading…" : photo ? "Replace photo" : "Upload photo"}

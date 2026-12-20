@@ -125,7 +125,7 @@ export default async function PlayersPage({ searchParams }: { searchParams: SP }
             <div className="flex flex-wrap gap-1.5">
               {active.map((k) => <Link key={k} href={qs({ [k]: undefined, page: undefined })} className="chip hover:border-ink">{label(k)}: {f[k]} ✕</Link>)}
             </div>
-            <div className="flex flex-wrap items-center gap-1 font-mono text-[11px] uppercase tracking-wider text-ink-3">
+            <div className="flex flex-wrap items-center gap-1 font-display text-[13px] font-semibold uppercase tracking-label text-ink-3">
               Sort:
               {sorts.map(([v, l]) => (
                 <Link key={v} href={qs({ sort: v || undefined, page: undefined })} className={`rounded-full px-2.5 py-1 ${(f.sort || "") === v ? "bg-ink text-paper" : "hover:text-ink"}`}>{l}</Link>
@@ -136,13 +136,13 @@ export default async function PlayersPage({ searchParams }: { searchParams: SP }
             <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">{players.map((p) => <PlayerCard key={p.id} p={p} showSport={!sport} />)}</div>
           ) : (
             <div className="rounded-2xl border border-dashed border-ink/30 p-10 text-center">
-              <p className="font-serif text-3xl">No {sport ? `${sport.noun} ${sport.athlete}s` : "athletes"} match yet.</p>
+              <p className="font-display font-bold text-3xl">No {sport ? `${sport.noun} ${sport.athlete}s` : "athletes"} match yet.</p>
               <p className="mx-auto mt-2 max-w-md text-ink-2">Loosen a filter, or check back. New JUCO athletes list every day. You can also go straight to the source in the <Link href="/programs" className="link">program directory</Link>.</p>
               <Link href={`/join/player${sport ? `?sport=${sport.slug}` : ""}`} className="btn-ink mt-6">JUCO athletes: list free</Link>
             </div>
           )}
           {pages > 1 && (
-            <nav className="mt-10 flex items-center justify-center gap-2 font-mono text-sm" aria-label="Pagination">
+            <nav className="mt-10 flex items-center justify-center gap-2 font-display text-[15px] font-semibold" aria-label="Pagination">
               {page > 1 && <Link className="btn-line btn-sm" href={qs({ page: String(page - 1) })}>← Prev</Link>}
               <span className="px-3 text-ink-3">Page {page} of {pages}</span>
               {page < pages && <Link className="btn-line btn-sm" href={qs({ page: String(page + 1) })}>Next →</Link>}

@@ -28,7 +28,7 @@ export default async function Home() {
       {/* Masthead */}
       <section className="border-b border-ink">
         <div className="wrap">
-          <div className="flex items-center justify-between border-b border-line py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-3">
+          <div className="flex items-center justify-between border-b border-line py-2.5 font-display text-[13px] font-semibold uppercase tracking-label text-ink-3">
             <span className="hidden sm:inline">{today}</span><span className="sm:hidden">{today.split(", ").slice(1, 2).join("")}</span>
             <span className="hidden sm:inline">Every sport · {counts.schools} junior colleges · {states} states</span>
             <span>Free for coaches</span>
@@ -68,7 +68,7 @@ export default async function Home() {
         ) : (
           <div className="mt-8 grid gap-8 rounded-2xl border border-dashed border-ink/30 p-8 md:grid-cols-[1fr_auto] md:items-center md:p-12">
             <div>
-              <p className="font-serif text-3xl leading-tight md:text-4xl">The board just opened. The first athletes to list get seen first.</p>
+              <p className="font-display font-bold text-3xl leading-tight md:text-4xl">The board just opened. The first athletes to list get seen first.</p>
               <p className="mt-3 max-w-xl text-ink-2">Two minutes to list: your sport, position, school, transfer year, and the numbers coaches ask for. Add film and grades whenever you&rsquo;re ready.</p>
             </div>
             <Link href="/join/player" className="btn-ink">List yourself free</Link>
@@ -87,8 +87,8 @@ export default async function Home() {
               return (
                 <li key={s.slug} className="bg-[#FBF9F4]">
                   <Link href={`/${s.slug}`} className="group flex h-full min-h-[132px] flex-col justify-between gap-4 p-5 hover:bg-paper">
-                    <span className="font-serif text-[26px] leading-[1.05] group-hover:text-field">{s.name}</span>
-                    <span className="font-mono text-[11px] uppercase tracking-wider text-ink-3">{n ? `${n} ${s.athlete}${n === 1 ? "" : "s"}` : "Board open"}{pr ? ` · ${pr} program${pr === 1 ? "" : "s"}` : ""}</span>
+                    <span className="font-display font-bold text-[26px] leading-[1.05] group-hover:text-field">{s.name}</span>
+                    <span className="font-display text-[13px] font-semibold uppercase tracking-label text-ink-3">{n ? `${n} ${s.athlete}${n === 1 ? "" : "s"}` : "Board open"}{pr ? ` · ${pr} program${pr === 1 ? "" : "s"}` : ""}</span>
                   </Link>
                 </li>
               );
@@ -121,8 +121,8 @@ export default async function Home() {
           {sample.map((p) => (
             <div key={p.id} className="flex flex-col justify-between gap-4 bg-[#FBF9F4] p-6">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-wider text-ink-3">{sportOf(p.sport).name} · {p.division} · {p.state}</p>
-                <Link href={`/programs/${p.schoolSlug}#${p.sport}`} className="mt-1 block font-serif text-2xl leading-tight hover:text-field">{p.school}</Link>
+                <p className="font-display text-[13px] font-semibold uppercase tracking-label text-ink-3">{sportOf(p.sport).name} · {p.division} · {p.state}</p>
+                <Link href={`/programs/${p.schoolSlug}#${p.sport}`} className="mt-1 block font-display font-bold text-2xl leading-tight hover:text-field">{p.school}</Link>
                 <p className="mt-1 text-ink-2">{p.headCoachName}<span className="text-ink-3">, {p.headCoachTitle}</span></p>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -145,7 +145,7 @@ export default async function Home() {
                 ["Build it out", "Photo, the measurables and stats your sport is judged on, film, GPA and units. Edit anytime."],
                 ["Share your link", "Your profile has its own page and card made for X and Instagram."]].map(([t, d], i) => (
                 <li key={t} className="grid grid-cols-[48px_1fr] gap-4">
-                  <span className="font-serif text-4xl italic text-gold-ink">{i + 1}</span>
+                  <span className="font-display text-5xl font-extrabold italic leading-none text-gold-ink">{i + 1}</span>
                   <div><p className="text-lg font-medium">{t}</p><p className="text-ink-2">{d}</p></div>
                 </li>
               ))}
@@ -171,8 +171,8 @@ export default async function Home() {
 function Ledger({ n, label }: { n: number; label: string }) {
   return (
     <div className="border-t border-ink pt-3">
-      <p className="num text-3xl tracking-tight text-ink md:text-5xl">{n.toLocaleString()}</p>
-      <p className="mt-1 text-[12px] leading-snug text-ink-3 md:text-[14px]">{label}</p>
+      <p className="num text-4xl leading-none text-ink md:text-6xl">{n.toLocaleString()}</p>
+      <p className="mt-1.5 font-display text-[13px] font-semibold uppercase leading-tight tracking-label text-ink-3 md:text-[15px]">{label}</p>
     </div>
   );
 }

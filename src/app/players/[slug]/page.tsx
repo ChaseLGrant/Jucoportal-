@@ -79,7 +79,7 @@ export default async function PlayerPage({ params }: { params: Promise<{ slug: s
       <ViewPing id={p.id} />
       <div className="border-b border-ink">
         <div className="wrap py-8 md:py-12">
-          <nav className="font-mono text-[11px] uppercase tracking-wider text-ink-3" aria-label="Breadcrumb">
+          <nav className="font-display text-[13px] font-semibold uppercase tracking-label text-ink-3" aria-label="Breadcrumb">
             <Link href={`/${sport.slug}`} className="hover:text-ink">JUCO {sport.name}</Link>
             {p.program && <> / <Link href={schoolHref(p.program, sport.slug)} className="hover:text-ink">{p.program.school}</Link></>}
           </nav>
@@ -87,8 +87,8 @@ export default async function PlayerPage({ params }: { params: Promise<{ slug: s
             <div className="aspect-[4/5] w-48 overflow-hidden rounded-2xl md:w-full"><Avatar p={p} text="text-8xl" /></div>
             <div className="flex flex-col">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded bg-field px-2 py-1 font-mono text-xs tracking-wider text-paper">{sport.name}</span>
-                <span className="rounded bg-ink px-2 py-1 font-mono text-xs tracking-wider text-paper">{p.primaryPosition}</span>
+                <span className="rounded bg-field px-2 py-1 font-display text-[13px] font-semibold tracking-label text-paper">{sport.name}</span>
+                <span className="rounded bg-ink px-2 py-1 font-display text-[13px] font-semibold tracking-label text-paper">{p.primaryPosition}</span>
                 {p.positions.filter((x) => x !== p.primaryPosition).map((x) => <span key={x} className="chip">{x}</span>)}
                 <span className={`chip ${p.status === "COMMITTED" ? "!border-gold !text-gold-ink" : "!border-field !text-field"}`}>{p.status === "COMMITTED" ? `Committed${p.committedTo ? ` · ${p.committedTo}` : ""}` : "Available"}</span>
               </div>
@@ -127,13 +127,13 @@ export default async function PlayerPage({ params }: { params: Promise<{ slug: s
           )}
           {groups.map(({ key, label, filled: fields }) => { const vals = stats[key]; const wide = fields.some((f) => f.text); return (
               <section key={key}>
-                <H2>{label}{p.statsSeason ? <span className="ml-3 font-mono text-sm text-ink-3">{p.statsSeason} season</span> : null}</H2>
+                <H2>{label}{p.statsSeason ? <span className="ml-3 font-display text-[15px] font-semibold text-ink-3">{p.statsSeason} season</span> : null}</H2>
                 <div className="mt-5 overflow-x-auto rounded-2xl border border-line bg-[#FBF9F4]">
                   {wide ? (
                     <dl className="divide-y divide-line">{fields.map((f) => <div key={f.key} className="flex items-baseline justify-between gap-4 px-5 py-3"><dt className="text-ink-2">{f.label}</dt><dd className="num text-right text-[18px]">{fmtStat(vals?.[f.key], f)}</dd></div>)}</dl>
                   ) : (
                   <table className="w-full text-center" style={{ minWidth: Math.min(520, fields.length * 64) }}>
-                    <thead><tr className="border-b border-line">{fields.map((f) => <th key={f.key} scope="col" title={f.label} className="px-3 py-2.5 font-mono text-[11px] font-normal uppercase tracking-wider text-ink-3">{f.short}</th>)}</tr></thead>
+                    <thead><tr className="border-b border-line">{fields.map((f) => <th key={f.key} scope="col" title={f.label} className="px-3 py-2.5 font-display text-[13px] font-semibold uppercase tracking-label text-ink-3">{f.short}</th>)}</tr></thead>
                     <tbody><tr>{fields.map((f) => <td key={f.key} className="num px-3 py-3.5 text-[18px]">{fmtStat(vals?.[f.key], f)}</td>)}</tr></tbody>
                   </table>
                   )}
@@ -148,7 +148,7 @@ export default async function PlayerPage({ params }: { params: Promise<{ slug: s
                   const e = videoEmbed(v);
                   return e.kind === "link" ? (
                     <a key={v} href={v} target="_blank" rel="noopener nofollow" className="card flex items-center justify-between p-5 hover:border-ink">
-                      <span><span className="eyebrow">{e.label}</span><span className="mt-1 block font-serif text-xl">Watch film</span></span><span aria-hidden>↗</span>
+                      <span><span className="eyebrow">{e.label}</span><span className="mt-1 block font-display font-bold text-xl">Watch film</span></span><span aria-hidden>↗</span>
                     </a>
                   ) : (
                     <div key={v} className="aspect-video overflow-hidden rounded-2xl border border-line bg-ink">
@@ -173,7 +173,7 @@ export default async function PlayerPage({ params }: { params: Promise<{ slug: s
           {p.bio && (
             <section>
               <H2>In {p.firstName}&rsquo;s words</H2>
-              <p className="mt-5 max-w-2xl whitespace-pre-line font-serif text-xl leading-relaxed text-ink-2">{p.bio}</p>
+              <p className="mt-5 max-w-2xl whitespace-pre-line text-[19px] leading-relaxed text-ink-2">{p.bio}</p>
             </section>
           )}
         </div>
@@ -181,7 +181,7 @@ export default async function PlayerPage({ params }: { params: Promise<{ slug: s
         <aside className="space-y-5 lg:sticky lg:top-24 lg:self-start">
           {p.program && <div className="card p-5"><CoachLine program={{ ...p.program }} sport={sport.name} /><Link href={schoolHref(p.program, sport.slug)} className="link mt-4 inline-block text-sm">{p.program.school} athletics page</Link></div>}
           <div className="card p-5"><PlayerContact id={p.id} name={p.firstName} /></div>
-          {p.twitter && <a href={`https://x.com/${p.twitter.replace(/^@/, "")}`} target="_blank" rel="noopener nofollow" className="card block p-5 hover:border-ink"><span className="eyebrow">On X</span><span className="mt-1 block font-mono">@{p.twitter.replace(/^@/, "")}</span></a>}
+          {p.twitter && <a href={`https://x.com/${p.twitter.replace(/^@/, "")}`} target="_blank" rel="noopener nofollow" className="card block p-5 hover:border-ink"><span className="eyebrow">On X</span><span className="mt-1 block font-display font-semibold">@{p.twitter.replace(/^@/, "")}</span></a>}
         </aside>
       </div>
 
@@ -202,5 +202,5 @@ export default async function PlayerPage({ params }: { params: Promise<{ slug: s
 }
 
 function H2({ children }: { children: React.ReactNode }) {
-  return <h2 className="flex items-baseline border-t border-ink pt-4 font-serif text-3xl">{children}</h2>;
+  return <h2 className="flex items-baseline border-t border-ink pt-4 font-display font-bold text-3xl">{children}</h2>;
 }
