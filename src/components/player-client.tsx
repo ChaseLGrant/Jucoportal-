@@ -37,7 +37,7 @@ export function ShortlistButton({ id, initial, compact = false }: { id: string; 
 export function PlayerActions({ id, slug, name, pos, school, sport }: { id: string; slug: string; name: string; pos: string; school: string; sport: string }) {
   const [copied, setCopied] = useState(false);
   const url = typeof window !== "undefined" ? `${location.origin}/players/${slug}` : `/players/${slug}`;
-  const tweet = `JUCO ${sport}: ${pos} ${name} (${school}) is on The JUCO Portal. Stats, video and the coach's direct line:`;
+  const tweet = `JUCO ${sport}: ${pos} ${name} (${school}) is on JUCO Portal. Stats, video and the coach's direct line:`;
   return (
     <div className="flex flex-wrap gap-2">
       <ShortlistButton id={id} />

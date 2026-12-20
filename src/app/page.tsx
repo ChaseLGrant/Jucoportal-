@@ -50,7 +50,7 @@ export default async function Home() {
               <Ledger n={counts.withContacts} label="Head coaches with a direct email or phone" />
               {counts.players >= 25 ? <Ledger n={counts.players} label="Athletes listed on the portal" /> : <Ledger n={SPORT_LIST.length - 1} label="Sports with their own board" />}
               <div className="col-span-3 grid grid-cols-2 gap-3 pt-2">
-                <Link href="/join/player" className="btn-clay px-3"><span className="hidden lg:inline">I&rsquo;m a&nbsp;</span>JUCO athlete</Link>
+                <Link href="/join/player" className="btn-gold px-3"><span className="hidden lg:inline">I&rsquo;m a&nbsp;</span>JUCO athlete</Link>
                 <Link href="/join/coach" className="btn-line px-3"><span className="hidden lg:inline">I&rsquo;m a&nbsp;</span>College coach</Link>
               </div>
             </aside>
@@ -145,7 +145,7 @@ export default async function Home() {
                 ["Build it out", "Photo, the measurables and stats your sport is judged on, film, GPA and units. Edit anytime."],
                 ["Share your link", "Your profile has its own page and card made for X and Instagram."]].map(([t, d], i) => (
                 <li key={t} className="grid grid-cols-[48px_1fr] gap-4">
-                  <span className="font-serif text-4xl italic text-clay">{i + 1}</span>
+                  <span className="font-serif text-4xl italic text-gold-ink">{i + 1}</span>
                   <div><p className="text-lg font-medium">{t}</p><p className="text-ink-2">{d}</p></div>
                 </li>
               ))}

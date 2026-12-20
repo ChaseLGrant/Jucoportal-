@@ -25,13 +25,13 @@ export function SiteHeader() {
   useEffect(() => setOpen(false), [path]);
   const dash = me?.role === "ADMIN" ? "/admin" : "/dashboard";
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-paper/92 backdrop-blur supports-[backdrop-filter]:bg-paper/80">
-      <div className="wrap flex h-16 items-center justify-between gap-6">
-        <Link href="/" aria-label="The JUCO Portal home"><Wordmark /></Link>
+    <header className="sticky top-0 z-40 border-b-2 border-gold bg-white">
+      <div className="wrap flex h-[68px] items-center justify-between gap-6">
+        <Link href="/" aria-label="JUCO Portal home"><Wordmark height={50} /></Link>
         <nav className="hidden items-center gap-7 md:flex">
           {NAV.map((n) => (
             <Link key={n.href} href={n.href}
-              className={`text-[14px] ${path?.startsWith(n.href) || (n.href === "/sports" && QUICK.some((q) => path?.startsWith(q.href))) ? "text-ink" : "text-ink-3 hover:text-ink"}`}>
+              className={`text-[14px] ${path?.startsWith(n.href) || (n.href === "/sports" && QUICK.some((q) => path?.startsWith(q.href))) ? "font-medium text-field underline decoration-gold decoration-2 underline-offset-[6px]" : "text-ink-3 hover:text-field"}`}>
               {n.label}
             </Link>
           ))}

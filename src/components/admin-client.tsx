@@ -14,7 +14,7 @@ export function AdminToggle({ action, id, value, on, off }: { action: string; id
 }
 export function AdminDelete({ action, id, label = "Delete" }: { action: string; id: string; label?: string }) {
   const r = useRouter();
-  return <button className="chip !text-clay hover:!border-clay" onClick={async () => { if (confirm("Delete permanently?") && (await act({ action, id }))) r.refresh(); }}>{label}</button>;
+  return <button className="chip !text-alert hover:!border-alert" onClick={async () => { if (confirm("Delete permanently?") && (await act({ action, id }))) r.refresh(); }}>{label}</button>;
 }
 const FIELDS = [["headCoachName", "Head coach name"], ["headCoachTitle", "Title"], ["headCoachEmail", "Email"], ["headCoachPhone", "Phone"], ["coachSourceUrl", "Source URL (official staff page)"], ["division", "Level (e.g. NJCAA D1)"], ["conference", "Conference / region"]] as const;
 type PF = Partial<Record<(typeof FIELDS)[number][0], string | null>>;

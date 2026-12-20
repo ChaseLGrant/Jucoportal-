@@ -34,7 +34,7 @@ export default async function SportLevel({ params }: { params: P }) {
   const others = await prisma.program.groupBy({ by: ["division"], where: { sport: sport.slug, division: { in: LEVELS.filter((x) => x !== l) as string[] } } });
   return (
     <GroupPage sport={sport} kicker={`Level · ${l}`} path={`/${sport.slug}/level/${slug}`} where={{ division: l }} h1={<>{LEVEL_NAMES[l]} <span className="italic">{sport.name.toLowerCase()}</span></>}
-      intro={`All ${LEVEL_NAMES[l]} ${sport.noun} programs on The JUCO Portal with the head coach's direct line, plus their ${sport.athlete}s on the board.`}
+      intro={`All ${LEVEL_NAMES[l]} ${sport.noun} programs on JUCO Portal with the head coach's direct line, plus their ${sport.athlete}s on the board.`}
       crumbs={[{ name: `JUCO ${sport.name}`, href: `/${sport.slug}` }]}
       related={others.map((x) => ({ href: `/${sport.slug}/level/${levelSlug(x.division)}`, label: `${LEVEL_NAMES[x.division] || x.division} ${sport.noun}` }))} />
   );

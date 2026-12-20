@@ -22,7 +22,7 @@ export function ProgramDirectory({ programs, initialSport = "" }: { programs: Pr
         <label><span className="field-label">Sport</span><select value={sport} onChange={(e) => setSport(e.target.value)} className="input"><option value="">All sports</option>{sports.map((s) => <option key={s.slug} value={s.slug}>{s.name}</option>)}</select></label>
         <label><span className="field-label">Level</span><select value={level} onChange={(e) => setLevel(e.target.value)} className="input"><option value="">All levels</option>{LEVELS.map((l) => <option key={l}>{l}</option>)}</select></label>
         <label><span className="field-label">State</span><select value={state} onChange={(e) => setState(e.target.value)} className="input"><option value="">All states</option>{states.sort((a, b) => (STATES[a] || a).localeCompare(STATES[b] || b)).map((c) => <option key={c} value={c}>{STATES[c] || c}</option>)}</select></label>
-        <label className="flex h-11 items-center gap-2 text-sm"><input type="checkbox" checked={contact} onChange={(e) => setContact(e.target.checked)} className="h-4 w-4 accent-[#123B2C]" /> Has coach contact</label>
+        <label className="flex h-11 items-center gap-2 text-sm"><input type="checkbox" checked={contact} onChange={(e) => setContact(e.target.checked)} className="h-4 w-4 accent-[#0B1A33]" /> Has coach contact</label>
       </div>
       <p className="mt-6 font-mono text-[12px] uppercase tracking-wider text-ink-3" aria-live="polite">{list.length} {sport ? sportName(sport).toLowerCase() + " " : ""}programs</p>
       <div className="mt-3"><ProgramTable programs={list} showSport={!sport} /></div>

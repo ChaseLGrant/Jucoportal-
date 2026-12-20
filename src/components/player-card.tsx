@@ -20,7 +20,7 @@ export function PlayerCard({ p, showSport = false }: { p: PublicPlayer; priority
             {showSport && <span className="rounded bg-field px-1.5 py-0.5 font-mono text-[11px] font-medium tracking-wider text-paper">{sport.name}</span>}
             <span className="rounded bg-ink px-1.5 py-0.5 font-mono text-[11px] font-medium tracking-wider text-paper">{p.primaryPosition}</span>
             {p.gradYear && <span className="font-mono text-[11px] uppercase tracking-wider text-ink-3">Transfer {p.transferTerm || p.gradYear}</span>}
-            {p.status === "COMMITTED" && <span className="font-mono text-[11px] uppercase tracking-wider text-clay">Committed</span>}
+            {p.status === "COMMITTED" && <span className="font-mono text-[11px] uppercase tracking-wider text-gold-ink">Committed</span>}
           </div>
           <h3 className="mt-1.5 truncate font-serif text-[22px] leading-tight tracking-[-0.01em] group-hover:text-field">{p.firstName} {p.lastName}</h3>
           <p className="truncate text-[13.5px] text-ink-2">{schoolOf(p)}</p>

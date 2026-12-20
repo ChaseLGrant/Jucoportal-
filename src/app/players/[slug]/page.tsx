@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const pos = positionLabel(sport, p.primaryPosition);
   const line = keyLine(p).map((s) => `${s.label} ${s.value}`).join(", ");
   const title = `${p.firstName} ${p.lastName}, ${sport.name} ${p.primaryPosition} · ${schoolOf(p)}`;
-  const description = `${p.firstName} ${p.lastName} is a JUCO ${sport.noun} ${sport.slug === "wrestling" ? `wrestler at ${pos}` : pos.toLowerCase()} at ${schoolOf(p)}${p.program?.state ? ` (${STATES[p.program.state] || p.program.state})` : ""}${p.transferTerm || p.gradYear ? `, available to transfer ${p.transferTerm || p.gradYear}` : ""}.${line ? " " + line + "." : ""} Stats, video, academics and coach contact on The JUCO Portal.`;
+  const description = `${p.firstName} ${p.lastName} is a JUCO ${sport.noun} ${sport.slug === "wrestling" ? `wrestler at ${pos}` : pos.toLowerCase()} at ${schoolOf(p)}${p.program?.state ? ` (${STATES[p.program.state] || p.program.state})` : ""}${p.transferTerm || p.gradYear ? `, available to transfer ${p.transferTerm || p.gradYear}` : ""}.${line ? " " + line + "." : ""} Stats, video, academics and coach contact on JUCO Portal.`;
   return {
     title, description,
     alternates: { canonical: `/players/${p.slug}` },
@@ -90,7 +90,7 @@ export default async function PlayerPage({ params }: { params: Promise<{ slug: s
                 <span className="rounded bg-field px-2 py-1 font-mono text-xs tracking-wider text-paper">{sport.name}</span>
                 <span className="rounded bg-ink px-2 py-1 font-mono text-xs tracking-wider text-paper">{p.primaryPosition}</span>
                 {p.positions.filter((x) => x !== p.primaryPosition).map((x) => <span key={x} className="chip">{x}</span>)}
-                <span className={`chip ${p.status === "COMMITTED" ? "!border-clay !text-clay" : "!border-field !text-field"}`}>{p.status === "COMMITTED" ? `Committed${p.committedTo ? ` · ${p.committedTo}` : ""}` : "Available"}</span>
+                <span className={`chip ${p.status === "COMMITTED" ? "!border-gold !text-gold-ink" : "!border-field !text-field"}`}>{p.status === "COMMITTED" ? `Committed${p.committedTo ? ` · ${p.committedTo}` : ""}` : "Available"}</span>
               </div>
               <h1 className="h-display mt-4 text-[clamp(44px,7vw,96px)]">{p.firstName} <span className="italic">{p.lastName}</span></h1>
               <p className="mt-3 text-lg text-ink-2">

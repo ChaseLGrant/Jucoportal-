@@ -16,7 +16,7 @@ export default async function ForCoaches() {
         <div className="wrap py-14 md:py-20">
           <p className="eyebrow">For four-year coaches</p>
           <h1 className="h-display mt-4 max-w-5xl text-[clamp(44px,7.5vw,104px)]">Spend your time on the phone, <span className="italic">not on Google.</span></h1>
-          <p className="mt-6 max-w-2xl text-lg text-ink-2">The JUCO Portal puts every listed junior college athlete&rsquo;s numbers, film and grades next to their JUCO head coach&rsquo;s direct line, in baseball, softball, football, basketball, soccer, volleyball, track &amp; field, wrestling and more. Search it from your phone on the road.</p>
+          <p className="mt-6 max-w-2xl text-lg text-ink-2">JUCO Portal puts every listed junior college athlete&rsquo;s numbers, film and grades next to their JUCO head coach&rsquo;s direct line, in baseball, softball, football, basketball, soccer, volleyball, track &amp; field, wrestling and more. Search it from your phone on the road.</p>
           <div className="mt-8 flex flex-wrap gap-3"><Link href="/join/coach" className="btn-ink">Create a free coach account</Link><Link href="/players" className="btn-line">Search athletes now</Link></div>
         </div>
       </section>
@@ -25,7 +25,7 @@ export default async function ForCoaches() {
           ["Every coach's direct line", `${c.withContacts} JUCO head coaches with an email or phone from their official athletics site, and more sports being added. One tap to call.`],
           ["Your board, your notes", "Save athletes to a private board, jot what you saw, and see their own phone and email once you're signed in."]].map(([t, d], i) => (
           <div key={t} className="border-t border-ink pt-5 md:pr-10">
-            <p className="font-serif text-5xl italic text-clay">{i + 1}</p>
+            <p className="font-serif text-5xl italic text-gold-ink">{i + 1}</p>
             <h2 className="mt-3 font-serif text-3xl">{t}</h2>
             <p className="mt-2 text-ink-2">{d}</p>
           </div>

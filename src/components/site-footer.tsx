@@ -7,10 +7,10 @@ const TOP_STATES = ["CA", "TX", "FL", "AZ", "KS", "IL", "IA", "OK", "MS", "AL", 
 
 export function SiteFooter() {
   return (
-    <footer className="mt-24 bg-field text-paper">
+    <footer className="mt-24 border-t-4 border-gold bg-field text-paper">
       <div className="wrap grid gap-12 py-16 md:grid-cols-[1.3fr_1fr_1fr_1fr]">
         <div>
-          <Wordmark light />
+          <Wordmark light height={96} />
           <p className="mt-5 max-w-xs text-[15px] leading-relaxed text-paper/70">
             The transfer portal for junior college athletes, in every sport. Athletes list free. Four-year coaches search free.
           </p>
@@ -48,7 +48,7 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-paper/15">
         <div className="wrap flex flex-col justify-between gap-2 py-6 text-[12px] text-paper/45 sm:flex-row">
-          <span>© {new Date().getFullYear()} The JUCO Portal. Not affiliated with the NJCAA, CCCAA or NWAC.</span>
+          <span>© {new Date().getFullYear()} JUCO Portal. Not affiliated with the NJCAA, CCCAA or NWAC.</span>
           <span>Coach contacts come from official college athletics websites. <Link className="underline" href="/about">Sources</Link></span>
         </div>
       </div>

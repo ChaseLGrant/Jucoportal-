@@ -1,4 +1,4 @@
-// The JUCO Portal — data model (PostgreSQL).
+// JUCO Portal — data model (PostgreSQL).
 // Sport-agnostic: every Program and Player carries a `sport` key; sport-specific
 // positions, measurables and stat lines are defined in src/lib/sports.ts and
 // stored as JSON, so adding softball, basketball or football later is config, not a migration.
