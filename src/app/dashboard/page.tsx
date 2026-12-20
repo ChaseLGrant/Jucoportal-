@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db";
 import { getSession } from "@/lib/auth";
 import { publicPlayerSelect, keyLine, schoolOf } from "@/lib/data";
+import { sportOf } from "@/lib/sports";
 import { ProfileBuilder, type BuilderPlayer } from "@/components/profile-builder";
 import { LogoutButton } from "@/components/logout-button";
 import { BoardNote, RemoveFromBoard } from "@/components/board-client";
@@ -19,16 +20,16 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
   const welcome = (await searchParams).welcome;
 
   if (s.role === "PLAYER") {
-    const p = await prisma.player.findUnique({ where: { userId: s.uid }, include: { program: { select: { id: true, school: true, state: true, division: true } } } });
+    const p = await prisma.player.findUnique({ where: { userId: s.uid }, include: { program: { select: { id: true, school: true, state: true, association: true } } } });
     if (!p) redirect("/join/player");
     const init: BuilderPlayer = {
-      id: p.id, slug: p.slug, firstName: p.firstName, lastName: p.lastName, primaryPosition: p.primaryPosition, positions: p.positions,
+      id: p.id, slug: p.slug, sport: p.sport, firstName: p.firstName, lastName: p.lastName, primaryPosition: p.primaryPosition, positions: p.positions,
       bats: p.bats, throws: p.throws, heightIn: p.heightIn, weightLb: p.weightLb, classYear: p.classYear, gradYear: p.gradYear, transferTerm: p.transferTerm,
       eligibility: p.eligibility, status: p.status, committedTo: p.committedTo, hometown: p.hometown, homeState: p.homeState, highSchool: p.highSchool,
       measurables: (p.measurables || {}) as Record<string, string>, stats: (p.stats || {}) as BuilderPlayer["stats"], statsSeason: p.statsSeason, videos: p.videos,
       gpa: p.gpa, units: p.units, major: p.major, academicNotes: p.academicNotes, email: p.email, phone: p.phone, twitter: p.twitter, bio: p.bio,
       published: p.published, hasPhoto: !!p.photoType, photoSrc: p.photoType ? `/api/photo/${p.id}?v=${p.photoUpdatedAt?.getTime() || 0}` : null,
-      school: p.program ? { id: p.program.id, school: p.program.school, state: p.program.state, division: p.program.division } : p.schoolName ? { school: p.schoolName } : null,
+      school: p.program ? { id: p.program.id, school: p.program.school, state: p.program.state, division: p.program.association } : p.schoolName ? { school: p.schoolName } : null,
       views: p.views,
     };
     return (
@@ -37,7 +38,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
           <div>
             <p className="eyebrow">{welcome ? "You're on the board" : "Your profile"}</p>
             <h1 className="h-display mt-3 text-5xl">{welcome ? <>Welcome, <span className="italic">{p.firstName}</span>.</> : <>{p.firstName} <span className="italic">{p.lastName}</span></>}</h1>
-            {welcome && <p className="mt-3 max-w-xl text-ink-2">Your profile is live. Every section you add moves you up in coach searches. Start with a photo and your numbers.</p>}
+            {welcome && <p className="mt-3 max-w-xl text-ink-2">Your profile is live. Every section you add moves you up in coach searches. Start with a photo and your numbers for {sportOf(p.sport).noun}.</p>}
           </div>
           <LogoutButton />
         </header>
@@ -55,13 +56,13 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
     <div className="wrap py-10">
       <header className="flex flex-col justify-between gap-4 border-b border-ink pb-6 sm:flex-row sm:items-end">
         <div>
-          <p className="eyebrow">{me?.coach ? `${me.coach.school} · ${me.coach.level}` : "Admin"}{me?.coach?.verified ? " · ✓ Verified" : ""}</p>
+          <p className="eyebrow">{me?.coach ? `${me.coach.school} · ${sportOf(me.coach.sport).name} · ${me.coach.level}` : "Admin"}{me?.coach?.verified ? " · ✓ Verified" : ""}</p>
           <h1 className="h-display mt-3 text-5xl">Your <span className="italic">board</span></h1>
-          <p className="mt-2 text-ink-2">{board.length} saved {board.length === 1 ? "player" : "players"}.</p>
+          <p className="mt-2 text-ink-2">{board.length} saved {board.length === 1 ? "athlete" : "athletes"}.</p>
         </div>
         <div className="flex items-center gap-4">
           {s.role === "ADMIN" && <Link href="/admin" className="btn-line btn-sm">Admin</Link>}
-          <Link href="/players" className="btn-ink btn-sm">Search players</Link><LogoutButton />
+          <Link href={me?.coach ? `/players?sport=${me.coach.sport}` : "/players"} className="btn-ink btn-sm">Search {me?.coach ? sportOf(me.coach.sport).name.toLowerCase() : "athletes"}</Link><LogoutButton />
         </div>
       </header>
       {board.length ? (
@@ -73,11 +74,11 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
                 <div className="h-20 w-16 overflow-hidden rounded-lg"><Avatar p={p} text="text-xl" /></div>
                 <div className="min-w-0">
                   <Link href={`/players/${p.slug}`} className="font-serif text-xl hover:text-field">{p.firstName} {p.lastName}</Link>
-                  <p className="truncate text-[13px] text-ink-3">{p.primaryPosition} · {schoolOf(p)} · {p.transferTerm || p.gradYear || ""}</p>
+                  <p className="truncate text-[13px] text-ink-3">{sportOf(p.sport).name} · {p.primaryPosition} · {schoolOf(p)} · {p.transferTerm || p.gradYear || ""}</p>
                   <p className="num mt-1 text-[12px] text-ink-2">{keyLine(p).map((k) => `${k.label} ${k.value}`).join("  ·  ")}</p>
                 </div>
                 <div className="space-y-1.5 text-[13px]">
-                  <p className="eyebrow">Player</p>
+                  <p className="eyebrow">Athlete</p>
                   <div className="flex flex-wrap gap-1.5">
                     {p.phone ? <a href={telHref(p.phone)} className="chip hover:border-ink">Call {p.phone}</a> : null}
                     {p.email ? <a href={`mailto:${p.email}`} className="chip hover:border-ink">Email</a> : null}
@@ -97,8 +98,8 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
       ) : (
         <div className="mt-8 rounded-2xl border border-dashed border-ink/30 p-10 text-center">
           <p className="font-serif text-3xl">Your board is empty.</p>
-          <p className="mx-auto mt-2 max-w-md text-ink-2">Search players and tap &ldquo;Save to board&rdquo; on any profile. Notes you add here are private to you.</p>
-          <Link href="/players" className="btn-ink mt-6">Search players</Link>
+          <p className="mx-auto mt-2 max-w-md text-ink-2">Search athletes and tap &ldquo;Save to board&rdquo; on any profile. Notes you add here are private to you.</p>
+          <Link href={me?.coach ? `/players?sport=${me.coach.sport}` : "/players"} className="btn-ink mt-6">Search athletes</Link>
         </div>
       )}
     </div>

@@ -4,6 +4,13 @@ const nextConfig = {
   poweredByHeader: false,
   eslint: { ignoreDuringBuilds: true },
   outputFileTracingIncludes: { "/**": ["./src/app/_og/*.ttf"] },
+  async redirects() {
+    // Pre-multi-sport URLs were baseball-only.
+    return [
+      { source: "/conferences/:slug", destination: "/baseball/conference/:slug", permanent: true },
+      { source: "/levels/:slug", destination: "/baseball/level/:slug", permanent: true },
+    ];
+  },
   async headers() {
     return [
       { source: "/(dashboard|admin|login)(.*)", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },

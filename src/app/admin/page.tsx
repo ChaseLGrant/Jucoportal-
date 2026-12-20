@@ -5,14 +5,16 @@ import { prisma } from "@/lib/db";
 import { getSession } from "@/lib/auth";
 import { AdminToggle, AdminDelete, ProgramEditor } from "@/components/admin-client";
 import { LogoutButton } from "@/components/logout-button";
+import { SPORT_LIST, isSport, sportName } from "@/lib/sports";
+import { schoolHref } from "@/lib/data";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Admin", robots: { index: false, follow: false } };
 
-export default async function Admin({ searchParams }: { searchParams: Promise<{ tab?: string; q?: string }> }) {
+export default async function Admin({ searchParams }: { searchParams: Promise<{ tab?: string; q?: string; sport?: string }> }) {
   const s = await getSession();
   if (s?.role !== "ADMIN") redirect("/login?next=/admin");
-  const { tab = "overview", q = "" } = await searchParams;
+  const { tab = "overview", q = "", sport = "" } = await searchParams;
   const since = new Date(Date.now() - 7 * 864e5);
   const [players, players7, coaches, coaches7, programs, withName, withEmail, withPhone, shortlists, views] = await Promise.all([
     prisma.player.count(), prisma.player.count({ where: { createdAt: { gte: since } } }),
@@ -52,7 +54,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
 
       {tab === "players" && <PlayersTab q={q} />}
       {tab === "coaches" && <CoachesTab />}
-      {tab === "programs" && <ProgramsTab q={q} />}
+      {tab === "programs" && <ProgramsTab q={q} sport={isSport(sport) ? sport : ""} />}
     </div>
   );
 }
@@ -69,7 +71,7 @@ async function PlayersTab({ q }: { q: string }) {
           <li key={p.id} className="flex flex-col gap-2 p-4 md:flex-row md:items-center md:justify-between">
             <div className="min-w-0">
               <Link href={`/players/${p.slug}`} className="font-serif text-lg hover:text-field">{p.firstName} {p.lastName}</Link>{p.isTest && <span className="chip ml-2">test</span>}
-              <p className="text-[13px] text-ink-3">{p.primaryPosition} · {p.program?.school || p.schoolName} · {p.user?.email || p.email} · {p.views} views · joined {p.createdAt.toLocaleDateString()}</p>
+              <p className="text-[13px] text-ink-3">{sportName(p.sport)} · {p.primaryPosition} · {p.program?.school || p.schoolName} · {p.user?.email || p.email} · {p.views} views · joined {p.createdAt.toLocaleDateString()}</p>
             </div>
             <div className="flex flex-wrap gap-1.5">
               <AdminToggle action="player.publish" id={p.id} value={p.published} on="Live" off="Hidden" />
@@ -91,7 +93,7 @@ async function CoachesTab() {
       {rows.map((u) => (
         <li key={u.id} className="flex flex-col gap-2 p-4 md:flex-row md:items-center md:justify-between">
           <div><p className="font-serif text-lg">{u.name}{u.isTest && <span className="chip ml-2">test</span>}</p>
-            <p className="text-[13px] text-ink-3">{u.coach?.title ? u.coach.title + ", " : ""}{u.coach?.school} · {u.coach?.level} · {u.email}{u.coach?.phone ? ` · ${u.coach.phone}` : ""} · {u._count.shortlist} saved</p></div>
+            <p className="text-[13px] text-ink-3">{u.coach?.title ? u.coach.title + ", " : ""}{u.coach?.school} · {sportName(u.coach?.sport)} · {u.coach?.level} · {u.email}{u.coach?.phone ? ` · ${u.coach.phone}` : ""} · {u._count.shortlist} saved</p></div>
           <div className="flex gap-1.5">{u.coach && <AdminToggle action="coach.verify" id={u.coach.id} value={u.coach.verified} on="✓ Verified" off="Verify" />}<AdminDelete action="user.delete" id={u.id} /></div>
         </li>
       ))}
@@ -100,21 +102,27 @@ async function CoachesTab() {
   );
 }
 
-async function ProgramsTab({ q }: { q: string }) {
+async function ProgramsTab({ q, sport }: { q: string; sport: string }) {
   const rows = await prisma.program.findMany({
-    where: q ? { school: { contains: q, mode: "insensitive" } } : { OR: [{ headCoachName: null }, { headCoachEmail: null }, { headCoachPhone: null }] },
-    orderBy: [{ division: "asc" }, { school: "asc" }], take: 600 });
+    where: { ...(sport ? { sport } : {}), ...(q ? { school: { contains: q, mode: "insensitive" } } : { OR: [{ headCoachName: null }, { headCoachEmail: null }, { headCoachPhone: null }] }) },
+    orderBy: [{ school: "asc" }, { sport: "asc" }], take: 600 });
+  const bySport = await prisma.program.groupBy({ by: ["sport"], _count: { _all: true, headCoachName: true } });
   return (
     <div className="mt-8">
       <p className="mb-3 text-sm text-ink-3">{q ? "Search results." : `Coverage gaps: ${rows.length} programs missing a coach name, email or phone.`} Fill from the college&rsquo;s official staff page and paste that page as the source.</p>
-      <form className="mb-4 flex max-w-md gap-2"><input type="hidden" name="tab" value="programs" /><input name="q" defaultValue={q} className="input" placeholder="Find a school" /><button className="btn-ink">Go</button></form>
+      <div className="mb-4 flex flex-wrap gap-1.5 font-mono text-[12px]">
+        <Link href="/admin?tab=programs" className={`chip ${!sport ? "!border-ink" : ""}`}>All sports</Link>
+        {SPORT_LIST.filter((s) => bySport.some((b) => b.sport === s.slug)).map((s) => { const b = bySport.find((x) => x.sport === s.slug)!; return (
+          <Link key={s.slug} href={`/admin?tab=programs&sport=${s.slug}`} className={`chip ${sport === s.slug ? "!border-ink" : ""}`}>{s.name} · {b._count.headCoachName}/{b._count._all} coaches</Link>); })}
+      </div>
+      <form className="mb-4 flex max-w-md gap-2"><input type="hidden" name="tab" value="programs" />{sport && <input type="hidden" name="sport" value={sport} />}<input name="q" defaultValue={q} className="input" placeholder="Find a school" /><button className="btn-ink">Go</button></form>
       <ul className="divide-y divide-line rounded-2xl border border-line bg-[#FBF9F4]">
         {rows.map((p) => (
           <li key={p.id} className="p-4">
             <div className="flex flex-col justify-between gap-2 md:flex-row md:items-center">
-              <div><Link href={`/programs/${p.slug}`} className="font-serif text-lg hover:text-field">{p.school}</Link>
+              <div><Link href={schoolHref(p, p.sport)} className="font-serif text-lg hover:text-field">{p.school}</Link> <span className="chip ml-1">{sportName(p.sport)}</span>
                 <p className="text-[13px] text-ink-3">{p.division} · {p.state} · {p.headCoachName || "— no coach"} · {p.headCoachEmail || "— no email"} · {p.headCoachPhone || "— no phone"}{p.athleticsUrl && <> · <a className="underline" target="_blank" href={p.athleticsUrl}>athletics site</a></>}</p></div>
-              <ProgramEditor p={p} />
+              <div className="flex flex-wrap gap-1.5"><ProgramEditor p={p} /><ProgramEditor p={p} addSport /></div>
             </div>
           </li>
         ))}

@@ -36,13 +36,13 @@
   "logoUrl": "https://media.ardorsportshub.com/media/405079646208525710/school-logos/405079646208525710.png",
   "nickname": null,
   "athleticsPhone": null,
-  "headCoachName": null,
-  "headCoachTitle": null,
-  "headCoachEmail": null,
-  "headCoachPhone": null,
-  "coachSourceUrl": null,
-  "coachCheckedAt": null,
-  "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Head coach not found on official athletics site yet.",
+  "headCoachName": "Mason Heyne",
+  "headCoachTitle": "Assistant Athletic Director/ Head Coach",
+  "headCoachEmail": "mheyne@allegany.edu",
+  "headCoachPhone": "(301) 784-5267",
+  "coachSourceUrl": "https://acmtrojans.com/sports/baseball/coaches",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
+  "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-20"
  },
  {
@@ -64,7 +64,7 @@
   "headCoachEmail": "tharris@allencc.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://allencc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-6"
  },
@@ -87,7 +87,7 @@
   "headCoachEmail": null,
   "headCoachPhone": null,
   "coachSourceUrl": "https://alpenacc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-12"
  },
@@ -110,7 +110,7 @@
   "headCoachEmail": null,
   "headCoachPhone": null,
   "coachSourceUrl": "https://alvincc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-14"
  },
@@ -156,7 +156,7 @@
   "headCoachEmail": null,
   "headCoachPhone": null,
   "coachSourceUrl": "https://angelina.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-14"
  },
@@ -179,7 +179,7 @@
   "headCoachEmail": "nbhoffner@aacc.edu",
   "headCoachPhone": "(410) 782-9064",
   "coachSourceUrl": "https://aacc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-20"
  },
@@ -202,7 +202,7 @@
   "headCoachEmail": "CoachHolmgren@yahoo.com",
   "headCoachPhone": "(651) 308-1652",
   "coachSourceUrl": "https://anoka.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-13"
  },
@@ -225,7 +225,7 @@
   "headCoachEmail": "jon.wente@azwestern.edu",
   "headCoachPhone": "(928) 344-7538",
   "coachSourceUrl": "https://arizonawestern.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-1"
  },
@@ -340,7 +340,7 @@
   "headCoachEmail": "BiggsB@bartonccc.edu",
   "headCoachPhone": "(620) 792-9373",
   "coachSourceUrl": "https://bartoncc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-6"
  },
@@ -409,7 +409,7 @@
   "headCoachEmail": "ngrasso@bergen.edu",
   "headCoachPhone": "(201) 447-7182",
   "coachSourceUrl": "https://bergencc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-19"
  },
@@ -455,7 +455,7 @@
   "headCoachEmail": "Chris.Harris@BSCC.edu",
   "headCoachPhone": "(800) 648-3271 ext. 5743",
   "coachSourceUrl": "https://www.athletics.bscc.edu/baseballroster",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-22"
  },
@@ -501,7 +501,7 @@
   "headCoachEmail": "Lorberr@bhc.edu",
   "headCoachPhone": "(309) 796-5000",
   "coachSourceUrl": "https://www.bhc.edu/athletics/mens-basketball/baseball/",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-4"
  },
@@ -524,7 +524,7 @@
   "headCoachEmail": "dusty.hart@blinn.edu",
   "headCoachPhone": "(979) 830-4334",
   "coachSourceUrl": "https://buccaneersports.com/sports/baseball/coaches",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-14"
  },
@@ -547,7 +547,7 @@
   "headCoachEmail": "bgilliam@bpcc.edu",
   "headCoachPhone": "(318) 678-6319",
   "coachSourceUrl": "https://bpcc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-14"
  },
@@ -570,7 +570,7 @@
   "headCoachEmail": "jjohnson@brookdalecc.edu",
   "headCoachPhone": "(732) 224-2377",
   "coachSourceUrl": "https://brookdale.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-19"
  },
@@ -616,7 +616,7 @@
   "headCoachEmail": null,
   "headCoachPhone": null,
   "coachSourceUrl": "https://bryantstratton.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-12"
  },
@@ -639,7 +639,7 @@
   "headCoachEmail": null,
   "headCoachPhone": null,
   "coachSourceUrl": "https://bryantstratton.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-10"
  },
@@ -685,7 +685,7 @@
   "headCoachEmail": "kurt.dreher@bhcc.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://www.bhcc.edu/athletics/mensbaseball/",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-21"
  },
@@ -708,7 +708,7 @@
   "headCoachEmail": "swheeler5@butlercc.edu",
   "headCoachPhone": "(316) 322-3196",
   "coachSourceUrl": "https://butlercc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-6"
  },
@@ -754,7 +754,7 @@
   "headCoachEmail": null,
   "headCoachPhone": null,
   "coachSourceUrl": "https://camdencc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-19"
  },
@@ -892,7 +892,7 @@
   "headCoachEmail": "dblue@ccbcmd.edu",
   "headCoachPhone": "(443) 840-4996",
   "coachSourceUrl": "https://ccbccatonsville.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-20"
  },
@@ -938,7 +938,7 @@
   "headCoachEmail": "knightsbaseball@ccbcmd.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://ccbcessex.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-20"
  },
@@ -961,7 +961,7 @@
   "headCoachEmail": null,
   "headCoachPhone": null,
   "coachSourceUrl": "https://cecil.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-20"
  },
@@ -984,7 +984,7 @@
   "headCoachEmail": "lthomas29@cacc.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://cacc.edu/cacc-life/baseball",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-22"
  },
@@ -1007,7 +1007,7 @@
   "headCoachEmail": "Sean.Cashman@centralaz.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://centralaz.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-1"
  },
@@ -1076,7 +1076,7 @@
   "headCoachEmail": "james.turk@cgc.edu",
   "headCoachPhone": "(480) 732-7177",
   "coachSourceUrl": "https://cgccathletics.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-1"
  },
@@ -1145,7 +1145,7 @@
   "headCoachEmail": null,
   "headCoachPhone": null,
   "coachSourceUrl": "https://chesapeake.prestosports.com/sports/bsb/2026-27/roster",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-20"
  },
@@ -1191,7 +1191,7 @@
   "headCoachEmail": "david.white@cisco.edu",
   "headCoachPhone": "(254) 442-5172",
   "coachSourceUrl": "https://cisco.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-5"
  },
@@ -1214,7 +1214,7 @@
   "headCoachEmail": "shankins@ccc.edu",
   "headCoachPhone": "(773) 602-5588",
   "coachSourceUrl": "https://citycollegeofchicagoathletics.com/sports/baseball/roster",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-4"
  },
@@ -1237,7 +1237,7 @@
   "headCoachEmail": "shankins@ccc.edu",
   "headCoachPhone": "(773) 602-5588",
   "coachSourceUrl": "https://citycollegeofchicagoathletics.com/sports/baseball/roster",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-4"
  },
@@ -1260,7 +1260,7 @@
   "headCoachEmail": "dakota.greer@cctx.edu",
   "headCoachPhone": "(806) 874-3571",
   "coachSourceUrl": "https://clarendon.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-5"
  },
@@ -1352,7 +1352,7 @@
   "headCoachEmail": "egilliland@cloud.edu",
   "headCoachPhone": "(800) 729-5101",
   "coachSourceUrl": "https://cloudtbirds.com/sports/baseball/coaches",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-6"
  },
@@ -1375,7 +1375,7 @@
   "headCoachEmail": "abiggs@coahomacc.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://coahomasports.com/sports/baseball/coaches",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-23"
  },
@@ -1398,7 +1398,7 @@
   "headCoachEmail": "matt.collins@coastalalabama.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://coastalcoyotesnorth.com/sports/baseball/coaches",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-22"
  },
@@ -1421,7 +1421,7 @@
   "headCoachEmail": "jd.pruitt@coastalalabama.edu",
   "headCoachPhone": "(251) 580-2150",
   "coachSourceUrl": "https://coastalcoyotessouth.com/sports/baseball/coaches",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-22"
  },
@@ -1444,7 +1444,7 @@
   "headCoachEmail": "jgrishman@coastalbend.edu",
   "headCoachPhone": "(361) 354-2352",
   "coachSourceUrl": "https://cbc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-14"
  },
@@ -1467,7 +1467,7 @@
   "headCoachEmail": "inglehart@cochise.edu",
   "headCoachPhone": "(520) 417-4111",
   "coachSourceUrl": "https://cochise.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-1"
  },
@@ -1490,7 +1490,7 @@
   "headCoachEmail": "jake.martin@coffeyville.edu",
   "headCoachPhone": "(620) 252-7119",
   "coachSourceUrl": "https://coffeyville.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-6"
  },
@@ -1513,7 +1513,7 @@
   "headCoachEmail": "ryan.carter@colbycc.edu",
   "headCoachPhone": "(785) 460-5447",
   "coachSourceUrl": "https://colbycc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-6"
  },
@@ -1536,7 +1536,7 @@
   "headCoachEmail": "smithm@cf.edu",
   "headCoachPhone": "(352) 854-2322 ext. 1571",
   "coachSourceUrl": "https://cfpatriots.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-8"
  },
@@ -1559,7 +1559,7 @@
   "headCoachEmail": "leahyp314@cod.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://gochapsgo.com/sports/baseball/coaches",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-4"
  },
@@ -1582,7 +1582,7 @@
   "headCoachEmail": "hcummings@clcillinois.edu",
   "headCoachPhone": "(847) 543-2686",
   "coachSourceUrl": "https://clclancers.com/sports/baseball/coaches",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-4"
  },
@@ -1605,7 +1605,7 @@
   "headCoachEmail": "bwalker@csi.edu",
   "headCoachPhone": "(208) 732-6651",
   "coachSourceUrl": "https://athletics.csi.edu/sports/baseball/coaches",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-18"
  },
@@ -1628,7 +1628,7 @@
   "headCoachEmail": "bmsullivan1@csmd.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://csmd.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-20"
  },
@@ -1651,7 +1651,7 @@
   "headCoachEmail": "nick.aiello@csn.edu",
   "headCoachPhone": "(702) 651-3013",
   "coachSourceUrl": "https://csncoyotes.com/sports/baseball/coaches",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-1"
  },
@@ -1674,7 +1674,7 @@
   "headCoachEmail": "frank.mccollum@cncc.edu",
   "headCoachPhone": "(970) 675-3315",
   "coachSourceUrl": "https://athletics.cncc.edu/sports/baseball/coaches",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-18"
  },
@@ -1697,7 +1697,7 @@
   "headCoachEmail": null,
   "headCoachPhone": null,
   "coachSourceUrl": "https://columbiagreene.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-3"
  },
@@ -1766,7 +1766,7 @@
   "headCoachEmail": null,
   "headCoachPhone": null,
   "coachSourceUrl": "https://ccri.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-21"
  },
@@ -1789,7 +1789,7 @@
   "headCoachEmail": "pk@connorsstate.edu",
   "headCoachPhone": "(918) 463-6218",
   "coachSourceUrl": "https://connors.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-2"
  },
@@ -1812,7 +1812,7 @@
   "headCoachEmail": "kyle.flessner@colin.edu",
   "headCoachPhone": "(601) 643-8412",
   "coachSourceUrl": "https://colin.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-23"
  },
@@ -1881,7 +1881,7 @@
   "headCoachEmail": "TravisLallemand@Crowder.edu",
   "headCoachPhone": "(417) 455-5626",
   "coachSourceUrl": "https://crowder.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-16"
  },
@@ -1904,7 +1904,7 @@
   "headCoachEmail": "jacob.e.tobin@gmail.com",
   "headCoachPhone": null,
   "coachSourceUrl": "https://bmccathletics.com/sports/baseball/coaches",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-15"
  },
@@ -1927,7 +1927,7 @@
   "headCoachEmail": "adolfo.dejesus@bcc.cuny.edu",
   "headCoachPhone": "(718) 289-5265",
   "coachSourceUrl": "https://bronxbroncos.com/sports/baseball/coaches",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-15"
  },
@@ -1950,7 +1950,7 @@
   "headCoachEmail": "Brian.Friedman@kbcc.cuny.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://kccathletics.com/sports/baseball/coaches",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-15"
  },
@@ -1973,7 +1973,7 @@
   "headCoachEmail": "treynolds@qcc.cuny.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://qcctigers.com/sports/baseball/coaches",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-15"
  },
@@ -2019,7 +2019,7 @@
   "headCoachEmail": "ronald.palmer@dakotacollege.edu",
   "headCoachPhone": "(701) 228-5494",
   "coachSourceUrl": "https://dakota.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-13"
  },
@@ -2134,7 +2134,7 @@
   "headCoachEmail": "JLeggett@dallascollege.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://richland.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-5"
  },
@@ -2157,7 +2157,7 @@
   "headCoachEmail": "c.hicks@dacc.edu",
   "headCoachPhone": "(217) 554-1542",
   "coachSourceUrl": "https://danvillejaguars.com/sports/baseball/coaches",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-24"
  },
@@ -2180,7 +2180,7 @@
   "headCoachEmail": null,
   "headCoachPhone": null,
   "coachSourceUrl": "https://dawson.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-13"
  },
@@ -2203,7 +2203,7 @@
   "headCoachEmail": "Brock.Moss@DaytonaState.edu",
   "headCoachPhone": "(386) 506-3405",
   "coachSourceUrl": "https://daytona.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-8"
  },
@@ -2295,7 +2295,7 @@
   "headCoachEmail": "colbycorlew@delta.edu",
   "headCoachPhone": "(989) 686-9423",
   "coachSourceUrl": "https://delta.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-12"
  },
@@ -2318,7 +2318,7 @@
   "headCoachEmail": "ngmishler@dmacc.edu",
   "headCoachPhone": "(515) 433-5032",
   "coachSourceUrl": "https://dmacc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-11"
  },
@@ -2341,7 +2341,7 @@
   "headCoachEmail": "jkelly@dc3.edu",
   "headCoachPhone": "(620) 227-9267",
   "coachSourceUrl": "https://goconqs.com/sports/baseball/coaches",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-6"
  },
@@ -2479,7 +2479,7 @@
   "headCoachEmail": "gallagherm@easternflorida.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://easternflorida.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-8"
  },
@@ -2502,7 +2502,7 @@
   "headCoachEmail": "jmerrill@eosc.edu",
   "headCoachPhone": "(918) 465-1889",
   "coachSourceUrl": "https://eosc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-2"
  },
@@ -2525,7 +2525,7 @@
   "headCoachEmail": "jkimbrel@eastms.edu",
   "headCoachPhone": "(662) 476-5067",
   "coachSourceUrl": "https://eastms.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-23"
  },
@@ -2548,7 +2548,7 @@
   "headCoachEmail": null,
   "headCoachPhone": null,
   "coachSourceUrl": "https://edison.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-12"
  },
@@ -2571,7 +2571,7 @@
   "headCoachEmail": "bangelo@elgin.edu",
   "headCoachPhone": "(847) 214-7133",
   "coachSourceUrl": "https://elgin.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-4"
  },
@@ -2594,7 +2594,7 @@
   "headCoachEmail": "Reece.Anderson@iavalley.edu",
   "headCoachPhone": "(641) 648-8711",
   "coachSourceUrl": "https://ellsworth.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-11"
  },
@@ -2709,7 +2709,7 @@
   "headCoachEmail": "James.Angora@flcc.edu",
   "headCoachPhone": "(585) 315-5112",
   "coachSourceUrl": "https://fingerlakes.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-3"
  },
@@ -2755,7 +2755,7 @@
   "headCoachEmail": "Zachary.Cole@fsw.edu",
   "headCoachPhone": "(239) 489-9298",
   "coachSourceUrl": "https://fsw.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-8"
  },
@@ -2778,7 +2778,7 @@
   "headCoachEmail": "brad.frick@fscj.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://fscj.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-8"
  },
@@ -2801,7 +2801,7 @@
   "headCoachEmail": "johnh@fortscott.edu",
   "headCoachPhone": "(620) 223-2700 ext. 7170",
   "coachSourceUrl": "https://fortscott.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-6"
  },
@@ -2847,7 +2847,7 @@
   "headCoachEmail": "rbennett@frederick.edu",
   "headCoachPhone": "(301) 846-2501",
   "coachSourceUrl": "https://frederickcc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-20"
  },
@@ -2870,7 +2870,7 @@
   "headCoachEmail": "mccuem@iecc.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://frontier.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-24"
  },
@@ -2893,7 +2893,7 @@
   "headCoachEmail": "dhenn14@nycap.rr.com",
   "headCoachPhone": null,
   "coachSourceUrl": "https://fmcc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-3"
  },
@@ -2985,7 +2985,7 @@
   "headCoachEmail": "eric.hallenbeck@garrettcollege.edu",
   "headCoachPhone": "(301) 387-3331",
   "coachSourceUrl": "https://garrett.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-20"
  },
@@ -3008,7 +3008,7 @@
   "headCoachEmail": "doty.shohn@gaston.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://gaston.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-10"
  },
@@ -3054,7 +3054,7 @@
   "headCoachEmail": "ssherman@genesee.edu",
   "headCoachPhone": "(585) 343-0055 ext. 6454",
   "coachSourceUrl": "https://geneseecc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-3"
  },
@@ -3072,13 +3072,13 @@
   "logoUrl": "https://media.ardorsportshub.com/media/405079645906535728/school-logos/405079645906535728.png",
   "nickname": null,
   "athleticsPhone": null,
-  "headCoachName": null,
-  "headCoachTitle": null,
-  "headCoachEmail": null,
-  "headCoachPhone": null,
-  "coachSourceUrl": null,
-  "coachCheckedAt": null,
-  "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Head coach not found on official athletics site yet.",
+  "headCoachName": "Ryan Ihle",
+  "headCoachTitle": "Athletic Director | Head Baseball Coach",
+  "headCoachEmail": "rihle@wallace.edu",
+  "headCoachPhone": "(334) 556-2430",
+  "coachSourceUrl": "https://wallacegovs.com/sports/baseball/coaches",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
+  "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-22"
  },
  {
@@ -3100,7 +3100,7 @@
   "headCoachEmail": "randy.putman@wallacestate.edu",
   "headCoachPhone": "(256) 352-8247",
   "coachSourceUrl": "https://wallacestate.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-22"
  },
@@ -3123,7 +3123,7 @@
   "headCoachEmail": "frank.elliott@wccs.edu",
   "headCoachPhone": "(334) 876-9340",
   "coachSourceUrl": "https://www.wccs.edu/news-events/athletics-1/mens-baseball",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-22"
  },
@@ -3169,7 +3169,7 @@
   "headCoachEmail": "joshua.simonis@gccaz.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://gauchoathletics.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-1"
  },
@@ -3215,7 +3215,7 @@
   "headCoachEmail": "tannerh@gordonstate.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://gordonstate.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-17"
  },
@@ -3238,7 +3238,7 @@
   "headCoachEmail": "meddingt@grcc.edu",
   "headCoachPhone": "(616) 450-9905",
   "coachSourceUrl": "https://grccraiders.com/sports/baseball/coaches",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-12"
  },
@@ -3261,7 +3261,7 @@
   "headCoachEmail": "hernandezc@grayson.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://grayson.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-5"
  },
@@ -3330,7 +3330,7 @@
   "headCoachEmail": "sbjennings@hagerstowncc.edu",
   "headCoachPhone": "(240) 500-2366",
   "coachSourceUrl": "https://hagerstown.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-20"
  },
@@ -3353,7 +3353,7 @@
   "headCoachEmail": "jhouser@harford.edu",
   "headCoachPhone": "(717) 515-7310",
   "coachSourceUrl": "https://harfordathletics.com/sports/baseball/coaches",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-20"
  },
@@ -3376,7 +3376,7 @@
   "headCoachEmail": "Chris.Razo@heartland.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://heartlandhawks.com/sports/baseball/coaches",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-24"
  },
@@ -3399,7 +3399,7 @@
   "headCoachEmail": null,
   "headCoachPhone": null,
   "coachSourceUrl": "https://www.hfcc.edu/athletics/baseball",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-12"
  },
@@ -3422,7 +3422,7 @@
   "headCoachEmail": "Harringmj@herkimer.edu",
   "headCoachPhone": "(315) 866-0300 ext. 8305",
   "coachSourceUrl": "https://herkimer.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-3"
  },
@@ -3445,7 +3445,7 @@
   "headCoachEmail": "tdelong@highlandcc.edu",
   "headCoachPhone": "(785) 442-6043",
   "coachSourceUrl": "https://scottieathletics.com/sports/baseball/coaches",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-6"
  },
@@ -3491,7 +3491,7 @@
   "headCoachEmail": "crateike@hillcollege.edu",
   "headCoachPhone": "(254) 659-7961",
   "coachSourceUrl": "https://hillcollege.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-5"
  },
@@ -3514,7 +3514,7 @@
   "headCoachEmail": "rleaton@hccfl.edu",
   "headCoachPhone": "(813) 253-7394",
   "coachSourceUrl": "https://hillsboroughcc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-8"
  },
@@ -3560,7 +3560,7 @@
   "headCoachEmail": "grovej@hocking.edu",
   "headCoachPhone": "(740) 753-7206",
   "coachSourceUrl": "https://hocking.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-12"
  },
@@ -3583,7 +3583,7 @@
   "headCoachEmail": "achamblee@holmescc.edu",
   "headCoachPhone": "(662) 472-9124",
   "coachSourceUrl": "https://holmescc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-23"
  },
@@ -3606,7 +3606,7 @@
   "headCoachEmail": null,
   "headCoachPhone": null,
   "coachSourceUrl": "https://holyokecc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-21"
  },
@@ -3652,7 +3652,7 @@
   "headCoachEmail": "j.parrow@hvcc.edu",
   "headCoachPhone": "(518) 629-7328",
   "coachSourceUrl": "https://hvcc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-3"
  },
@@ -3675,7 +3675,7 @@
   "headCoachEmail": "nehlsb@hutchcc.edu",
   "headCoachPhone": "(620) 694-2441",
   "coachSourceUrl": "https://hutchinson.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-6"
  },
@@ -3698,7 +3698,7 @@
   "headCoachEmail": "bkelley@icc.edu",
   "headCoachPhone": "(309) 694-5427",
   "coachSourceUrl": "https://illinoiscentralcougars.com/sports/baseball/coaches",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-24"
  },
@@ -3721,7 +3721,7 @@
   "headCoachEmail": "handelsmand@iecc.edu",
   "headCoachPhone": "(618) 395-7777 ext. 2131",
   "coachSourceUrl": "https://olneycentral.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-24"
  },
@@ -3744,7 +3744,7 @@
   "headCoachEmail": "nick_harsted@ivcc.edu",
   "headCoachPhone": "(815) 224-0505",
   "coachSourceUrl": "https://ivcc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-4"
  },
@@ -3767,7 +3767,7 @@
   "headCoachEmail": "Dru.Sebastian@indianhills.edu",
   "headCoachPhone": "(641) 856-2143",
   "coachSourceUrl": "https://indianhills.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-11"
  },
@@ -3790,7 +3790,7 @@
   "headCoachEmail": "ftorre@irsc.edu",
   "headCoachPhone": "(772) 462-7737",
   "coachSourceUrl": "https://irsc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-8"
  },
@@ -3813,7 +3813,7 @@
   "headCoachEmail": "stein@iowacentral.edu",
   "headCoachPhone": "(515) 574-1361",
   "coachSourceUrl": "https://ictritons.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-11"
  },
@@ -3836,7 +3836,7 @@
   "headCoachEmail": "rhlavac@iowalakes.edu",
   "headCoachPhone": "(712) 362-0430",
   "coachSourceUrl": "https://iowacc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-11"
  },
@@ -3859,7 +3859,7 @@
   "headCoachEmail": "rcougill@iwcc.edu",
   "headCoachPhone": "(712) 325-3331",
   "coachSourceUrl": "https://iwcc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-11"
  },
@@ -3882,7 +3882,7 @@
   "headCoachEmail": "dslott@iccms.edu",
   "headCoachPhone": "(662) 862-8118",
   "coachSourceUrl": "https://itawamba.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-23"
  },
@@ -3905,7 +3905,7 @@
   "headCoachEmail": "SmithRichardT@jccmi.edu",
   "headCoachPhone": "(517) 796-8592",
   "coachSourceUrl": "https://jccmi.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-12"
  },
@@ -3951,7 +3951,7 @@
   "headCoachEmail": "JericoWeitzel@sunyjcc.edu",
   "headCoachPhone": "(716) 378-3629",
   "coachSourceUrl": "https://sunyjcc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-3"
  },
@@ -3974,7 +3974,7 @@
   "headCoachEmail": "zbone@jeffco.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://jeffco.prestosports.com/sports/bsb/2025-26/roster",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-16"
  },
@@ -3997,7 +3997,7 @@
   "headCoachEmail": null,
   "headCoachPhone": null,
   "coachSourceUrl": "https://jeffersoncc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-3"
  },
@@ -4043,7 +4043,7 @@
   "headCoachEmail": "cameron.chafetz@calhoun.edu",
   "headCoachPhone": "(256) 306-2840",
   "coachSourceUrl": "https://calhouncc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-22"
  },
@@ -4066,7 +4066,7 @@
   "headCoachEmail": "ehorner1@jccc.edu",
   "headCoachPhone": "(913) 469-8500 ext. 4621",
   "coachSourceUrl": "https://jccc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-6"
  },
@@ -4107,13 +4107,13 @@
   "logoUrl": "https://media.ardorsportshub.com/media/405079647282267780/school-logos/405079647282267780.png",
   "nickname": null,
   "athleticsPhone": null,
-  "headCoachName": null,
-  "headCoachTitle": null,
-  "headCoachEmail": null,
-  "headCoachPhone": null,
-  "coachSourceUrl": null,
-  "coachCheckedAt": null,
-  "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Head coach not found on official athletics site yet.",
+  "headCoachName": "Gregg Braun",
+  "headCoachTitle": "Director of Athletics/Head Baseball Coach",
+  "headCoachEmail": "gbraun@jjc.edu",
+  "headCoachPhone": "(815) 280-2263",
+  "coachSourceUrl": "https://jjcwolves.com/sports/baseball/coaches",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
+  "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-4"
  },
  {
@@ -4135,7 +4135,7 @@
   "headCoachEmail": "wesley.thigpen@jcjc.edu",
   "headCoachPhone": "(601) 477-4088",
   "coachSourceUrl": "https://jcbobcats.com/sports/baseball/coaches",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-23"
  },
@@ -4158,7 +4158,7 @@
   "headCoachEmail": "sbennecke@kvcc.edu",
   "headCoachPhone": "(269) 488-4781",
   "coachSourceUrl": "https://kvcc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-12"
  },
@@ -4181,7 +4181,7 @@
   "headCoachEmail": "bshafer@kcc.edu",
   "headCoachPhone": "(815) 802-8613",
   "coachSourceUrl": "https://kankakeecc.prestosports.com/sports/bsb/2025-26/roster",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-4"
  },
@@ -4204,7 +4204,7 @@
   "headCoachEmail": "mgoldbeck@kckcc.edu",
   "headCoachPhone": "(913) 288-7348",
   "coachSourceUrl": "https://kckcc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-6"
  },
@@ -4227,7 +4227,7 @@
   "headCoachEmail": "mkoester@kaskaskia.edu",
   "headCoachPhone": "(618) 545-3327",
   "coachSourceUrl": "https://kaskaskia.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-24"
  },
@@ -4250,7 +4250,7 @@
   "headCoachEmail": "laskovye@kellogg.edu",
   "headCoachPhone": "(269) 965-3931 ext. 2536",
   "coachSourceUrl": "https://kelloggcc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-12"
  },
@@ -4296,7 +4296,7 @@
   "headCoachEmail": "jmaskivish@kish.edu",
   "headCoachPhone": "(815) 825-9502",
   "coachSourceUrl": "https://kishwaukee.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-4"
  },
@@ -4319,7 +4319,7 @@
   "headCoachEmail": null,
   "headCoachPhone": null,
   "coachSourceUrl": "https://www.labette.edu/athletics/baseball/26-27/roster.html",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-6"
  },
@@ -4365,7 +4365,7 @@
   "headCoachEmail": "hkrause2@lakelandcc.edu",
   "headCoachPhone": "(440) 525-7845",
   "coachSourceUrl": "https://lakelandcc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-12"
  },
@@ -4388,7 +4388,7 @@
   "headCoachEmail": "cpauley@lakemichigancollege.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://lakemichigancollege.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-12"
  },
@@ -4411,7 +4411,7 @@
   "headCoachEmail": null,
   "headCoachPhone": null,
   "coachSourceUrl": "https://lrsc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-13"
  },
@@ -4434,7 +4434,7 @@
   "headCoachEmail": "BillingR@lssc.edu",
   "headCoachPhone": "(352) 435-6420",
   "coachSourceUrl": "https://lssc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-8"
  },
@@ -4457,7 +4457,7 @@
   "headCoachEmail": "roberto.carrasco@lamarcc.edu",
   "headCoachPhone": "(719) 336-1679",
   "coachSourceUrl": "https://lamarcc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-9"
  },
@@ -4480,7 +4480,7 @@
   "headCoachEmail": null,
   "headCoachPhone": "(517) 483-1607",
   "coachSourceUrl": "https://lansing.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-12"
  },
@@ -4526,7 +4526,7 @@
   "headCoachEmail": "glsmith09@lenoircc.edu",
   "headCoachPhone": "(252) 527-6223",
   "coachSourceUrl": "https://www.lenoircc.edu/athletics/lancers-baseball/",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-10"
  },
@@ -4567,13 +4567,13 @@
   "logoUrl": "https://media.ardorsportshub.com/media/405079646913168930/school-logos/405079646913168930.png",
   "nickname": null,
   "athleticsPhone": null,
-  "headCoachName": null,
-  "headCoachTitle": null,
-  "headCoachEmail": null,
-  "headCoachPhone": null,
-  "coachSourceUrl": null,
-  "coachCheckedAt": null,
-  "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Head coach not found on official athletics site yet.",
+  "headCoachName": "Steve Torricelli",
+  "headCoachTitle": "Asst. Athletic Director/Head Baseball Coach",
+  "headCoachEmail": "steven.torricelli@llcc.edu",
+  "headCoachPhone": "(217) 786-4988",
+  "coachSourceUrl": "https://lincolnlandloggers.com/sports/baseball/coaches",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
+  "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-24"
  },
  {
@@ -4618,7 +4618,7 @@
   "headCoachEmail": "jsolomon@lorainccc.edu",
   "headCoachPhone": "(216) 403-9488",
   "coachSourceUrl": "https://loraincounty.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-12"
  },
@@ -4641,7 +4641,7 @@
   "headCoachEmail": "whardin@louisburg.edu",
   "headCoachPhone": "(919) 497-3328",
   "coachSourceUrl": "https://louisburg.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-10"
  },
@@ -4664,7 +4664,7 @@
   "headCoachEmail": "jwillis@lsue.edu",
   "headCoachPhone": "(337) 550-1417",
   "coachSourceUrl": "https://athletics.lsue.edu/sports/baseball/coaches",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-23"
  },
@@ -4710,7 +4710,7 @@
   "headCoachEmail": null,
   "headCoachPhone": null,
   "coachSourceUrl": "https://lbwcc.prestosports.com/sports/bsb/2025-26/roster",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-22"
  },
@@ -4733,7 +4733,7 @@
   "headCoachEmail": "caruson763@macomb.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://macombmonarchs.com/sports/baseball/coaches",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-12"
  },
@@ -4756,7 +4756,7 @@
   "headCoachEmail": "mdavenport@madisoncollege.edu",
   "headCoachPhone": "(608) 245-2109",
   "coachSourceUrl": "https://madisoncollegeathletics.com/sports/baseball/coaches",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-4"
  },
@@ -4802,7 +4802,7 @@
   "headCoachEmail": "ldickerson@marionmilitary.edu",
   "headCoachPhone": "(334) 683-2358",
   "coachSourceUrl": "https://marionmilitary.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-22"
  },
@@ -4825,7 +4825,7 @@
   "headCoachEmail": "Kevin.Kirkwold@iavalley.edu",
   "headCoachPhone": "(641) 844-5673",
   "coachSourceUrl": "https://marshalltown.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-11"
  },
@@ -4848,7 +4848,7 @@
   "headCoachEmail": "sblake5@massasoit.mass.edu",
   "headCoachPhone": "(508) 588-9100",
   "coachSourceUrl": "https://massasoit.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-21"
  },
@@ -4894,7 +4894,7 @@
   "headCoachEmail": "jleverton@mclennan.edu",
   "headCoachPhone": "(254) 299-8827",
   "coachSourceUrl": "https://mclennancc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-5"
  },
@@ -4917,7 +4917,7 @@
   "headCoachEmail": null,
   "headCoachPhone": null,
   "coachSourceUrl": "https://www.mccc.edu/pr/Sports/2022/Baseball_NewHeadCoach.html",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-19"
  },
@@ -4940,7 +4940,7 @@
   "headCoachEmail": "dsudduth@meridiancc.edu",
   "headCoachPhone": "(601) 484-8844",
   "coachSourceUrl": "https://meridian.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-23"
  },
@@ -4963,7 +4963,7 @@
   "headCoachEmail": "tcirelli@mesacc.edu",
   "headCoachPhone": "(480) 461-7562",
   "coachSourceUrl": "https://mesacc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-1"
  },
@@ -4986,7 +4986,7 @@
   "headCoachEmail": "aaron.meade@mcckc.edu",
   "headCoachPhone": "(816) 604-3504",
   "coachSourceUrl": "https://metropolitan.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-16"
  },
@@ -5009,7 +5009,7 @@
   "headCoachEmail": null,
   "headCoachPhone": null,
   "coachSourceUrl": "https://mdc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-8"
  },
@@ -5055,7 +5055,7 @@
   "headCoachEmail": "hrodriguez@midland.edu",
   "headCoachPhone": "(432) 685-5562",
   "coachSourceUrl": "https://midland.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-5"
  },
@@ -5101,7 +5101,7 @@
   "headCoachEmail": "olsenjm@mpcc.edu",
   "headCoachPhone": "(308) 345-8146",
   "coachSourceUrl": "https://mccookcc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-9"
  },
@@ -5124,7 +5124,7 @@
   "headCoachEmail": "guevarac@milescc.edu",
   "headCoachPhone": "(406) 874-6169",
   "coachSourceUrl": "https://miles.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-13"
  },
@@ -5147,7 +5147,7 @@
   "headCoachEmail": "boundsc2@matc.edu",
   "headCoachPhone": "(414) 571-4531",
   "coachSourceUrl": "https://matcstormers.com/sports/baseball/coaches",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-4"
  },
@@ -5170,7 +5170,7 @@
   "headCoachEmail": "bajones@mineralarea.edu",
   "headCoachPhone": "(573) 518-2244",
   "coachSourceUrl": "https://mineralarea.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-16"
  },
@@ -5285,7 +5285,7 @@
   "headCoachEmail": "joseph.kinley@mnwest.edu",
   "headCoachPhone": "(507) 370-0988",
   "coachSourceUrl": "https://mnwest.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-13"
  },
@@ -5308,7 +5308,7 @@
   "headCoachEmail": "mbianco@msdelta.edu",
   "headCoachPhone": "(662) 832-1109",
   "coachSourceUrl": "https://msdelta.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-23"
  },
@@ -5331,7 +5331,7 @@
   "headCoachEmail": "zachery.allen@mgccc.edu",
   "headCoachPhone": "(228) 990-3729",
   "coachSourceUrl": "https://mgccc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-23"
  },
@@ -5377,7 +5377,7 @@
   "headCoachEmail": "chrisf@macc.edu",
   "headCoachPhone": "(660) 263-4100",
   "coachSourceUrl": "https://moberly.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-16"
  },
@@ -5400,7 +5400,7 @@
   "headCoachEmail": "dwarren@mvcc.edu",
   "headCoachPhone": "(315) 792-5674",
   "coachSourceUrl": "https://mohawkvalley.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-3"
  },
@@ -5423,7 +5423,7 @@
   "headCoachEmail": "dbrust@monroecc.edu",
   "headCoachPhone": "(585) 292-2841",
   "coachSourceUrl": "https://monroe.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-3"
  },
@@ -5446,7 +5446,7 @@
   "headCoachEmail": "rcorbo@monroeu.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://monroeexpress.com/sports/baseball/coaches",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-15"
  },
@@ -5469,7 +5469,7 @@
   "headCoachEmail": "Daniel.Rascher@montgomerycollege.edu",
   "headCoachPhone": "(240) 567-7743",
   "coachSourceUrl": "https://montgomery.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-20"
  },
@@ -5515,7 +5515,7 @@
   "headCoachEmail": "zunkelt@morainevalley.edu",
   "headCoachPhone": "(708) 974-5298",
   "coachSourceUrl": "https://morainevalley.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-4"
  },
@@ -5538,7 +5538,7 @@
   "headCoachEmail": "christopher.wido@morton.edu",
   "headCoachPhone": "(708) 656-8000 ext. 1391",
   "coachSourceUrl": "https://gomcpanthers.com/sports/baseball/coaches",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-4"
  },
@@ -5561,7 +5561,7 @@
   "headCoachEmail": "bmorris@mscc.edu",
   "headCoachPhone": "(931) 393-1615",
   "coachSourceUrl": "https://motlow.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-7"
  },
@@ -5584,7 +5584,7 @@
   "headCoachEmail": "roger.christensen@mcc.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://mottcc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-12"
  },
@@ -5602,13 +5602,13 @@
   "logoUrl": "https://media.ardorsportshub.com/media/405079646493738442/school-logos/405079646493738442.png",
   "nickname": "Aggies",
   "athleticsPhone": null,
-  "headCoachName": null,
-  "headCoachTitle": null,
-  "headCoachEmail": null,
-  "headCoachPhone": null,
-  "coachSourceUrl": null,
-  "coachCheckedAt": null,
-  "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Head coach not found on official athletics site yet.",
+  "headCoachName": "Sam Bjorling",
+  "headCoachTitle": "Head Baseball Coach/Asst. Athletic Director",
+  "headCoachEmail": "sbjorling@mscok.edu",
+  "headCoachPhone": "(580) 387-7506",
+  "coachSourceUrl": "https://mscaggies.com/sports/baseball/coaches",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
+  "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-2"
  },
  {
@@ -5630,7 +5630,7 @@
   "headCoachEmail": "brian.houts@muskegoncc.edu",
   "headCoachPhone": "(616) 808-8045",
   "coachSourceUrl": "https://muskegoncc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-12"
  },
@@ -5653,7 +5653,7 @@
   "headCoachEmail": "Larry.Minor@ncc.edu",
   "headCoachPhone": "(516) 572-7522",
   "coachSourceUrl": "https://nassaulions.com/sports/baseball/coaches",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-15"
  },
@@ -5699,7 +5699,7 @@
   "headCoachEmail": "baseball@navarrocollege.edu",
   "headCoachPhone": "(903) 875-7477",
   "coachSourceUrl": "https://navarrobulldogs.com/sports/baseball/coaches",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-14"
  },
@@ -5722,7 +5722,7 @@
   "headCoachEmail": "smurry@neosho.edu",
   "headCoachPhone": "(620) 432-0378",
   "coachSourceUrl": "https://goneosho.com/sports/baseball/coaches",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-6"
  },
@@ -5768,7 +5768,7 @@
   "headCoachEmail": "cook@nmmi.edu",
   "headCoachPhone": "(575) 624-8282",
   "coachSourceUrl": "https://nmmi.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-5"
  },
@@ -5791,7 +5791,7 @@
   "headCoachEmail": null,
   "headCoachPhone": null,
   "coachSourceUrl": "https://www.nccspartans.com/sports/baseball/coaches",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-19"
  },
@@ -5814,7 +5814,7 @@
   "headCoachEmail": "jon.herbig@northark.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://www.northark.edu/athletics/baseball/",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-2"
  },
@@ -5860,7 +5860,7 @@
   "headCoachEmail": "amsmith@nctc.edu",
   "headCoachPhone": "(940) 668-4285",
   "coachSourceUrl": "https://nctcathletics.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-5"
  },
@@ -5883,7 +5883,7 @@
   "headCoachEmail": null,
   "headCoachPhone": null,
   "coachSourceUrl": "https://ndscs.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-13"
  },
@@ -5906,7 +5906,7 @@
   "headCoachEmail": "marcusc@northeast.edu",
   "headCoachPhone": "(402) 844-7301",
   "coachSourceUrl": "https://northeastcc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-11"
  },
@@ -5929,7 +5929,7 @@
   "headCoachEmail": null,
   "headCoachPhone": null,
   "coachSourceUrl": "https://njc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-9"
  },
@@ -5952,7 +5952,7 @@
   "headCoachEmail": "rdward@neo.edu",
   "headCoachPhone": "(918) 540-6131",
   "coachSourceUrl": "https://neo.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-2"
  },
@@ -5998,7 +5998,7 @@
   "headCoachEmail": "rwharrelson@nemcc.edu",
   "headCoachPhone": "(662) 720-7344",
   "coachSourceUrl": "https://nemcc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-23"
  },
@@ -6021,7 +6021,7 @@
   "headCoachEmail": null,
   "headCoachPhone": null,
   "coachSourceUrl": "https://www.andymorganbaseballcamps.com/?path=baseball",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-14"
  },
@@ -6090,7 +6090,7 @@
   "headCoachEmail": "chris.witzke@niacc.edu",
   "headCoachPhone": "(641) 422-4995",
   "coachSourceUrl": "https://niacctrojans.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-11"
  },
@@ -6108,13 +6108,13 @@
   "logoUrl": "https://media.ardorsportshub.com/media/405079647307433625/school-logos/405079647307433625.png",
   "nickname": null,
   "athleticsPhone": null,
-  "headCoachName": null,
-  "headCoachTitle": null,
-  "headCoachEmail": null,
-  "headCoachPhone": null,
-  "coachSourceUrl": null,
-  "coachCheckedAt": null,
-  "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Head coach not found on official athletics site yet.",
+  "headCoachName": "Jonathan Lund",
+  "headCoachTitle": "Head Baseball Coach / Assistant Men's Basketball Coach",
+  "headCoachEmail": "jonathan.lund@northlandcollege.edu",
+  "headCoachPhone": "(218) 683-8683",
+  "coachSourceUrl": "https://northlandpioneers.com/sports/baseball/coaches",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
+  "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-13"
  },
  {
@@ -6136,7 +6136,7 @@
   "headCoachEmail": "buenteln@nwfsc.edu",
   "headCoachPhone": "(850) 729-5268",
   "coachSourceUrl": "https://nwfsc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-8"
  },
@@ -6159,7 +6159,7 @@
   "headCoachEmail": "mdcarson@northwestms.edu",
   "headCoachPhone": "(662) 560-1108",
   "coachSourceUrl": "https://nwccrangers.com/sports/baseball/coaches",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-23"
  },
@@ -6251,7 +6251,7 @@
   "headCoachEmail": "baseball@ocean.edu",
   "headCoachPhone": "(732) 255-0400",
   "coachSourceUrl": "https://oceancc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-19"
  },
@@ -6274,7 +6274,7 @@
   "headCoachEmail": "jdesoto@odessa.edu",
   "headCoachPhone": "(432) 335-6352",
   "coachSourceUrl": "https://odessa.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-5"
  },
@@ -6297,7 +6297,7 @@
   "headCoachEmail": "r.j.piraino@sunyocc.edu",
   "headCoachPhone": "(315) 498-2842",
   "coachSourceUrl": "https://onondagalazers.com/sports/baseball/coaches",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-3"
  },
@@ -6343,7 +6343,7 @@
   "headCoachEmail": "drew.wold@otero.edu",
   "headCoachPhone": "(719) 384-6953",
   "coachSourceUrl": "https://otero.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-9"
  },
@@ -6366,7 +6366,7 @@
   "headCoachEmail": "john_parisho@owens.edu",
   "headCoachPhone": "(567) 661-7936",
   "coachSourceUrl": "https://owens.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-12"
  },
@@ -6389,7 +6389,7 @@
   "headCoachEmail": "thompsc1@pbsc.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://pbsc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-8"
  },
@@ -6435,7 +6435,7 @@
   "headCoachEmail": "victor.solis@paradisevalley.edu",
   "headCoachPhone": "(602) 787-7031",
   "coachSourceUrl": "https://pvcc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-1"
  },
@@ -6481,7 +6481,7 @@
   "headCoachEmail": "ZPych@parkland.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://athletics.parkland.edu/sports/baseball/coaches",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-24"
  },
@@ -6527,7 +6527,7 @@
   "headCoachEmail": "bnania@patrickhenry.edu",
   "headCoachPhone": "(276) 634-1083",
   "coachSourceUrl": "https://phcc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-10"
  },
@@ -6573,7 +6573,7 @@
   "headCoachEmail": null,
   "headCoachPhone": null,
   "coachSourceUrl": "https://www.avalonbaseballcamps.com/",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-23"
  },
@@ -6619,7 +6619,7 @@
   "headCoachEmail": null,
   "headCoachPhone": null,
   "coachSourceUrl": "https://pensacolastate.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-8"
  },
@@ -6665,7 +6665,7 @@
   "headCoachEmail": "kjacome@pima.edu",
   "headCoachPhone": "(520) 206-3260",
   "coachSourceUrl": "https://pima.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-1"
  },
@@ -6688,7 +6688,7 @@
   "headCoachEmail": "steason373@my.pittcc.edu",
   "headCoachPhone": "(252) 493-7680",
   "coachSourceUrl": "https://pittcc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-10"
  },
@@ -6711,7 +6711,7 @@
   "headCoachEmail": "acorbeil@polk.edu",
   "headCoachPhone": "(863) 297-1008",
   "coachSourceUrl": "https://polkeagles.com/sports/baseball/coaches",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-8"
  },
@@ -6757,7 +6757,7 @@
   "headCoachEmail": "dgilmore2@prairiestate.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://prairiestateathletics.com/sports/baseball/coaches",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-4"
  },
@@ -6780,7 +6780,7 @@
   "headCoachEmail": "toddr@prattcc.edu",
   "headCoachPhone": "(620) 450-2173",
   "coachSourceUrl": "https://prattcc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-6"
  },
@@ -6803,7 +6803,7 @@
   "headCoachEmail": "baseball@pgcc.edu",
   "headCoachPhone": "(301) 980-4071",
   "coachSourceUrl": "https://pgcc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-20"
  },
@@ -6826,7 +6826,7 @@
   "headCoachEmail": null,
   "headCoachPhone": null,
   "coachSourceUrl": "https://quincycollege.edu/mensbaseball/",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-21"
  },
@@ -6895,7 +6895,7 @@
   "headCoachEmail": null,
   "headCoachPhone": null,
   "coachSourceUrl": "https://raritan.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-19"
  },
@@ -6918,7 +6918,7 @@
   "headCoachEmail": null,
   "headCoachPhone": "(405) 422-1490",
   "coachSourceUrl": "https://www.redlandscc.edu/athletics/baseball.php",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-2"
  },
@@ -7010,7 +7010,7 @@
   "headCoachEmail": "tyler.hebrink@ridgewater.edu",
   "headCoachPhone": "(320) 905-0388",
   "coachSourceUrl": "https://ridgewater.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-13"
  },
@@ -7033,7 +7033,7 @@
   "headCoachEmail": "derek.hahn@riverland.edu",
   "headCoachPhone": "(952) 807-2075",
   "coachSourceUrl": "https://riverland.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-13"
  },
@@ -7079,7 +7079,7 @@
   "headCoachEmail": "jhouston@robeson.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://robeson.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-10"
  },
@@ -7102,7 +7102,7 @@
   "headCoachEmail": "Clark.Jones@rctc.edu",
   "headCoachPhone": "(507) 529-6298",
   "coachSourceUrl": "https://rctc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-13"
  },
@@ -7125,7 +7125,7 @@
   "headCoachEmail": null,
   "headCoachPhone": null,
   "coachSourceUrl": "https://rockinghamcc.edu/student-services/athletics/rcc-baseball/",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-10"
  },
@@ -7148,7 +7148,7 @@
   "headCoachEmail": "John.Greeley@sunyrockland.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://rocklandcc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-15"
  },
@@ -7166,13 +7166,13 @@
   "logoUrl": "https://media.ardorsportshub.com/media/405079647282267781/school-logos/405079647282267781.png",
   "nickname": null,
   "athleticsPhone": null,
-  "headCoachName": null,
-  "headCoachTitle": null,
-  "headCoachEmail": null,
-  "headCoachPhone": null,
-  "coachSourceUrl": null,
-  "coachCheckedAt": null,
-  "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Head coach not found on official athletics site yet.",
+  "headCoachName": "Chad Herren",
+  "headCoachTitle": "Head Baseball Coach/Assistant Athletic Director - Operations",
+  "headCoachEmail": "c.herren@rockvalleycollege.edu",
+  "headCoachPhone": "(815) 921-3820",
+  "coachSourceUrl": "https://rvcsports.com/sports/baseball/coaches",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
+  "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-4"
  },
  {
@@ -7309,7 +7309,7 @@
   "headCoachEmail": null,
   "headCoachPhone": null,
   "coachSourceUrl": "https://stlcc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-16"
  },
@@ -7332,7 +7332,7 @@
   "headCoachEmail": null,
   "headCoachPhone": null,
   "coachSourceUrl": "https://sccmightyoaks.prestosports.com/sports/bsb/2025-26/roster",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-19"
  },
@@ -7355,7 +7355,7 @@
   "headCoachEmail": "david.nelson@slcc.edu",
   "headCoachPhone": "(801) 957-4861",
   "coachSourceUrl": "https://slccbruins.com/sports/baseball/coaches",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-18"
  },
@@ -7424,7 +7424,7 @@
   "headCoachEmail": null,
   "headCoachPhone": null,
   "coachSourceUrl": "https://santafe.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-8"
  },
@@ -7447,7 +7447,7 @@
   "headCoachEmail": "eann.e.cox@svcc.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://www.svcc.edu/athletics/baseball/coaches.html",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-4"
  },
@@ -7470,7 +7470,7 @@
   "headCoachEmail": "rfay@schoolcraft.edu",
   "headCoachPhone": "(734) 462-7288",
   "coachSourceUrl": "https://schoolcraft.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-12"
  },
@@ -7493,7 +7493,7 @@
   "headCoachEmail": "ty.gavin@scottsdalecc.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://scc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-1"
  },
@@ -7516,7 +7516,7 @@
   "headCoachEmail": "m.chambers@sscok.edu",
   "headCoachPhone": "(405) 382-9224",
   "coachSourceUrl": "https://seminole.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-2"
  },
@@ -7562,7 +7562,7 @@
   "headCoachEmail": "mike.davidson@sccc.edu",
   "headCoachPhone": "(620) 417-1556",
   "coachSourceUrl": "https://seward.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-6"
  },
@@ -7585,7 +7585,7 @@
   "headCoachEmail": "mattheww@shawneecc.edu",
   "headCoachPhone": "(618) 634-3235",
   "coachSourceUrl": "https://www.shawneecc.edu/athletics/baseball/",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-24"
  },
@@ -7608,7 +7608,7 @@
   "headCoachEmail": "rsprowl@sheltonstate.edu",
   "headCoachPhone": "(205) 391-2206",
   "coachSourceUrl": "https://shelton.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-22"
  },
@@ -7677,7 +7677,7 @@
   "headCoachEmail": "ecorniel@seark.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://southeastarkansas.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-2"
  },
@@ -7695,13 +7695,13 @@
   "logoUrl": "https://media.ardorsportshub.com/media/405079647139661404/school-logos/405079647139661404.png",
   "nickname": null,
   "athleticsPhone": null,
-  "headCoachName": null,
-  "headCoachTitle": null,
-  "headCoachEmail": null,
+  "headCoachName": "Dion Parks",
+  "headCoachTitle": "Assistant Athletic Director (Lincoln) & Head Baseball Coach",
+  "headCoachEmail": "dparks@southeast.edu",
   "headCoachPhone": null,
-  "coachSourceUrl": null,
-  "coachCheckedAt": null,
-  "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Head coach not found on official athletics site yet.",
+  "coachSourceUrl": "https://sccbobcats.com/sports/baseball/coaches",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
+  "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-9"
  },
  {
@@ -7723,7 +7723,7 @@
   "headCoachEmail": "jschulte@scciowa.edu",
   "headCoachPhone": "(319) 208-5047",
   "coachSourceUrl": "https://sccblackhawks.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-11"
  },
@@ -7769,7 +7769,7 @@
   "headCoachEmail": null,
   "headCoachPhone": null,
   "coachSourceUrl": "https://southeasternillinois.prestosports.com/sports/bsb/2026-27/roster",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-24"
  },
@@ -7838,7 +7838,7 @@
   "headCoachEmail": "hittr@southflorida.edu",
   "headCoachPhone": "(863) 784-7036",
   "coachSourceUrl": "https://www.southflorida.edu/community/athletics/baseball/coaches-corner",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-8"
  },
@@ -7861,7 +7861,7 @@
   "headCoachEmail": "JEFF.TIMOTHY@SGSC.EDU",
   "headCoachPhone": null,
   "coachSourceUrl": "https://sgsc.edu/life-at-sgsc/baseball-roster",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-17"
  },
@@ -7976,7 +7976,7 @@
   "headCoachEmail": "david.deutschman@socc.edu",
   "headCoachPhone": "(541) 888-7348",
   "coachSourceUrl": "https://swoccathletics.com/sports/baseball/coaches",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-18"
  },
@@ -7999,7 +7999,7 @@
   "headCoachEmail": "jedmonson@smcc.edu",
   "headCoachPhone": "(601) 276-3892",
   "coachSourceUrl": "https://southwestbearathletics.com/sports/baseball/coaches",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-23"
  },
@@ -8022,7 +8022,7 @@
   "headCoachEmail": "eschoenrock@southwest.tn.edu",
   "headCoachPhone": "(901) 326-1423",
   "coachSourceUrl": "https://stcc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-7"
  },
@@ -8045,7 +8045,7 @@
   "headCoachEmail": null,
   "headCoachPhone": null,
   "coachSourceUrl": "https://www.src.edu/snapper-athletics/mens-baseball",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-24"
  },
@@ -8068,7 +8068,7 @@
   "headCoachEmail": null,
   "headCoachPhone": null,
   "coachSourceUrl": "https://scf.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-8"
  },
@@ -8114,7 +8114,7 @@
   "headCoachEmail": "adattoli@stchas.edu",
   "headCoachPhone": "(636) 922-8212",
   "coachSourceUrl": "https://stchas.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-16"
  },
@@ -8137,7 +8137,7 @@
   "headCoachEmail": "kjpeets@sc4.edu",
   "headCoachPhone": "(616) 843-7505",
   "coachSourceUrl": "https://scccc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-12"
  },
@@ -8160,7 +8160,7 @@
   "headCoachEmail": "alex.haapajoki@sctcc.edu",
   "headCoachPhone": "(320) 308-5009",
   "coachSourceUrl": "https://sctcc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-13"
  },
@@ -8206,7 +8206,7 @@
   "headCoachEmail": "athletics@sunysuffolk.edu",
   "headCoachPhone": "(631) 666-0777",
   "coachSourceUrl": "https://suffolkcc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-15"
  },
@@ -8229,7 +8229,7 @@
   "headCoachEmail": "RDelanoy@sunysullivan.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://sullivangenerals.com/sports/baseball/coaches",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-15"
  },
@@ -8367,7 +8367,7 @@
   "headCoachEmail": "johnsondd@surry.edu",
   "headCoachPhone": "(336) 386-3553",
   "coachSourceUrl": "https://surry.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-10"
  },
@@ -8390,7 +8390,7 @@
   "headCoachEmail": "rmehmedi@sussex.edu",
   "headCoachPhone": "(973) 300-2203",
   "coachSourceUrl": "https://sussex.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-19"
  },
@@ -8482,7 +8482,7 @@
   "headCoachEmail": "mpalmer@trcc.edu",
   "headCoachPhone": "(573) 840-9611",
   "coachSourceUrl": "https://trcc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-16"
  },
@@ -8528,7 +8528,7 @@
   "headCoachEmail": "jason.veyna@trinidadstate.edu",
   "headCoachPhone": "(719) 846-5598",
   "coachSourceUrl": "https://trinidadstate.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-9"
  },
@@ -8551,7 +8551,7 @@
   "headCoachEmail": "ernestradcliffe@triton.edu",
   "headCoachPhone": "(708) 456-0300",
   "coachSourceUrl": "https://tritonathletics.com/sports/baseball/coaches",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-4"
  },
@@ -8643,7 +8643,7 @@
   "headCoachEmail": "nruizjr@uarichmountain.edu",
   "headCoachPhone": "(479) 394-7622 ext. 6045",
   "coachSourceUrl": "https://bucksathletics.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-2"
  },
@@ -8661,13 +8661,13 @@
   "logoUrl": "https://media.ardorsportshub.com/media/405079648028854247/school-logos/405079648028854247.png",
   "nickname": null,
   "athleticsPhone": null,
-  "headCoachName": null,
-  "headCoachTitle": null,
-  "headCoachEmail": null,
-  "headCoachPhone": null,
-  "coachSourceUrl": null,
-  "coachCheckedAt": null,
-  "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Head coach not found on official athletics site yet.",
+  "headCoachName": "Travis Beausoleil",
+  "headCoachTitle": "Athletic Director/ Head Baseball Coach",
+  "headCoachEmail": "travis.beausoleil@uconn.edu",
+  "headCoachPhone": "(860) 405-9184",
+  "coachSourceUrl": "https://uconnaverypointathletics.com/sports/baseball/coaches",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
+  "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-21"
  },
  {
@@ -8689,7 +8689,7 @@
   "headCoachEmail": "calhoun1@mailbox.sc.edu",
   "headCoachPhone": "(803) 313-7094",
   "coachSourceUrl": "https://usclathletics.com/sports/baseball/coaches",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-10"
  },
@@ -8758,7 +8758,7 @@
   "headCoachEmail": "stancimg@mailbox.sc.edu",
   "headCoachPhone": "(864) 590-7084",
   "coachSourceUrl": "https://uscunion.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-10"
  },
@@ -8781,7 +8781,7 @@
   "headCoachEmail": "kirk.haney@usu.edu",
   "headCoachPhone": "(801) 602-0646",
   "coachSourceUrl": "https://usueasternathletics.com/sports/baseball/coaches",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-18"
  },
@@ -8804,7 +8804,7 @@
   "headCoachEmail": "dmcintosh@vernoncollege.edu",
   "headCoachPhone": "(940) 552-6291 ext. 2326",
   "coachSourceUrl": "https://vernon.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-5"
  },
@@ -8827,7 +8827,7 @@
   "headCoachEmail": "cbarney@vinu.edu",
   "headCoachPhone": "(812) 888-4429",
   "coachSourceUrl": "https://vincennes.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-24"
  },
@@ -8873,7 +8873,7 @@
   "headCoachEmail": "jim.mcguire@volstate.edu",
   "headCoachPhone": "(615) 230-3756",
   "coachSourceUrl": "https://volstate.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-7"
  },
@@ -8896,7 +8896,7 @@
   "headCoachEmail": "biddlea@iecc.edu",
   "headCoachPhone": "(270) 485-6949",
   "coachSourceUrl": "https://wabashvalley.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-24"
  },
@@ -8919,7 +8919,7 @@
   "headCoachEmail": "druss1@waketech.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://waketech.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-10"
  },
@@ -8942,7 +8942,7 @@
   "headCoachEmail": "david.shelton@ws.edu",
   "headCoachPhone": "(423) 585-6781",
   "coachSourceUrl": "https://walters.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-7"
  },
@@ -8965,7 +8965,7 @@
   "headCoachEmail": "ahales@waubonsee.edu",
   "headCoachPhone": "(630) 466-2736",
   "coachSourceUrl": "https://waubonsee.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-4"
  },
@@ -8988,7 +8988,7 @@
   "headCoachEmail": "jkinzy@wc.edu",
   "headCoachPhone": "(817) 598-6353",
   "coachSourceUrl": "https://weatherford.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-5"
  },
@@ -9011,7 +9011,7 @@
   "headCoachEmail": "jonesm@wncc.edu",
   "headCoachPhone": "(308) 635-6198",
   "coachSourceUrl": "https://westernnebraska.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-9"
  },
@@ -9034,7 +9034,7 @@
   "headCoachEmail": "kurt.russell@wosc.edu",
   "headCoachPhone": "(580) 477-7971",
   "coachSourceUrl": "https://wosc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-2"
  },
@@ -9057,7 +9057,7 @@
   "headCoachEmail": "justin.davis@wtc.edu",
   "headCoachPhone": "(325) 574-7987",
   "coachSourceUrl": "https://wtc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-13"
  },
@@ -9080,7 +9080,7 @@
   "headCoachEmail": "justin.davis@wtc.edu",
   "headCoachPhone": "(325) 574-7987",
   "coachSourceUrl": "https://wtc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-5"
  },
@@ -9103,7 +9103,7 @@
   "headCoachEmail": null,
   "headCoachPhone": null,
   "coachSourceUrl": "https://wccc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-20"
  },
@@ -9126,7 +9126,7 @@
   "headCoachEmail": null,
   "headCoachPhone": null,
   "coachSourceUrl": "https://wcjc.edu/student-life/athletics/baseball/default.aspx",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-14"
  },
@@ -9149,7 +9149,7 @@
   "headCoachEmail": "md25231@harpercollege.edu",
   "headCoachPhone": "(847) 925-6467",
   "coachSourceUrl": "https://www.harperhawks.net/sports/baseball/coaches",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-4"
  },
@@ -9172,7 +9172,7 @@
   "headCoachEmail": null,
   "headCoachPhone": null,
   "coachSourceUrl": "https://wsc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-13"
  },
@@ -9195,7 +9195,7 @@
   "headCoachEmail": null,
   "headCoachPhone": null,
   "coachSourceUrl": "https://yavapai.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NJCAA 2026-27 baseball team list (njcaa.org public data). Coach: official athletics staff page.",
   "conferenceSlug": "njcaa-region-1"
  },
@@ -9218,7 +9218,7 @@
   "headCoachEmail": "sberringer@marin.edu",
   "headCoachPhone": "(415) 485-9589",
   "coachSourceUrl": "https://marin.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "bay-valley-conference"
  },
@@ -9241,7 +9241,7 @@
   "headCoachEmail": "gredmond@losmedanos.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://losmedanos.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "bay-valley-conference"
  },
@@ -9264,7 +9264,7 @@
   "headCoachEmail": "Scott.Stover@solano.edu",
   "headCoachPhone": "(707) 863-7822",
   "coachSourceUrl": "https://solano.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "bay-valley-conference"
  },
@@ -9287,7 +9287,7 @@
   "headCoachEmail": "mnackord@mendocino.edu",
   "headCoachPhone": "(619) 890-3249",
   "coachSourceUrl": "https://mendocino.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "bay-valley-conference"
  },
@@ -9310,7 +9310,7 @@
   "headCoachEmail": "derek.mayer@napavalley.edu",
   "headCoachPhone": "(916) 420-6933",
   "coachSourceUrl": "https://napavalley.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "bay-valley-conference"
  },
@@ -9333,7 +9333,7 @@
   "headCoachEmail": "fzapata@peralta.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://laney.edu/athletics/baseball",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "bay-valley-conference"
  },
@@ -9356,7 +9356,7 @@
   "headCoachEmail": "drodriguez@yccd.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://yubacollege.prestosports.com/sports/bsb/2026-27/roster",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "bay-valley-conference"
  },
@@ -9379,7 +9379,7 @@
   "headCoachEmail": "khjohnson@contracosta.edu",
   "headCoachPhone": "(510) 215-6138",
   "coachSourceUrl": "https://contracosta.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "bay-valley-conference"
  },
@@ -9402,7 +9402,7 @@
   "headCoachEmail": "leacha@yosemite.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://modesto.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "big-8-conference"
  },
@@ -9425,7 +9425,7 @@
   "headCoachEmail": "harmen.sidhu@deltacollege.edu",
   "headCoachPhone": "(209) 954-5183",
   "coachSourceUrl": "https://deltacollege.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "big-8-conference"
  },
@@ -9448,7 +9448,7 @@
   "headCoachEmail": "jbart@santarosa.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://santarosa.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "big-8-conference"
  },
@@ -9471,7 +9471,7 @@
   "headCoachEmail": "KittleR@flc.losrios.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://flc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "big-8-conference"
  },
@@ -9494,7 +9494,7 @@
   "headCoachEmail": "sullivd@scc.losrios.edu",
   "headCoachPhone": "(916) 558-2684",
   "coachSourceUrl": "https://sccpanthers.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "big-8-conference"
  },
@@ -9517,7 +9517,7 @@
   "headCoachEmail": "revangelho@sierracollege.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://sierra.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "big-8-conference"
  },
@@ -9540,7 +9540,7 @@
   "headCoachEmail": "JumeleD@arc.losrios.edu",
   "headCoachPhone": "(916) 484-8294",
   "coachSourceUrl": "https://americanriver.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "big-8-conference"
  },
@@ -9563,7 +9563,7 @@
   "headCoachEmail": null,
   "headCoachPhone": null,
   "coachSourceUrl": "https://cosumnes.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "big-8-conference"
  },
@@ -9586,7 +9586,7 @@
   "headCoachEmail": "DLuquet@dvc.edu",
   "headCoachPhone": "(925) 969-2756",
   "coachSourceUrl": "https://diablovalley.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "big-8-conference"
  },
@@ -9609,7 +9609,7 @@
   "headCoachEmail": "mitchell.karraker@fresnocitycollege.edu",
   "headCoachPhone": "(559) 273-1101",
   "coachSourceUrl": "https://fresnocc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "central-valley-conference"
  },
@@ -9632,7 +9632,7 @@
   "headCoachEmail": "scottl@cos.edu",
   "headCoachPhone": "(559) 737-6122",
   "coachSourceUrl": "https://cos.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "central-valley-conference"
  },
@@ -9655,7 +9655,7 @@
   "headCoachEmail": "anthony.essien@reedleycollege.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://reedley.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "central-valley-conference"
  },
@@ -9678,7 +9678,7 @@
   "headCoachEmail": "jason.ingraham@mccd.edu",
   "headCoachPhone": "(209) 604-8042",
   "coachSourceUrl": "https://merced.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "central-valley-conference"
  },
@@ -9701,7 +9701,7 @@
   "headCoachEmail": "sgee@taftcollege.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://taft.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "central-valley-conference"
  },
@@ -9724,7 +9724,7 @@
   "headCoachEmail": "justingomez3@whccd.edu",
   "headCoachPhone": "(559) 934-2458",
   "coachSourceUrl": "https://westhillsfalcons.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "central-valley-conference"
  },
@@ -9747,7 +9747,7 @@
   "headCoachEmail": "joseph.buchanan@portervillecollege.edu",
   "headCoachPhone": "(559) 791-2328",
   "coachSourceUrl": "https://porterville.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "central-valley-conference"
  },
@@ -9770,7 +9770,7 @@
   "headCoachEmail": "bmendonca@chabotcollege.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://chabot.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "coast-conference-north"
  },
@@ -9793,7 +9793,7 @@
   "headCoachEmail": "brunicardia@smccd.edu",
   "headCoachPhone": "(650) 738-7049",
   "coachSourceUrl": "https://skyline.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "coast-conference-north"
  },
@@ -9816,7 +9816,7 @@
   "headCoachEmail": "gouldingr@smccd.edu",
   "headCoachPhone": "(650) 358-6073",
   "coachSourceUrl": "https://sanmateo.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "coast-conference-north"
  },
@@ -9839,7 +9839,7 @@
   "headCoachEmail": "luccat@smccd.edu",
   "headCoachPhone": "(650) 306-3269",
   "coachSourceUrl": "https://canadacollege.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "coast-conference-north"
  },
@@ -9862,7 +9862,7 @@
   "headCoachEmail": "watkinsdonald@deanza.edu",
   "headCoachPhone": "(408) 864-8783",
   "coachSourceUrl": "https://deanza.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "coast-conference-north"
  },
@@ -9885,7 +9885,7 @@
   "headCoachEmail": "mamendoza@ccsf.edu",
   "headCoachPhone": "(510) 856-7504",
   "coachSourceUrl": "https://ccsf.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "coast-conference-north"
  },
@@ -9908,7 +9908,7 @@
   "headCoachEmail": "mcurran@ohlone.edu",
   "headCoachPhone": "(559) 285-8413",
   "coachSourceUrl": "https://ohlone.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "coast-conference-south"
  },
@@ -9931,7 +9931,7 @@
   "headCoachEmail": "bobby.hill@wvm.edu",
   "headCoachPhone": "(408) 741-4615",
   "coachSourceUrl": "https://westvalley.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "coast-conference-south"
  },
@@ -9954,7 +9954,7 @@
   "headCoachEmail": "dphillips@mpc.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://athletics.mpc.edu/inside-athletics/staff-directory.html",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "coast-conference-south"
  },
@@ -9977,7 +9977,7 @@
   "headCoachEmail": "kczaplak@hartnell.edu",
   "headCoachPhone": "(831) 755-6843",
   "coachSourceUrl": "https://hartnell.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "coast-conference-south"
  },
@@ -10000,7 +10000,7 @@
   "headCoachEmail": "rsanchez@gavilan.edu",
   "headCoachPhone": "(408) 710-2787",
   "coachSourceUrl": "https://gavilan.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "coast-conference-south"
  },
@@ -10023,7 +10023,7 @@
   "headCoachEmail": "scmasik@cabrillo.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://cabrillo.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "coast-conference-south"
  },
@@ -10046,7 +10046,7 @@
   "headCoachEmail": "tbaumgartner@frc.edu",
   "headCoachPhone": "(530) 283-0202",
   "coachSourceUrl": "https://frc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "golden-valley-conference"
  },
@@ -10069,7 +10069,7 @@
   "headCoachEmail": "favilla@lassencollege.edu",
   "headCoachPhone": "(530) 257-8161",
   "coachSourceUrl": "https://lassen.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "golden-valley-conference"
  },
@@ -10092,7 +10092,7 @@
   "headCoachEmail": "brupert@shastacollege.edu",
   "headCoachPhone": "(530) 242-2289",
   "coachSourceUrl": "https://shasta.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "golden-valley-conference"
  },
@@ -10115,7 +10115,7 @@
   "headCoachEmail": "ferroan@butte.edu",
   "headCoachPhone": "(530) 895-2475",
   "coachSourceUrl": "https://buttecollege.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "golden-valley-conference"
  },
@@ -10138,7 +10138,7 @@
   "headCoachEmail": "tcadola@siskiyous.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://siskiyous.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "golden-valley-conference"
  },
@@ -10161,7 +10161,7 @@
   "headCoachEmail": "john-downey@redwoods.edu",
   "headCoachPhone": "(530) 949-0334",
   "coachSourceUrl": "https://redwoods.prestosports.com/sports/bsb/2025-26/roster",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "golden-valley-conference"
  },
@@ -10184,7 +10184,7 @@
   "headCoachEmail": "sdimatteo@collegeofthedesert.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://desert.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "inland-empire-athletic-conference"
  },
@@ -10207,7 +10207,7 @@
   "headCoachEmail": "justus.scott@cerrocoso.edu",
   "headCoachPhone": "(760) 384-6330",
   "coachSourceUrl": "https://cerrocoso.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "inland-empire-athletic-conference"
  },
@@ -10230,7 +10230,7 @@
   "headCoachEmail": "ehurtado@msjc.edu",
   "headCoachPhone": "(951) 542-3727",
   "coachSourceUrl": "https://msjc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "inland-empire-athletic-conference"
  },
@@ -10253,7 +10253,7 @@
   "headCoachEmail": "jkounas@valleycollege.edu",
   "headCoachPhone": "(909) 384-8514",
   "coachSourceUrl": "https://sbvc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "inland-empire-athletic-conference"
  },
@@ -10276,7 +10276,7 @@
   "headCoachEmail": "dbradford@barstow.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://barstow.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "inland-empire-athletic-conference"
  },
@@ -10299,7 +10299,7 @@
   "headCoachEmail": "grant.mayeaux@chaffey.edu",
   "headCoachPhone": "(909) 652-6306",
   "coachSourceUrl": "https://chaffey.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "inland-empire-athletic-conference"
  },
@@ -10322,7 +10322,7 @@
   "headCoachEmail": "nathaniel.lambdin@vvc.edu",
   "headCoachPhone": "(760) 245-4271 ext. 2734",
   "coachSourceUrl": "https://victorvalley.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "inland-empire-athletic-conference"
  },
@@ -10345,7 +10345,7 @@
   "headCoachEmail": "nilles_tom@sac.edu",
   "headCoachPhone": "(714) 564-6911",
   "coachSourceUrl": "https://santaana.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "orange-empire-conference"
  },
@@ -10368,7 +10368,7 @@
   "headCoachEmail": "rudy.arguelles@rcc.edu",
   "headCoachPhone": "(951) 222-8235",
   "coachSourceUrl": "https://riverside.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "orange-empire-conference"
  },
@@ -10391,7 +10391,7 @@
   "headCoachEmail": "tmccartney@saddleback.edu",
   "headCoachPhone": "(949) 582-4254",
   "coachSourceUrl": "https://saddleback.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "orange-empire-conference"
  },
@@ -10414,7 +10414,7 @@
   "headCoachEmail": "ahutting@cypresscollege.edu",
   "headCoachPhone": "(714) 484-7409",
   "coachSourceUrl": "https://cypress.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "orange-empire-conference"
  },
@@ -10437,7 +10437,7 @@
   "headCoachEmail": "cbaum@fullcoll.edu",
   "headCoachPhone": "(714) 992-7662",
   "coachSourceUrl": "https://fullerton.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "orange-empire-conference"
  },
@@ -10460,7 +10460,7 @@
   "headCoachEmail": "aramos@gwc.cccd.edu",
   "headCoachPhone": "(714) 895-8260",
   "coachSourceUrl": "https://goldenwest.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "orange-empire-conference"
  },
@@ -10483,7 +10483,7 @@
   "headCoachEmail": "njohnson52@cccd.edu",
   "headCoachPhone": "(714) 432-5892",
   "coachSourceUrl": "https://orangecoast.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "orange-empire-conference"
  },
@@ -10506,7 +10506,7 @@
   "headCoachEmail": "kmadole@ivc.edu",
   "headCoachPhone": "(949) 451-5763",
   "coachSourceUrl": "https://irvinevalley.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "orange-empire-conference"
  },
@@ -10552,7 +10552,7 @@
   "headCoachEmail": "randy.abshier@gcccd.edu",
   "headCoachPhone": "(619) 644-7044",
   "coachSourceUrl": "https://grossmont.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "pacific-coast-athletic-conference"
  },
@@ -10575,7 +10575,7 @@
   "headCoachEmail": "jportugal@sdccd.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://sdmesa.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "pacific-coast-athletic-conference"
  },
@@ -10598,7 +10598,7 @@
   "headCoachEmail": "jmartel@swccd.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://southwesternjaguars.com/sports/bsb/coaches/marteljay",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "pacific-coast-athletic-conference"
  },
@@ -10621,7 +10621,7 @@
   "headCoachEmail": "cbrown@sdccd.edu",
   "headCoachPhone": "(619) 388-3705",
   "coachSourceUrl": "https://sandiegocitycollege.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "pacific-coast-athletic-conference"
  },
@@ -10667,7 +10667,7 @@
   "headCoachEmail": "gpalmer@elcamino.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://elcamino.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "south-coast-conference"
  },
@@ -10690,7 +10690,7 @@
   "headCoachEmail": "jknott2@mtsac.edu",
   "headCoachPhone": "(909) 274-4348",
   "coachSourceUrl": "https://mtsac.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "south-coast-conference"
  },
@@ -10713,7 +10713,7 @@
   "headCoachEmail": "nfernley@cerritos.edu",
   "headCoachPhone": "(562) 860-2451 ext. 2815",
   "coachSourceUrl": "https://cerritos.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "south-coast-conference"
  },
@@ -10736,7 +10736,7 @@
   "headCoachEmail": "pmcgee@pasadena.edu",
   "headCoachPhone": "(626) 585-7801",
   "coachSourceUrl": "https://pasadena.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "south-coast-conference"
  },
@@ -10759,7 +10759,7 @@
   "headCoachEmail": "pvisico@lbcc.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://lbccvikings.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "south-coast-conference"
  },
@@ -10782,7 +10782,7 @@
   "headCoachEmail": "deanba@lahc.edu",
   "headCoachPhone": "(310) 938-9602",
   "coachSourceUrl": "https://lahc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "south-coast-conference"
  },
@@ -10805,7 +10805,7 @@
   "headCoachEmail": "adamea@elac.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://elacathletics.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "south-coast-conference"
  },
@@ -10828,7 +10828,7 @@
   "headCoachEmail": "msalazar@riohondo.edu",
   "headCoachPhone": "(562) 463-7429",
   "coachSourceUrl": "https://riohondo.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "south-coast-conference"
  },
@@ -10851,7 +10851,7 @@
   "headCoachEmail": null,
   "headCoachPhone": null,
   "coachSourceUrl": "https://www.comptoncollegeathletics.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "south-coast-conference"
  },
@@ -10874,7 +10874,7 @@
   "headCoachEmail": "cstevens@hancockcollege.edu",
   "headCoachPhone": "(805) 922-6966",
   "coachSourceUrl": "https://allanhancock.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "western-state-conference-north"
  },
@@ -10897,7 +10897,7 @@
   "headCoachEmail": "jmwalker1@sbcc.edu",
   "headCoachPhone": "(805) 730-4073",
   "coachSourceUrl": "https://sbcc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "western-state-conference-north"
  },
@@ -10920,7 +10920,7 @@
   "headCoachEmail": "picketwb@piercecollege.edu",
   "headCoachPhone": "(818) 710-2814",
   "coachSourceUrl": "https://lapc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "western-state-conference-north"
  },
@@ -10943,7 +10943,7 @@
   "headCoachEmail": "bomiller@cuesta.edu",
   "headCoachPhone": "(805) 592-9308",
   "coachSourceUrl": "https://cuesta.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "western-state-conference-north"
  },
@@ -10966,7 +10966,7 @@
   "headCoachEmail": "david_soliz2@vcccd.edu",
   "headCoachPhone": "(805) 304-0126",
   "coachSourceUrl": "https://ventura.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "western-state-conference-north"
  },
@@ -10989,7 +10989,7 @@
   "headCoachEmail": null,
   "headCoachPhone": null,
   "coachSourceUrl": "https://oxnardcollege.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "western-state-conference-north"
  },
@@ -11012,7 +11012,7 @@
   "headCoachEmail": "zachery_miller1@vcccd.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://www.moorparkcollegeathletics.com/sports/bsb/coaches/Zach_Miller",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "western-state-conference-north"
  },
@@ -11035,7 +11035,7 @@
   "headCoachEmail": "akocol@glendale.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://glendalecc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "western-state-conference-south"
  },
@@ -11058,7 +11058,7 @@
   "headCoachEmail": "asmith@citruscollege.edu",
   "headCoachPhone": "(626) 963-0323",
   "coachSourceUrl": "https://citrus.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "western-state-conference-south"
  },
@@ -11081,7 +11081,7 @@
   "headCoachEmail": "bryan.moses@avc.edu",
   "headCoachPhone": "(661) 722-6300 ext. 6182",
   "coachSourceUrl": "https://gomarauders.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "western-state-conference-south"
  },
@@ -11104,7 +11104,7 @@
   "headCoachEmail": "kurt.townson@bakersfieldcollege.edu",
   "headCoachPhone": "(661) 395-4989",
   "coachSourceUrl": "https://gogades.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "western-state-conference-south"
  },
@@ -11127,7 +11127,7 @@
   "headCoachEmail": "chris.cota@canyons.edu",
   "headCoachPhone": "(661) 362-3203",
   "coachSourceUrl": "https://canyons.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "western-state-conference-south"
  },
@@ -11150,7 +11150,7 @@
   "headCoachEmail": null,
   "headCoachPhone": null,
   "coachSourceUrl": "https://lamission.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "western-state-conference-south"
  },
@@ -11173,7 +11173,7 @@
   "headCoachEmail": "skettwj@lavc.edu",
   "headCoachPhone": "(818) 939-2553",
   "coachSourceUrl": "https://lavc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "western-state-conference-south"
  },
@@ -11219,7 +11219,7 @@
   "headCoachEmail": null,
   "headCoachPhone": null,
   "coachSourceUrl": "https://mission.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: 3C2A (CCCAA) 2025-26 baseball standings. Coach: official athletics staff page.",
   "conferenceSlug": "western-state-conference-south"
  },
@@ -11242,7 +11242,7 @@
   "headCoachEmail": "duane.monlux@bellevue.edu",
   "headCoachPhone": "(402) 557-7054",
   "coachSourceUrl": "https://bellevue.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NWAC 2025-26 baseball teams (nwacsports.org). Coach: official athletics staff page.",
   "conferenceSlug": "nwac"
  },
@@ -11265,7 +11265,7 @@
   "headCoachEmail": "ChaseT@BigBend.edu",
   "headCoachPhone": "(509) 793-2230",
   "coachSourceUrl": "https://bigbend.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NWAC 2025-26 baseball teams (nwacsports.org). Coach: official athletics staff page.",
   "conferenceSlug": "nwac"
  },
@@ -11288,7 +11288,7 @@
   "headCoachEmail": "dbettinson@bluecc.edu",
   "headCoachPhone": "(541) 278-5937",
   "coachSourceUrl": "https://bluecc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NWAC 2025-26 baseball teams (nwacsports.org). Coach: official athletics staff page.",
   "conferenceSlug": "nwac"
  },
@@ -11334,7 +11334,7 @@
   "headCoachEmail": "gmoser1@chemeketa.edu",
   "headCoachPhone": "(503) 803-5656",
   "coachSourceUrl": "https://chemeketacc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NWAC 2025-26 baseball teams (nwacsports.org). Coach: official athletics staff page.",
   "conferenceSlug": "nwac"
  },
@@ -11357,7 +11357,7 @@
   "headCoachEmail": "jhoppel@clackamas.edu",
   "headCoachPhone": "(503) 594-3704",
   "coachSourceUrl": "https://clackamas.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NWAC 2025-26 baseball teams (nwacsports.org). Coach: official athletics staff page.",
   "conferenceSlug": "nwac"
  },
@@ -11380,7 +11380,7 @@
   "headCoachEmail": "tmcgraw@clark.edu",
   "headCoachPhone": "(360) 904-5242",
   "coachSourceUrl": "https://clarkpenguins.com/sports/baseball/coaches",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NWAC 2025-26 baseball teams (nwacsports.org). Coach: official athletics staff page.",
   "conferenceSlug": "nwac"
  },
@@ -11403,7 +11403,7 @@
   "headCoachEmail": "smcgovern@columbiabasin.edu",
   "headCoachPhone": "(509) 542-4421",
   "coachSourceUrl": "https://cbchawks.com/sports/baseball/coaches",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NWAC 2025-26 baseball teams (nwacsports.org). Coach: official athletics staff page.",
   "conferenceSlug": "nwac"
  },
@@ -11426,7 +11426,7 @@
   "headCoachEmail": null,
   "headCoachPhone": null,
   "coachSourceUrl": "https://douglas.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NWAC 2025-26 baseball teams (nwacsports.org). Coach: official athletics staff page.",
   "conferenceSlug": "nwac"
  },
@@ -11472,7 +11472,7 @@
   "headCoachEmail": "ekonsker@everettcc.edu",
   "headCoachPhone": "(425) 388-9322",
   "coachSourceUrl": "https://everett.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NWAC 2025-26 baseball teams (nwacsports.org). Coach: official athletics staff page.",
   "conferenceSlug": "nwac"
  },
@@ -11495,7 +11495,7 @@
   "headCoachEmail": "justin.parrish@ghc.edu",
   "headCoachPhone": "(360) 538-2508",
   "coachSourceUrl": "https://ghcathletics.com/sports/baseball/coaches",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NWAC 2025-26 baseball teams (nwacsports.org). Coach: official athletics staff page.",
   "conferenceSlug": "nwac"
  },
@@ -11518,7 +11518,7 @@
   "headCoachEmail": "bluntj@lanecc.edu",
   "headCoachPhone": "(541) 463-5817",
   "coachSourceUrl": "https://lanecc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NWAC 2025-26 baseball teams (nwacsports.org). Coach: official athletics staff page.",
   "conferenceSlug": "nwac"
  },
@@ -11564,7 +11564,7 @@
   "headCoachEmail": "klupinski@lowercolumbia.edu",
   "headCoachPhone": null,
   "coachSourceUrl": "https://lccreddevils.com/sports/baseball/coaches",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NWAC 2025-26 baseball teams (nwacsports.org). Coach: official athletics staff page.",
   "conferenceSlug": "nwac"
  },
@@ -11587,7 +11587,7 @@
   "headCoachEmail": null,
   "headCoachPhone": "(503) 491-7352",
   "coachSourceUrl": "https://www.mhcc.edu/athletics/baseball/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NWAC 2025-26 baseball teams (nwacsports.org). Coach: official athletics staff page.",
   "conferenceSlug": "nwac"
  },
@@ -11610,7 +11610,7 @@
   "headCoachEmail": null,
   "headCoachPhone": null,
   "coachSourceUrl": "https://olympic.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NWAC 2025-26 baseball teams (nwacsports.org). Coach: official athletics staff page.",
   "conferenceSlug": "nwac"
  },
@@ -11679,7 +11679,7 @@
   "headCoachEmail": "Grady.Tweit@skagit.edu",
   "headCoachPhone": "(360) 416-7780",
   "coachSourceUrl": "https://skagit.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NWAC 2025-26 baseball teams (nwacsports.org). Coach: official athletics staff page.",
   "conferenceSlug": "nwac"
  },
@@ -11702,7 +11702,7 @@
   "headCoachEmail": "david.deutschman@socc.edu",
   "headCoachPhone": "(541) 888-7348",
   "coachSourceUrl": "https://swoccathletics.com/sports/baseball/coaches",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NWAC 2025-26 baseball teams (nwacsports.org). Coach: official athletics staff page.",
   "conferenceSlug": "nwac"
  },
@@ -11725,7 +11725,7 @@
   "headCoachEmail": "Ryne.Webb@sfcc.spokane.edu",
   "headCoachPhone": "(509) 533-3687",
   "coachSourceUrl": "https://spokanecc.prestosports.com/sports/bsb/2025-26/roster",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NWAC 2025-26 baseball teams (nwacsports.org). Coach: official athletics staff page.",
   "conferenceSlug": "nwac"
  },
@@ -11748,7 +11748,7 @@
   "headCoachEmail": "isanderson@tacomacc.edu",
   "headCoachPhone": "(253) 566-6054",
   "coachSourceUrl": "https://tacomacc.prestosports.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NWAC 2025-26 baseball teams (nwacsports.org). Coach: official athletics staff page.",
   "conferenceSlug": "nwac"
  },
@@ -11771,7 +11771,7 @@
   "headCoachEmail": null,
   "headCoachPhone": "(541) 881-5886",
   "coachSourceUrl": "https://www.gochuks.com/sports/bsb/coaches/index",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NWAC 2025-26 baseball teams (nwacsports.org). Coach: official athletics staff page.",
   "conferenceSlug": "nwac"
  },
@@ -11840,7 +11840,7 @@
   "headCoachEmail": "jervin@wvc.edu",
   "headCoachPhone": "(509) 251-2023",
   "coachSourceUrl": "https://gowvc.com/sports/baseball/coaches",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NWAC 2025-26 baseball teams (nwacsports.org). Coach: official athletics staff page.",
   "conferenceSlug": "nwac"
  },
@@ -11863,7 +11863,7 @@
   "headCoachEmail": "bkrueger@yvcc.edu",
   "headCoachPhone": "(206) 293-3286",
   "coachSourceUrl": "https://goyaks.com/sports/baseball/coaches",
-  "coachCheckedAt": "2026-12-20T06:13:22.747349+00:00",
+  "coachCheckedAt": "2026-12-20T06:36:19.968250+00:00",
   "sourceNote": "Program list: NWAC 2025-26 baseball teams (nwacsports.org). Coach: official athletics staff page.",
   "conferenceSlug": "nwac"
  }

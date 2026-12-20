@@ -3,15 +3,17 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Wordmark } from "./logo";
+import { CORE_SPORTS } from "@/lib/sports";
 
 type Me = { name: string; role: "PLAYER" | "COACH" | "ADMIN" } | null;
 
 const NAV = [
-  { href: "/players", label: "Players" },
+  { href: "/players", label: "Athletes" },
+  { href: "/sports", label: "Sports" },
   { href: "/programs", label: "JUCO Programs" },
-  { href: "/states", label: "By State" },
   { href: "/for-coaches", label: "For Coaches" },
 ];
+const QUICK = CORE_SPORTS.map((s) => ({ href: `/${s.slug}`, label: s.name }));
 
 export function SiteHeader() {
   const [me, setMe] = useState<Me | undefined>(undefined);
@@ -29,7 +31,7 @@ export function SiteHeader() {
         <nav className="hidden items-center gap-7 md:flex">
           {NAV.map((n) => (
             <Link key={n.href} href={n.href}
-              className={`text-[14px] ${path?.startsWith(n.href) ? "text-ink" : "text-ink-3 hover:text-ink"}`}>
+              className={`text-[14px] ${path?.startsWith(n.href) || (n.href === "/sports" && QUICK.some((q) => path?.startsWith(q.href))) ? "text-ink" : "text-ink-3 hover:text-ink"}`}>
               {n.label}
             </Link>
           ))}
@@ -52,6 +54,8 @@ export function SiteHeader() {
         <div className="border-t border-line md:hidden">
           <nav className="wrap flex flex-col py-3">
             {NAV.map((n) => <Link key={n.href} href={n.href} className="border-b border-line/60 py-3.5 font-serif text-2xl">{n.label}</Link>)}
+            <p className="eyebrow pt-4">Browse by sport</p>
+            <div className="mt-2 flex flex-wrap gap-1.5">{QUICK.map((n) => <Link key={n.href} href={n.href} className="chip">{n.label}</Link>)}</div>
             <div className="flex gap-3 pt-4">
               {me ? <Link href={dash} className="btn-ink flex-1">{me.role === "PLAYER" ? "My profile" : "My board"}</Link> : (
                 <><Link href="/login" className="btn-line flex-1">Sign in</Link><Link href="/join" className="btn-ink flex-1">Join free</Link></>

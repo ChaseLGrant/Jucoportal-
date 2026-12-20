@@ -1,15 +1,16 @@
 "use client";
 import Link from "next/link";
 import { useMemo, useRef, useState } from "react";
-import { BASEBALL, CLASS_YEARS, isPitcher } from "@/lib/sports";
+import { sportOf, groupsFor, CLASS_YEARS } from "@/lib/sports";
+import { SportOptions } from "./sport-select";
 import { SchoolPicker, type PickedSchool } from "./school-picker";
 
 type S = Record<string, string>;
 export type BuilderPlayer = {
-  id: string; slug: string; firstName: string; lastName: string; primaryPosition: string; positions: string[];
+  id: string; slug: string; sport: string; firstName: string; lastName: string; primaryPosition: string; positions: string[];
   bats: string | null; throws: string | null; heightIn: number | null; weightLb: number | null; classYear: string | null;
   gradYear: number | null; transferTerm: string | null; eligibility: number | null; status: string; committedTo: string | null;
-  hometown: string | null; homeState: string | null; highSchool: string | null; measurables: S; stats: { hitting?: S; pitching?: S };
+  hometown: string | null; homeState: string | null; highSchool: string | null; measurables: S; stats: Record<string, S | undefined>;
   statsSeason: string | null; videos: string[]; gpa: number | null; units: number | null; major: string | null; academicNotes: string | null;
   email: string | null; phone: string | null; twitter: string | null; bio: string | null; published: boolean; hasPhoto: boolean; photoSrc: string | null;
   school: PickedSchool | null; views: number;
@@ -56,17 +57,19 @@ export function ProfileBuilder({ initial, adminPlayerId }: { initial: BuilderPla
 
   const up = <K extends keyof BuilderPlayer>(k: K, v: BuilderPlayer[K]) => { dirty.current = true; setState("idle"); setP((x) => ({ ...x, [k]: v })); };
   const upM = (k: string, v: string) => up("measurables", { ...p.measurables, [k]: v });
-  const upS = (g: "hitting" | "pitching", k: string, v: string) => up("stats", { ...p.stats, [g]: { ...(p.stats[g] || {}), [k]: v } });
+  const upS = (g: string, k: string, v: string) => up("stats", { ...p.stats, [g]: { ...(p.stats[g] || {}), [k]: v } });
   const ft = p.heightIn ? Math.floor(p.heightIn / 12) : "";
   const inch = p.heightIn ? p.heightIn % 12 : "";
 
+  const sport = sportOf(p.sport);
   const checks = useMemo(() => {
     const st = p.stats || {};
+    const sp = sportOf(p.sport);
     return {
-      basics: !!(p.firstName && p.lastName && school?.school && p.primaryPosition && p.gradYear && p.heightIn && p.weightLb && p.bats && p.throws),
+      basics: !!(p.firstName && p.lastName && school?.school && p.primaryPosition && p.gradYear && p.heightIn && p.weightLb && (!sp.handed || (p.bats && p.throws))),
       photo: !!photo,
-      meas: Object.values(p.measurables || {}).filter(Boolean).length >= 2,
-      stats: Object.values({ ...(st.hitting || {}), ...(st.pitching || {}) }).filter(Boolean).length >= 3,
+      meas: sp.measurables.length ? Object.values(p.measurables || {}).filter(Boolean).length >= Math.min(2, sp.measurables.length) : !!(p.heightIn && p.weightLb),
+      stats: Object.values(st).flatMap((g) => Object.values(g || {})).filter(Boolean).length >= (sp.slug === "track-and-field" || sp.slug === "other" ? 1 : 3),
       video: videos.some((v) => v.trim()),
       acad: !!(p.gpa || p.units),
       contact: !!(p.email || p.phone),
@@ -99,8 +102,7 @@ export function ProfileBuilder({ initial, adminPlayerId }: { initial: BuilderPla
     setPhotoBusy(false);
   }
 
-  const pitcher = isPitcher(p.primaryPosition) || p.positions.some(isPitcher);
-  const hitter = !isPitcher(p.primaryPosition) || p.positions.some((x) => !isPitcher(x));
+  const groups = groupsFor(sport, Array.from(new Set([p.primaryPosition, ...p.positions])));
   const y = new Date().getFullYear();
 
   return (
@@ -125,29 +127,32 @@ export function ProfileBuilder({ initial, adminPlayerId }: { initial: BuilderPla
           <div className="grid gap-4 sm:grid-cols-2">
             <F label="First name"><input className="input" value={p.firstName} onChange={(e) => up("firstName", e.target.value)} /></F>
             <F label="Last name"><input className="input" value={p.lastName} onChange={(e) => up("lastName", e.target.value)} /></F>
-            <F label="JUCO" className="sm:col-span-2"><SchoolPicker value={school} onChange={(v) => { dirty.current = true; setState("idle"); setSchool(v); }} /></F>
+            <F label="Sport"><select className="input" value={p.sport} onChange={(e) => { const ns = sportOf(e.target.value); setP((x) => ({ ...x, sport: e.target.value, primaryPosition: ns.positions.length === 1 ? ns.positions[0].code : "", positions: ns.positions.length === 1 ? [ns.positions[0].code] : [] })); dirty.current = true; setState("idle"); }}><SportOptions /></select></F>
+            <F label="JUCO"><SchoolPicker value={school} onChange={(v) => { dirty.current = true; setState("idle"); setSchool(v); }} /></F>
           </div>
           <div className="mt-5">
-            <span className="field-label">Primary position</span>
-            <div className="grid grid-cols-5 gap-1.5 sm:grid-cols-9">
-              {BASEBALL.positions.map((x) => (
+            <span className="field-label">Primary {sport.positionLabel.toLowerCase()}</span>
+            <div className="grid grid-cols-4 gap-1.5 sm:grid-cols-7">
+              {sport.positions.map((x) => (
                 <button type="button" key={x.code} title={x.label} aria-pressed={p.primaryPosition === x.code}
                   onClick={() => { up("primaryPosition", x.code); if (!p.positions.includes(x.code)) up("positions", [x.code, ...p.positions.filter((y) => y !== x.code)]); }}
                   className={`h-11 rounded-lg border font-mono text-[13px] ${p.primaryPosition === x.code ? "border-ink bg-ink text-paper" : "border-line bg-[#FBF9F4] hover:border-ink"}`}>{x.code}</button>
               ))}
             </div>
-            <span className="field-label mt-4">Also plays</span>
+            {sport.positions.length > 1 && <><span className="field-label mt-4">{sport.slug === "track-and-field" ? "Also competes in" : sport.slug === "wrestling" ? "Can also wrestle" : "Also plays"}</span>
             <div className="flex flex-wrap gap-1.5">
-              {BASEBALL.positions.filter((x) => x.code !== p.primaryPosition).map((x) => {
+              {sport.positions.filter((x) => x.code !== p.primaryPosition).map((x) => {
                 const on = p.positions.includes(x.code);
                 return <button type="button" key={x.code} aria-pressed={on} onClick={() => up("positions", on ? p.positions.filter((y) => y !== x.code) : [...p.positions, x.code])}
                   className={`h-9 rounded-full border px-3.5 font-mono text-[12px] ${on ? "border-field bg-field text-paper" : "border-line hover:border-ink"}`}>{x.code}</button>;
               })}
-            </div>
+            </div></>}
           </div>
           <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-4">
-            <F label="Bats"><select className="input" value={p.bats || ""} onChange={(e) => up("bats", e.target.value || null)}><option value="">–</option><option value="R">Right</option><option value="L">Left</option><option value="S">Switch</option></select></F>
-            <F label="Throws"><select className="input" value={p.throws || ""} onChange={(e) => up("throws", e.target.value || null)}><option value="">–</option><option value="R">Right</option><option value="L">Left</option></select></F>
+            {sport.handed && <>
+            <F label={sport.handed.a}><select className="input" value={p.bats || ""} onChange={(e) => up("bats", e.target.value || null)}><option value="">–</option><option value="R">Right</option><option value="L">Left</option><option value="S">Switch</option></select></F>
+            <F label={sport.handed.b}><select className="input" value={p.throws || ""} onChange={(e) => up("throws", e.target.value || null)}><option value="">–</option><option value="R">Right</option><option value="L">Left</option></select></F>
+            </>}
             <F label="Height">
               <div className="flex gap-1.5">
                 <select className="input" aria-label="Feet" value={ft} onChange={(e) => up("heightIn", e.target.value ? Number(e.target.value) * 12 + Number(inch || 0) : null)}><option value="">ft</option>{[5, 6, 7].map((v) => <option key={v} value={v}>{v}′</option>)}</select>
@@ -186,28 +191,25 @@ export function ProfileBuilder({ initial, adminPlayerId }: { initial: BuilderPla
           </div>
         </Sec>
 
-        <Sec id="meas" n={3} title="Measurables" done={checks.meas} note="Only what you've been verified at (camp, showcase, your coaches). Leave the rest blank.">
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-            {BASEBALL.measurables.filter((m) => pitcher || !["fbMax", "fbSit", "spin"].includes(m.key)).filter((m) => hitter || ["fbMax", "fbSit", "spin"].includes(m.key)).map((m) => (
-              <F key={m.key} label={`${m.label}${m.unit ? ` (${m.unit})` : ""}`}><input className="input num" inputMode="decimal" placeholder={m.placeholder} value={p.measurables?.[m.key] || ""} onChange={(e) => upM(m.key, e.target.value)} /></F>
+        <Sec id="meas" n={3} title="Measurables" done={checks.meas} note={sport.measurables.length ? "Only what you've been verified at (camp, combine, your coaches). Leave the rest blank." : "Height and weight above cover it for your sport. Your marks go in the next section."}>
+          {sport.measurables.length > 0 && <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+            {sport.measurables.map((m) => (
+              <F key={m.key} label={`${m.label}${m.unit ? ` (${m.unit})` : ""}`}><input className="input num" inputMode={m.text ? "text" : "decimal"} maxLength={m.text ? 40 : 12} placeholder={m.placeholder} value={p.measurables?.[m.key] || ""} onChange={(e) => upM(m.key, e.target.value)} /></F>
             ))}
-          </div>
+          </div>}
         </Sec>
 
-        <Sec id="stats" n={4} title="Season stats" done={checks.stats} note="Your most recent college season. Copy them straight from your team's stats page.">
+        <Sec id="stats" n={4} title={sport.slug === "track-and-field" ? "Marks & results" : "Season stats"} done={checks.stats} note={sport.slug === "track-and-field" ? "Your best college marks. Times like 1:52.40, field marks like 23'4\" or 7.12m." : "Your most recent college season. Copy them straight from your team's stats page."}>
           <F label="Season" className="max-w-[200px]"><input className="input" placeholder={`${y}`} value={p.statsSeason || ""} onChange={(e) => up("statsSeason", e.target.value)} /></F>
-          {pitcher && (<>
-            <p className="eyebrow mt-6">Pitching</p>
-            <div className="mt-2 grid grid-cols-3 gap-3 sm:grid-cols-5">
-              {BASEBALL.pitching.map((f) => <F key={f.key} label={f.short}><input className="input num" inputMode="decimal" placeholder={f.placeholder} title={f.label} value={p.stats?.pitching?.[f.key] || ""} onChange={(e) => upS("pitching", f.key, e.target.value)} /></F>)}
+          {!p.primaryPosition && <p className="mt-6 text-sm text-ink-3">Pick your {sport.positionLabel.toLowerCase()} above to see the stats for it.</p>}
+          {groups.map((g) => (
+            <div key={g.key}>
+              <p className="eyebrow mt-6">{g.label}</p>
+              <div className={`mt-2 grid gap-3 ${g.fields.some((x) => x.text) ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-3 sm:grid-cols-5"}`}>
+                {g.fields.map((fd) => <F key={fd.key} label={fd.text ? fd.label : fd.short}><input className="input num" inputMode={fd.text ? "text" : "decimal"} maxLength={fd.text ? 40 : 12} placeholder={fd.placeholder} title={fd.label} value={p.stats?.[g.key]?.[fd.key] || ""} onChange={(e) => upS(g.key, fd.key, e.target.value)} /></F>)}
+              </div>
             </div>
-          </>)}
-          {hitter && (<>
-            <p className="eyebrow mt-6">Hitting</p>
-            <div className="mt-2 grid grid-cols-3 gap-3 sm:grid-cols-5">
-              {BASEBALL.hitting.map((f) => <F key={f.key} label={f.short}><input className="input num" inputMode="decimal" placeholder={f.placeholder} title={f.label} value={p.stats?.hitting?.[f.key] || ""} onChange={(e) => upS("hitting", f.key, e.target.value)} /></F>)}
-            </div>
-          </>)}
+          ))}
         </Sec>
 
         <Sec id="video" n={5} title="Video" done={checks.video} note="YouTube, Hudl, Vimeo or X links. YouTube and Vimeo play right on your profile.">
@@ -237,7 +239,7 @@ export function ProfileBuilder({ initial, adminPlayerId }: { initial: BuilderPla
             <F label="Cell phone"><input className="input" type="tel" value={p.phone || ""} onChange={(e) => up("phone", e.target.value)} /></F>
             <F label="X handle"><input className="input" placeholder="@yourhandle" value={p.twitter || ""} onChange={(e) => up("twitter", e.target.value)} /></F>
           </div>
-          <F label="A few lines about you" className="mt-4" hint="What kind of player you are, what you're looking for, anything a coach should know."><textarea className="input h-32 py-2.5" maxLength={1200} value={p.bio || ""} onChange={(e) => up("bio", e.target.value)} /></F>
+          <F label="A few lines about you" className="mt-4" hint="What kind of athlete you are, what you're looking for, anything a coach should know."><textarea className="input h-32 py-2.5" maxLength={1200} value={p.bio || ""} onChange={(e) => up("bio", e.target.value)} /></F>
           <label className="mt-5 flex items-center gap-2.5 text-sm"><input type="checkbox" className="h-4 w-4 accent-[#123B2C]" checked={p.published} onChange={(e) => up("published", e.target.checked)} /> Show my profile on the portal</label>
         </Sec>
       </div>

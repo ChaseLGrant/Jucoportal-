@@ -14,7 +14,10 @@ async function main() {
   const rows: Row[] = JSON.parse(readFileSync(new URL("./data/programs.json", import.meta.url), "utf8"));
   let created = 0, filled = 0;
   for (const r of rows) {
-    const data = { ...r, coachCheckedAt: r.coachCheckedAt ? new Date(r.coachCheckedAt) : null } as Record<string, unknown>;
+    // Baseball rows keep the school's slug as their row slug; other sports' rows are "<schoolSlug>-<sport>".
+    const sport = r.sport || "baseball";
+    const schoolSlug = r.schoolSlug || (sport === "baseball" ? r.slug! : r.slug!.replace(new RegExp(`-${sport}$`), ""));
+    const data = { ...r, sport, schoolSlug, coachCheckedAt: r.coachCheckedAt ? new Date(r.coachCheckedAt) : null } as Record<string, unknown>;
     const ex = await prisma.program.findUnique({ where: { slug: r.slug! } });
     if (!ex) { await prisma.program.create({ data: data as never }); created++; continue; }
     const patch: Record<string, unknown> = {};

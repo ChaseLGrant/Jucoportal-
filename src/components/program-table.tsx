@@ -1,15 +1,16 @@
 import Link from "next/link";
 import { telHref } from "./contact";
-import type { ProgramCard } from "@/lib/data";
+import { schoolHref, type ProgramCard } from "@/lib/data";
+import { sportName } from "@/lib/sports";
 
-export type ProgramRow = Pick<ProgramCard, "id" | "slug" | "school" | "city" | "state" | "division" | "conference" | "headCoachName" | "headCoachEmail" | "headCoachPhone" | "athleticsPhone">;
+export type ProgramRow = Pick<ProgramCard, "id" | "slug" | "schoolSlug" | "sport" | "school" | "city" | "state" | "division" | "conference" | "headCoachName" | "headCoachEmail" | "headCoachPhone" | "athleticsPhone">;
 
-export function ProgramTable({ programs, showState = true }: { programs: ProgramRow[]; showState?: boolean }) {
+export function ProgramTable({ programs, showState = true, showSport = false }: { programs: ProgramRow[]; showState?: boolean; showSport?: boolean }) {
   if (!programs.length) return <p className="text-ink-3">No programs found.</p>;
   return (
     <div className="overflow-hidden rounded-2xl border border-line bg-[#FBF9F4]">
       <div className="hidden grid-cols-[1.4fr_1fr_1.1fr_auto] gap-4 border-b border-line px-5 py-2.5 font-mono text-[11px] uppercase tracking-wider text-ink-3 md:grid">
-        <span>Program</span><span>Level</span><span>Head coach</span><span className="w-[164px] text-right">Contact</span>
+        <span>Program</span><span>{showSport ? "Sport · level" : "Level"}</span><span>Head coach</span><span className="w-[164px] text-right">Contact</span>
       </div>
       <ul className="divide-y divide-line">
         {programs.map((p) => {
@@ -17,10 +18,10 @@ export function ProgramTable({ programs, showState = true }: { programs: Program
           return (
             <li key={p.id} className="grid gap-2 px-5 py-4 md:grid-cols-[1.4fr_1fr_1.1fr_auto] md:items-center md:gap-4">
               <div className="min-w-0">
-                <Link href={`/programs/${p.slug}`} className="font-serif text-[19px] leading-tight hover:text-field">{p.school}</Link>
+                <Link href={schoolHref(p, p.sport)} className="font-serif text-[19px] leading-tight hover:text-field">{p.school}</Link>
                 <p className="text-[13px] text-ink-3">{[p.city, showState ? p.state : null].filter(Boolean).join(", ")}</p>
               </div>
-              <p className="font-mono text-[12px] uppercase tracking-wider text-ink-2">{p.division}{p.conference && !p.conference.startsWith(p.division) ? <span className="block normal-case tracking-normal text-ink-3">{p.conference}</span> : null}</p>
+              <p className="font-mono text-[12px] uppercase tracking-wider text-ink-2">{showSport && <span className="block text-field">{sportName(p.sport)}</span>}{p.division}{p.conference && !p.conference.startsWith(p.division) ? <span className="block normal-case tracking-normal text-ink-3">{p.conference}</span> : null}</p>
               <div className="min-w-0 text-[14.5px]">
                 {p.headCoachName ? <p className="truncate">{p.headCoachName}</p> : <p className="text-ink-4">Not listed yet</p>}
                 {p.headCoachEmail && <p className="truncate font-mono text-[12px] text-ink-3">{p.headCoachEmail}</p>}

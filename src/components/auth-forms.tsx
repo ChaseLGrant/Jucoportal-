@@ -3,7 +3,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { SchoolPicker, type PickedSchool } from "./school-picker";
-import { BASEBALL, COACH_LEVELS } from "@/lib/sports";
+import { sportOf, COACH_LEVELS } from "@/lib/sports";
+import { SportOptions } from "./sport-select";
 
 function useSubmit() {
   const r = useRouter();
@@ -39,9 +40,10 @@ export function LoginForm({ next }: { next?: string }) {
   );
 }
 
-export function PlayerSignup({ initialSchool }: { initialSchool?: PickedSchool | null }) {
+export function PlayerSignup({ initialSchool, initialSport }: { initialSchool?: PickedSchool | null; initialSport?: string }) {
   const { busy, err, submit } = useSubmit();
-  const [f, setF] = useState({ firstName: "", lastName: "", email: "", password: "", position: "", gradYear: "" });
+  const [f, setF] = useState({ sport: initialSport || "", firstName: "", lastName: "", email: "", password: "", position: "", gradYear: "" });
+  const sport = f.sport ? sportOf(f.sport) : null;
   const [school, setSchool] = useState<PickedSchool | null>(initialSchool || null);
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setF({ ...f, [k]: e.target.value });
   const y = new Date().getFullYear();
@@ -51,16 +53,22 @@ export function PlayerSignup({ initialSchool }: { initialSchool?: PickedSchool |
         <F label="First name"><input className="input" required autoComplete="given-name" value={f.firstName} onChange={set("firstName")} /></F>
         <F label="Last name"><input className="input" required autoComplete="family-name" value={f.lastName} onChange={set("lastName")} /></F>
       </div>
+      <F label="Your sport">
+        <select className="input" required value={f.sport} onChange={(e) => setF({ ...f, sport: e.target.value, position: sportOf(e.target.value).positions.length === 1 ? sportOf(e.target.value).positions[0].code : "" })}><SportOptions any="Choose your sport" /></select>
+      </F>
       <F label="Your JUCO"><SchoolPicker value={school} onChange={setSchool} /></F>
-      <div>
-        <span className="field-label">Primary position</span>
-        <div className="grid grid-cols-5 gap-1.5 sm:grid-cols-9">
-          {BASEBALL.positions.map((p) => (
-            <button type="button" key={p.code} onClick={() => setF({ ...f, position: p.code })} aria-pressed={f.position === p.code} title={p.label}
-              className={`h-11 rounded-lg border font-mono text-[13px] ${f.position === p.code ? "border-ink bg-ink text-paper" : "border-line bg-[#FBF9F4] hover:border-ink"}`}>{p.code}</button>
-          ))}
+      {sport && sport.positions.length > 1 && (
+        <div>
+          <span className="field-label">Primary {sport.positionLabel.toLowerCase()}</span>
+          <div className="grid grid-cols-4 gap-1.5 sm:grid-cols-7">
+            {sport.positions.map((p) => (
+              <button type="button" key={p.code} onClick={() => setF({ ...f, position: p.code })} aria-pressed={f.position === p.code} title={p.label}
+                className={`h-11 rounded-lg border font-mono text-[13px] ${f.position === p.code ? "border-ink bg-ink text-paper" : "border-line bg-[#FBF9F4] hover:border-ink"}`}>{p.code}</button>
+            ))}
+          </div>
+          {f.position && <p className="mt-1.5 text-[12.5px] text-ink-3">{sport.positions.find((p) => p.code === f.position)?.label}</p>}
         </div>
-      </div>
+      )}
       <F label="When can you transfer?">
         <select className="input" required value={f.gradYear} onChange={set("gradYear")}>
           <option value="">Choose</option>{[y, y + 1, y + 2, y + 3].map((v) => <option key={v} value={v}>Fall {v}</option>)}
@@ -71,7 +79,7 @@ export function PlayerSignup({ initialSchool }: { initialSchool?: PickedSchool |
         <F label="Password" hint="8+ characters"><input className="input" type="password" required minLength={8} autoComplete="new-password" value={f.password} onChange={set("password")} /></F>
       </div>
       {err && <p role="alert" className="rounded-lg bg-clay-soft px-3 py-2 text-sm text-clay">{err}</p>}
-      <button className="btn-clay w-full" disabled={busy || !f.position}>{busy ? "Creating your profile…" : "Create my profile"}</button>
+      <button className="btn-clay w-full" disabled={busy || !f.position || !f.sport}>{busy ? "Creating your profile…" : "Create my profile"}</button>
       <p className="text-center text-[12.5px] text-ink-3">Free, forever. Your email and phone are only shown to signed-in college coaches. By joining you agree to the <Link href="/about#terms" className="link">terms</Link>.</p>
     </form>
   );
@@ -79,7 +87,7 @@ export function PlayerSignup({ initialSchool }: { initialSchool?: PickedSchool |
 
 export function CoachSignup({ next }: { next?: string }) {
   const { busy, err, submit } = useSubmit();
-  const [f, setF] = useState({ firstName: "", lastName: "", email: "", password: "", school: "", level: "", title: "", phone: "" });
+  const [f, setF] = useState({ firstName: "", lastName: "", email: "", password: "", school: "", sport: "", level: "", title: "", phone: "" });
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setF({ ...f, [k]: e.target.value });
   return (
     <form className="space-y-5" onSubmit={(e) => { e.preventDefault(); submit("/api/auth/signup", { kind: "coach", ...f, next }); }}>
@@ -88,6 +96,7 @@ export function CoachSignup({ next }: { next?: string }) {
         <F label="Last name"><input className="input" required autoComplete="family-name" value={f.lastName} onChange={set("lastName")} /></F>
       </div>
       <F label="School / program"><input className="input" required autoComplete="organization" placeholder="e.g. Cal State San Marcos" value={f.school} onChange={set("school")} /></F>
+      <F label="Sport you recruit for"><select className="input" required value={f.sport} onChange={set("sport")}><SportOptions any="Choose" /></select></F>
       <div className="grid grid-cols-2 gap-3">
         <F label="Level"><select className="input" required value={f.level} onChange={set("level")}><option value="">Choose</option>{COACH_LEVELS.map((l) => <option key={l}>{l}</option>)}</select></F>
         <F label="Title"><input className="input" placeholder="Recruiting coordinator" value={f.title} onChange={set("title")} /></F>

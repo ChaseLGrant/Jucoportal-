@@ -12,7 +12,7 @@ const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variabl
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: { default: `${SITE.name}: JUCO baseball players & coach contacts`, template: `%s | ${SITE.name}` },
+  title: { default: `${SITE.name}: JUCO athletes in every sport & coach contacts`, template: `%s | ${SITE.name}` },
   description: SITE.description,
   applicationName: SITE.name,
   alternates: { canonical: "/" },

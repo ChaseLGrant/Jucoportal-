@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { cache } from "react";
 import { prisma } from "@/lib/db";
-import { publicPlayerSelect, programCardSelect } from "@/lib/data";
+import { publicPlayerSelect, programCardSelect, schoolHref } from "@/lib/data";
 import { STATES, stateSlug } from "@/lib/geo";
 import { abs } from "@/lib/site";
+import { SPORT_LIST, sportOf, CORE_SPORTS } from "@/lib/sports";
 import { telHref } from "@/components/contact";
 import { PlayerCard } from "@/components/player-card";
 import { ProgramTable } from "@/components/program-table";
@@ -16,39 +17,56 @@ export const revalidate = 3600;
 export const dynamicParams = true;
 export async function generateStaticParams() { return []; }
 
-const getProgram = cache((slug: string) => prisma.program.findUnique({ where: { slug } }));
+const ORDER = Object.fromEntries(SPORT_LIST.map((s, i) => [s.slug, i]));
+/** All sport programs at one school (the URL slug is the school's slug). */
+const getSchool = cache(async (slug: string) => {
+  const rows = await prisma.program.findMany({ where: { schoolSlug: slug } });
+  return rows.sort((a, b) => (ORDER[a.sport] ?? 99) - (ORDER[b.sport] ?? 99));
+});
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const p = await getProgram((await params).slug);
-  if (!p) return { title: "Program not found", robots: { index: false } };
-  const title = `${p.school} Baseball: Head Coach ${p.headCoachName ? p.headCoachName + " " : ""}Contact & Players`;
-  const description = `${p.school} (${p.division}${p.conference && !p.conference.startsWith(p.division) ? `, ${p.conference}` : ""}${p.state ? `, ${STATES[p.state] || p.state}` : ""}) JUCO baseball.${p.headCoachName ? ` Head coach ${p.headCoachName}` : ""}${p.headCoachEmail || p.headCoachPhone ? ": direct email and phone" : ""}, plus players available to transfer.`;
-  return { title, description, alternates: { canonical: `/programs/${p.slug}` }, openGraph: { title, description, url: abs(`/programs/${p.slug}`) } };
+  const rows = await getSchool((await params).slug);
+  if (!rows.length) return { title: "Program not found", robots: { index: false } };
+  const p = rows[0];
+  const sports = rows.map((r) => sportOf(r.sport).name);
+  const one = rows.length === 1;
+  const title = one
+    ? `${p.school} ${sports[0]}: Head Coach ${p.headCoachName ? p.headCoachName + " " : ""}Contact & Players`
+    : `${p.school} Athletics: ${sports.slice(0, 3).join(", ")}${sports.length > 3 ? " & more" : ""} Head Coach Contacts`;
+  const description = `${p.school} (${p.association}${p.state ? `, ${STATES[p.state] || p.state}` : ""}) JUCO ${sports.join(", ").toLowerCase()}. Head coach names, direct email and phone from the official athletics site, plus athletes available to transfer.`;
+  return { title, description, alternates: { canonical: `/programs/${p.schoolSlug}` }, openGraph: { title, description, url: abs(`/programs/${p.schoolSlug}`) } };
 }
 
-export default async function ProgramPage({ params }: { params: Promise<{ slug: string }> }) {
-  const p = await getProgram((await params).slug);
-  if (!p) notFound();
+export default async function SchoolPage({ params }: { params: Promise<{ slug: string }> }) {
+  const slug = (await params).slug;
+  const rows = await getSchool(slug);
+  if (!rows.length) {
+    const row = await prisma.program.findUnique({ where: { slug }, select: { schoolSlug: true, sport: true } });
+    if (row) permanentRedirect(schoolHref(row, row.sport));
+    notFound();
+  }
+  const p = rows[0];
   const [players, neighbors] = await Promise.all([
-    prisma.player.findMany({ where: { programId: p.id, published: true }, select: publicPlayerSelect, orderBy: { updatedAt: "desc" } }),
-    prisma.program.findMany({ where: { id: { not: p.id }, OR: [{ conferenceSlug: p.conferenceSlug || "__" }, { state: p.state || "__" }] }, select: programCardSelect, orderBy: { school: "asc" }, take: 12 }),
+    prisma.player.findMany({ where: { programId: { in: rows.map((r) => r.id) }, published: true }, select: publicPlayerSelect, orderBy: { updatedAt: "desc" } }),
+    prisma.program.findMany({ where: { schoolSlug: { not: p.schoolSlug }, sport: p.sport, OR: [{ conferenceSlug: p.conferenceSlug || "__" }, { state: p.state || "__" }] }, select: programCardSelect, orderBy: { school: "asc" }, take: 12 }),
   ]);
-  const phone = p.headCoachPhone || p.athleticsPhone;
-  const checked = p.coachCheckedAt ? new Date(p.coachCheckedAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "America/Los_Angeles" }) : null;
+  const missing = CORE_SPORTS.filter((s) => !rows.some((r) => r.sport === s.slug));
   return (
     <article>
       <JsonLd data={[
-        { "@context": "https://schema.org", "@type": "SportsTeam", name: `${p.school} Baseball`, sport: "Baseball", url: abs(`/programs/${p.slug}`),
+        { "@context": "https://schema.org", "@type": "CollegeOrUniversity", name: p.school, url: abs(`/programs/${p.schoolSlug}`), ...(p.website ? { sameAs: p.website } : {}),
           ...(p.logoUrl ? { logo: p.logoUrl } : {}),
-          memberOf: [{ "@type": "SportsOrganization", name: p.association }, ...(p.conference ? [{ "@type": "SportsOrganization", name: p.conference }] : [])],
-          parentOrganization: { "@type": "CollegeOrUniversity", name: p.school, ...(p.website ? { url: p.website } : {}),
-            ...(p.city || p.state ? { address: { "@type": "PostalAddress", addressLocality: p.city || undefined, addressRegion: p.state || undefined, addressCountry: p.state === "BC" ? "CA" : "US" } } : {}) },
-          ...(p.headCoachName ? { coach: { "@type": "Person", name: p.headCoachName, jobTitle: p.headCoachTitle || "Head Baseball Coach", ...(p.headCoachEmail ? { email: p.headCoachEmail } : {}), ...(p.headCoachPhone ? { telephone: p.headCoachPhone } : {}) } } : {}),
-          ...(players.length ? { athlete: players.map((x) => ({ "@type": "Person", name: `${x.firstName} ${x.lastName}`, url: abs(`/players/${x.slug}`) })) } : {}) },
+          ...(p.city || p.state ? { address: { "@type": "PostalAddress", addressLocality: p.city || undefined, addressRegion: p.state || undefined, addressCountry: p.state === "BC" ? "CA" : "US" } } : {}),
+          subOrganization: rows.map((r) => { const s = sportOf(r.sport); return {
+            "@type": "SportsTeam", name: `${r.school} ${s.name}`, sport: s.name, url: abs(schoolHref(r, r.sport)),
+            memberOf: [{ "@type": "SportsOrganization", name: r.association }, ...(r.conference ? [{ "@type": "SportsOrganization", name: r.conference }] : [])],
+            ...(r.headCoachName ? { coach: { "@type": "Person", name: r.headCoachName, jobTitle: r.headCoachTitle || `Head ${s.name} Coach`, ...(r.headCoachEmail ? { email: r.headCoachEmail } : {}), ...(r.headCoachPhone ? { telephone: r.headCoachPhone } : {}) } } : {}),
+            ...(players.some((x) => x.sport === r.sport) ? { athlete: players.filter((x) => x.sport === r.sport).map((x) => ({ "@type": "Person", name: `${x.firstName} ${x.lastName}`, url: abs(`/players/${x.slug}`) })) } : {}),
+          }; }) },
         { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
           { "@type": "ListItem", position: 1, name: "Programs", item: abs("/programs") },
           ...(p.state ? [{ "@type": "ListItem", position: 2, name: STATES[p.state] || p.state, item: abs(`/states/${stateSlug(p.state)}`) }] : []),
-          { "@type": "ListItem", position: p.state ? 3 : 2, name: p.school, item: abs(`/programs/${p.slug}`) }] },
+          { "@type": "ListItem", position: p.state ? 3 : 2, name: p.school, item: abs(`/programs/${p.schoolSlug}`) }] },
       ]} />
       <header className="border-b border-ink">
         <div className="wrap py-8 md:py-12">
@@ -56,72 +74,98 @@ export default async function ProgramPage({ params }: { params: Promise<{ slug: 
             <Link href="/programs" className="hover:text-ink">Programs</Link>
             {p.state && <> / <Link href={`/states/${stateSlug(p.state)}`} className="hover:text-ink">{STATES[p.state] || p.state}</Link></>}
           </nav>
-          <div className="mt-6 grid gap-10 md:grid-cols-[1.3fr_1fr]">
+          <div className="mt-6 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
-              <div className="flex flex-wrap gap-2">
-                <Link href={`/levels/${p.division.toLowerCase().replace(/ /g, "-")}`} className="chip hover:border-ink">{p.division}</Link>
-                {p.conference && p.conferenceSlug && <Link href={`/conferences/${p.conferenceSlug}`} className="chip hover:border-ink">{p.conference}</Link>}
-              </div>
+              <p className="eyebrow">{p.association}{p.nickname ? ` · ${p.nickname}` : ""}{p.city || p.state ? ` · ${[p.city, p.state].filter(Boolean).join(", ")}` : ""}</p>
               <h1 className="h-display mt-4 text-[clamp(40px,6.5vw,88px)]">{p.school}</h1>
-              <p className="mt-3 text-lg text-ink-2">Baseball{p.nickname ? ` · ${p.nickname}` : ""}{p.city || p.state ? ` · ${[p.city, p.state].filter(Boolean).join(", ")}` : ""}</p>
-              <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-                {p.athleticsUrl && <a href={p.athleticsUrl} target="_blank" rel="noopener" className="link">Official athletics site ↗</a>}
-                {p.website && <a href={p.website} target="_blank" rel="noopener" className="link">College website ↗</a>}
+              <div className="mt-5 flex flex-wrap gap-2">
+                {rows.map((r) => <a key={r.sport} href={`#${r.sport}`} className="chip hover:border-ink">{sportOf(r.sport).name}</a>)}
               </div>
             </div>
-            <div className="rounded-2xl bg-field p-6 text-paper md:p-8">
-              <p className="eyebrow !text-paper/60">Head baseball coach</p>
-              {p.headCoachName ? (
-                <>
-                  <p className="mt-2 font-serif text-4xl leading-tight">{p.headCoachName}</p>
-                  {p.headCoachTitle && <p className="mt-1 text-paper/70">{p.headCoachTitle}</p>}
-                  <dl className="mt-5 space-y-1.5 font-mono text-[14px]">
-                    {p.headCoachPhone && <div className="flex gap-3"><dt className="w-14 text-paper/50">Phone</dt><dd>{p.headCoachPhone}</dd></div>}
-                    {p.headCoachEmail && <div className="flex gap-3"><dt className="w-14 text-paper/50">Email</dt><dd className="break-all">{p.headCoachEmail}</dd></div>}
-                    {!p.headCoachPhone && p.athleticsPhone && <div className="flex gap-3"><dt className="w-14 text-paper/50">Office</dt><dd>{p.athleticsPhone}</dd></div>}
-                  </dl>
-                </>
-              ) : <p className="mt-2 font-serif text-2xl leading-snug">Not listed on the official athletics site yet.</p>}
-              <div className="mt-6 flex flex-wrap gap-2">
-                {phone && <a href={telHref(phone)} className="btn bg-paper text-ink hover:bg-white">Call {p.headCoachPhone ? "coach" : "athletics office"}</a>}
-                {p.headCoachEmail && <a href={`mailto:${p.headCoachEmail}`} className="btn border border-paper/50 text-paper hover:bg-paper hover:text-ink">Email coach</a>}
-              </div>
-              <p className="mt-6 text-[12px] leading-relaxed text-paper/55">
-                {p.coachSourceUrl ? <>Source: <a href={p.coachSourceUrl} target="_blank" rel="noopener nofollow" className="underline">official staff page</a>{checked ? `, checked ${checked}` : ""}. </> : null}
-                Coaching staffs change.
-              </p>
-              <div className="mt-2"><ReportChange programId={p.id} /></div>
+            <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm md:justify-end">
+              {p.athleticsUrl && <a href={p.athleticsUrl} target="_blank" rel="noopener" className="link">Official athletics site ↗</a>}
+              {p.website && <a href={p.website} target="_blank" rel="noopener" className="link">College website ↗</a>}
             </div>
           </div>
         </div>
       </header>
 
-      <section className="wrap py-12">
-        <div className="border-t border-ink pt-5">
-          <p className="eyebrow">On the portal</p>
-          <h2 className="h-display mt-2 text-4xl">{p.school} players</h2>
+      {rows.map((r) => {
+        const s = sportOf(r.sport);
+        const list = players.filter((x) => x.program?.id === r.id);
+        const phone = r.headCoachPhone || r.athleticsPhone;
+        const checked = r.coachCheckedAt ? new Date(r.coachCheckedAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "America/Los_Angeles" }) : null;
+        return (
+          <section key={r.id} id={r.sport} className="wrap scroll-mt-20 py-12">
+            <div className="flex flex-col justify-between gap-3 border-t border-ink pt-5 sm:flex-row sm:items-end">
+              <div>
+                <p className="eyebrow">{[r.division, r.conference && !r.conference.startsWith(r.division) ? r.conference : null].filter(Boolean).join(" · ")}</p>
+                <h2 className="h-display mt-2 text-4xl md:text-5xl">{s.name}</h2>
+              </div>
+              <div className="flex flex-wrap gap-2 text-sm">
+                <Link href={`/${s.slug}`} className="chip hover:border-ink">JUCO {s.noun}</Link>
+                {r.state && <Link href={`/${s.slug}/state/${stateSlug(r.state)}`} className="chip hover:border-ink">{STATES[r.state] || r.state}</Link>}
+                {r.conference && r.conferenceSlug && <Link href={`/${s.slug}/conference/${r.conferenceSlug}`} className="chip hover:border-ink">{r.conference}</Link>}
+              </div>
+            </div>
+            <div className="mt-6 grid gap-6 lg:grid-cols-[380px_1fr]">
+              <div className="self-start rounded-2xl bg-field p-6 text-paper md:p-7">
+                <p className="eyebrow !text-paper/60">Head {s.name.toLowerCase()} coach</p>
+                {r.headCoachName ? (
+                  <>
+                    <p className="mt-2 font-serif text-[34px] leading-tight">{r.headCoachName}</p>
+                    {r.headCoachTitle && <p className="mt-1 text-paper/70">{r.headCoachTitle}</p>}
+                    <dl className="mt-5 space-y-1.5 font-mono text-[14px]">
+                      {r.headCoachPhone && <div className="flex gap-3"><dt className="w-14 text-paper/50">Phone</dt><dd>{r.headCoachPhone}</dd></div>}
+                      {r.headCoachEmail && <div className="flex gap-3"><dt className="w-14 text-paper/50">Email</dt><dd className="break-all">{r.headCoachEmail}</dd></div>}
+                      {!r.headCoachPhone && r.athleticsPhone && <div className="flex gap-3"><dt className="w-14 text-paper/50">Office</dt><dd>{r.athleticsPhone}</dd></div>}
+                    </dl>
+                  </>
+                ) : <p className="mt-2 font-serif text-2xl leading-snug">Not listed on the portal yet.{r.athleticsPhone ? " The athletics office can connect you." : ""}</p>}
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {phone && <a href={telHref(phone)} className="btn bg-paper text-ink hover:bg-white">Call {r.headCoachPhone ? "coach" : "athletics office"}</a>}
+                  {r.headCoachEmail && <a href={`mailto:${r.headCoachEmail}`} className="btn border border-paper/50 text-paper hover:bg-paper hover:text-ink">Email coach</a>}
+                </div>
+                <p className="mt-6 text-[12px] leading-relaxed text-paper/55">
+                  {r.coachSourceUrl ? <>Source: <a href={r.coachSourceUrl} target="_blank" rel="noopener nofollow" className="underline">official staff page</a>{checked ? `, checked ${checked}` : ""}. </> : null}
+                  Coaching staffs change.
+                </p>
+                <div className="mt-2"><ReportChange programId={r.id} /></div>
+              </div>
+              <div className="min-w-0">
+                {list.length ? (
+                  <div className="grid gap-4 md:grid-cols-2">{list.map((x) => <PlayerCard key={x.id} p={x} />)}</div>
+                ) : (
+                  <div className="flex h-full flex-col justify-center gap-4 rounded-2xl border border-dashed border-ink/30 p-8">
+                    <p className="max-w-xl text-ink-2">No {p.school} {s.noun} {s.athlete}s have listed yet. Compete here? Get in front of four-year coaches in two minutes.</p>
+                    <Link href={`/join/player?program=${r.slug}&sport=${s.slug}`} className="btn-ink self-start">List yourself free</Link>
+                  </div>
+                )}
+              </div>
+            </div>
+          </section>
+        );
+      })}
+
+      <section className="wrap pb-12">
+        <div className="rounded-2xl border border-line bg-paper-2/60 p-6 md:p-8">
+          <p className="eyebrow">Other sports at {p.school}</p>
+          <p className="mt-2 max-w-2xl text-ink-2">Play {missing.slice(0, 4).map((s) => s.noun).join(", ")} or another sport here? List yourself and your sport&rsquo;s page appears on this school. Coaches: know the head coach? <span className="whitespace-nowrap">Use &ldquo;Report a change&rdquo; above.</span></p>
+          <div className="mt-4 flex flex-wrap gap-2">{missing.map((s) => <Link key={s.slug} href={`/join/player?program=${p.slug}&sport=${s.slug}`} className="chip hover:border-ink">{s.name}</Link>)}</div>
         </div>
-        {players.length ? (
-          <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">{players.map((x) => <PlayerCard key={x.id} p={x} />)}</div>
-        ) : (
-          <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-dashed border-ink/30 p-8 sm:flex-row sm:items-center sm:justify-between">
-            <p className="max-w-xl text-ink-2">No {p.school} players have listed yet. Play here? Get on the board in two minutes.</p>
-            <Link href={`/join/player?program=${p.slug}`} className="btn-ink shrink-0">List yourself</Link>
-          </div>
-        )}
       </section>
 
       {neighbors.length > 0 && (
         <section className="wrap pb-6">
           <div className="border-t border-ink pt-5">
-            <p className="eyebrow">Nearby</p>
+            <p className="eyebrow">Nearby · {sportOf(p.sport).name}</p>
             <h2 className="h-display mt-2 text-4xl">More programs {p.conference ? `in ${p.conference}` : p.state ? `in ${STATES[p.state]}` : ""}</h2>
           </div>
           <div className="mt-6"><ProgramTable programs={neighbors} /></div>
           <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-            {p.state && <Link className="link" href={`/states/${stateSlug(p.state)}`}>All JUCO baseball in {STATES[p.state]}</Link>}
-            {p.conferenceSlug && <Link className="link" href={`/conferences/${p.conferenceSlug}`}>{p.conference} JUCO baseball</Link>}
-            <Link className="link" href={`/levels/${p.division.toLowerCase().replace(/ /g, "-")}`}>{p.division} programs</Link>
+            {p.state && <Link className="link" href={`/${p.sport}/state/${stateSlug(p.state)}`}>All JUCO {sportOf(p.sport).noun} in {STATES[p.state]}</Link>}
+            {p.conferenceSlug && <Link className="link" href={`/${p.sport}/conference/${p.conferenceSlug}`}>{p.conference}</Link>}
+            {p.state && <Link className="link" href={`/states/${stateSlug(p.state)}`}>Every JUCO sport in {STATES[p.state]}</Link>}
           </div>
         </section>
       )}

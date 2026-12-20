@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { prisma } from "@/lib/db";
 import { STATES, stateFromSlug, stateSlug, regionOf, REGIONS } from "@/lib/geo";
 import { GroupPage } from "@/components/group-page";
+import { SPORT_LIST } from "@/lib/sports";
 
 export const revalidate = 3600;
 export async function generateStaticParams() {
@@ -16,8 +17,8 @@ export async function generateMetadata({ params }: { params: Promise<{ state: st
   const n = STATES[code];
   const c = await prisma.program.count({ where: { state: code } });
   return {
-    title: `JUCO Baseball Players in ${n}: ${c} Programs & Coach Contacts`,
-    description: `Junior college baseball players in ${n} available to transfer, plus all ${c} ${n} JUCO baseball programs with each head coach's phone and email.`,
+    title: `JUCO Athletes in ${n}: ${c} Sport Programs & Coach Contacts`,
+    description: `Junior college athletes in ${n} available to transfer in every sport, plus ${n} JUCO programs with each head coach's phone and email.`,
     alternates: { canonical: `/states/${stateSlug(code)}` },
   };
 }
@@ -30,12 +31,12 @@ export default async function StatePage({ params }: { params: Promise<{ state: s
   const n = STATES[code];
   const region = regionOf(code);
   const neighbors = region ? REGIONS[region].filter((s) => s !== code) : [];
-  const confs = await prisma.program.findMany({ where: { state: code, conferenceSlug: { not: null } }, distinct: ["conferenceSlug"], select: { conference: true, conferenceSlug: true } });
+  const sports = await prisma.program.groupBy({ by: ["sport"], where: { state: code } });
   return (
-    <GroupPage kicker={`JUCO baseball · ${n}`} path={`/states/${stateSlug(code)}`} where={{ state: code }}
-      h1={<>JUCO baseball players in <span className="italic">{n}</span></>}
-      intro={`Every junior college baseball program in ${n}, with the head coach's direct line, and the ${n} JUCO players who are on the board and looking to move on to a four-year program.`}
+    <GroupPage kicker={`JUCO athletics · ${n}`} path={`/states/${stateSlug(code)}`} where={{ state: code }}
+      h1={<>JUCO athletes in <span className="italic">{n}</span></>}
+      intro={`Junior college programs in ${n} across every sport on the portal, with each head coach's direct line, and the ${n} JUCO athletes who are on the board and looking to move on to a four-year program.`}
       crumbs={[{ name: "States", href: "/states" }]}
-      related={[...confs.map((x) => ({ href: `/conferences/${x.conferenceSlug}`, label: x.conference! })), ...neighbors.map((s) => ({ href: `/states/${stateSlug(s)}`, label: `JUCO baseball in ${STATES[s]}` }))]} />
+      related={[...SPORT_LIST.filter((s) => sports.some((x) => x.sport === s.slug)).map((s) => ({ href: `/${s.slug}/state/${stateSlug(code)}`, label: `JUCO ${s.noun} in ${n}` })), ...neighbors.map((s) => ({ href: `/states/${stateSlug(s)}`, label: `JUCO athletes in ${STATES[s]}` }))]} />
   );
 }

@@ -2,7 +2,8 @@ import { prisma } from "@/lib/db";
 import { createSession, hashPassword, isAdminEmail, type Role } from "@/lib/auth";
 import { json, bad, limited, ipOf, str, optStr, optInt, emailOk } from "@/lib/http";
 import { uniquePlayerSlug } from "@/lib/slug";
-import { BASEBALL, COACH_LEVELS } from "@/lib/sports";
+import { sportOf, isSport, COACH_LEVELS } from "@/lib/sports";
+import { ensureProgram, schoolHref } from "@/lib/data";
 import { revalidatePath } from "next/cache";
 
 export async function POST(req: Request) {
@@ -22,28 +23,32 @@ export async function POST(req: Request) {
 
   if (kind === "coach") {
     const school = str(b.school, 120), level = str(b.level, 20);
+    const sport = isSport(b.sport) ? b.sport : null;
+    if (!sport) return bad("Which sport do you coach?");
     if (!school) return bad("Which school do you coach at?");
     if (!COACH_LEVELS.includes(level as (typeof COACH_LEVELS)[number])) return bad("Pick your level.");
     const u = await prisma.user.create({ data: { email, name: `${first} ${last}`, passwordHash: await hashPassword(password), role, isTest,
-      coach: { create: { school, level, title: optStr(b.title, 80), phone: optStr(b.phone, 30) } } } });
+      coach: { create: { school, sport, level, title: optStr(b.title, 80), phone: optStr(b.phone, 30) } } } });
     await createSession({ uid: u.id, role, name: u.name, email });
     return json({ ok: true, redirect: str(b.next, 200).startsWith("/") ? str(b.next, 200) : "/dashboard" });
   }
 
-  const pos = str(b.position, 4);
-  if (!BASEBALL.positions.some((p) => p.code === pos)) return bad("Pick your primary position.");
+  if (!isSport(b.sport)) return bad("Pick your sport.");
+  const sport = sportOf(b.sport);
+  const pos = str(b.position, 8);
+  if (!sport.positions.some((p) => p.code === pos)) return bad(`Pick your ${sport.positionLabel.toLowerCase()}.`);
   const programId = optStr(b.programId, 40);
-  const program = programId ? await prisma.program.findUnique({ where: { id: programId }, select: { id: true, school: true, slug: true } }) : null;
+  const program = programId ? await ensureProgram(programId, sport.slug) : null;
   const schoolName = program ? null : optStr(b.schoolName, 120);
   if (!program && !schoolName) return bad("Pick your JUCO from the list, or type it in.");
   const gradYear = optInt(b.gradYear, 2025, 2035);
   const u = await prisma.user.create({ data: { email, name: `${first} ${last}`, passwordHash: await hashPassword(password), role, isTest } });
   const player = await prisma.player.create({ data: {
-    userId: u.id, firstName: first, lastName: last, slug: await uniquePlayerSlug(first, last, program?.school || schoolName),
+    userId: u.id, sport: sport.slug, firstName: first, lastName: last, slug: await uniquePlayerSlug(first, last, program?.school || schoolName),
     primaryPosition: pos, positions: [pos], programId: program?.id, schoolName, gradYear, transferTerm: gradYear ? `Fall ${gradYear}` : null,
     email, isTest,
   } });
   await createSession({ uid: u.id, role, name: u.name, email });
-  revalidatePath("/"); if (program) revalidatePath(`/programs/${program.slug}`);
+  revalidatePath("/"); revalidatePath(`/${sport.slug}`); revalidatePath("/sitemap.xml"); if (program) revalidatePath(schoolHref(program));
   return json({ ok: true, redirect: "/dashboard?welcome=1", slug: player.slug });
 }

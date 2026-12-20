@@ -2,7 +2,8 @@ import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/db";
 import { getSession } from "@/lib/auth";
 import { json, bad, str, optStr, optInt, optFloat, emailOk } from "@/lib/http";
-import { BASEBALL, CLASS_YEARS } from "@/lib/sports";
+import { sportOf, isSport, CLASS_YEARS } from "@/lib/sports";
+import { ensureProgram, schoolHref } from "@/lib/data";
 import { isUrl } from "@/lib/video";
 
 export const dynamic = "force-dynamic";
@@ -11,8 +12,8 @@ async function target(req: Request) {
   const s = await getSession();
   if (!s) return null;
   const pid = new URL(req.url).searchParams.get("playerId");
-  if (s.role === "ADMIN" && pid) return prisma.player.findUnique({ where: { id: pid }, include: { program: { select: { slug: true } } } });
-  return prisma.player.findUnique({ where: { userId: s.uid }, include: { program: { select: { slug: true } } } });
+  if (s.role === "ADMIN" && pid) return prisma.player.findUnique({ where: { id: pid }, include: { program: { select: { slug: true, schoolSlug: true } } } });
+  return prisma.player.findUnique({ where: { userId: s.uid }, include: { program: { select: { slug: true, schoolSlug: true } } } });
 }
 
 export async function GET(req: Request) {
@@ -22,10 +23,10 @@ export async function GET(req: Request) {
   return json({ player: { ...rest, hasPhoto: !!photo } });
 }
 
-const pick = (obj: unknown, keys: string[]) => {
+const pick = (obj: unknown, fields: { key: string; text?: boolean }[]) => {
   const o = (obj && typeof obj === "object" ? obj : {}) as Record<string, unknown>;
   const out: Record<string, string> = {};
-  for (const k of keys) { const v = str(o[k], 12); if (v) out[k] = v; }
+  for (const f of fields) { const v = str(o[f.key], f.text ? 40 : 12); if (v) out[f.key] = v; }
   return out;
 };
 
@@ -34,14 +35,17 @@ export async function PUT(req: Request) {
   if (!p) return bad("Not signed in as a player.", 401);
   const b = await req.json().catch(() => ({}));
   const data: Record<string, unknown> = {};
+  const sport = sportOf("sport" in b && isSport(b.sport) ? b.sport : p.sport);
+  if (sport.slug !== p.sport) data.sport = sport.slug;
   if ("firstName" in b) { const v = str(b.firstName, 60); if (!v) return bad("First name can't be empty."); data.firstName = v; }
   if ("lastName" in b) { const v = str(b.lastName, 60); if (!v) return bad("Last name can't be empty."); data.lastName = v; }
-  if ("primaryPosition" in b) { const v = str(b.primaryPosition, 4); if (!BASEBALL.positions.some((x) => x.code === v)) return bad("Pick a position."); data.primaryPosition = v; }
-  if ("positions" in b) data.positions = Array.from(new Set((Array.isArray(b.positions) ? b.positions : []).map((x: unknown) => str(x, 4)).filter((x: string) => BASEBALL.positions.some((y) => y.code === x)))).slice(0, 5);
-  if ("programId" in b) {
-    const id = optStr(b.programId, 40);
-    if (id) { if (!(await prisma.program.findUnique({ where: { id }, select: { id: true } }))) return bad("School not found."); data.programId = id; data.schoolName = null; }
-    else { data.programId = null; data.schoolName = optStr(b.schoolName, 120); }
+  const valid = (c: string) => sport.positions.some((x) => x.code === c);
+  if ("primaryPosition" in b || data.sport) { const v = str(b.primaryPosition ?? p.primaryPosition, 8); if (!valid(v)) return bad(`Pick a ${sport.positionLabel.toLowerCase()}.`); data.primaryPosition = v; }
+  if ("positions" in b || data.sport) data.positions = Array.from(new Set((Array.isArray(b.positions) ? b.positions : p.positions).map((x: unknown) => str(x, 8)).filter(valid))).slice(0, 5);
+  if ("programId" in b || data.sport) {
+    const id = "programId" in b ? optStr(b.programId, 40) : p.programId;
+    if (id) { const prog = await ensureProgram(id, sport.slug); if (!prog) return bad("School not found."); data.programId = prog.id; data.schoolName = null; }
+    else { data.programId = null; data.schoolName = "schoolName" in b ? optStr(b.schoolName, 120) : p.schoolName; }
   }
   for (const k of ["bats", "throws"]) if (k in b) { const v = str(b[k], 1).toUpperCase(); data[k] = ["R", "L", "S"].includes(v) ? v : null; }
   if ("heightIn" in b) data.heightIn = optInt(b.heightIn, 48, 90);
@@ -66,14 +70,15 @@ export async function PUT(req: Request) {
     if (badOne) return bad(`"${badOne.slice(0, 40)}" isn't a full link. Paste the whole URL starting with https://`);
     data.videos = v.slice(0, 8);
   }
-  if ("measurables" in b) data.measurables = pick(b.measurables, BASEBALL.measurables.map((f) => f.key));
-  if ("stats" in b) data.stats = { hitting: pick(b.stats?.hitting, BASEBALL.hitting.map((f) => f.key)), pitching: pick(b.stats?.pitching, BASEBALL.pitching.map((f) => f.key)) };
+  if ("measurables" in b) data.measurables = pick(b.measurables, sport.measurables);
+  if ("stats" in b) data.stats = Object.fromEntries(sport.stats.map((g) => [g.key, pick(b.stats?.[g.key], g.fields)]));
   if ("published" in b) data.published = !!b.published;
 
-  const u = await prisma.player.update({ where: { id: p.id }, data, include: { program: { select: { slug: true } } } });
-  revalidatePath(`/players/${u.slug}`); revalidatePath("/");
-  if (u.program) revalidatePath(`/programs/${u.program.slug}`);
-  if (p.program && p.program.slug !== u.program?.slug) revalidatePath(`/programs/${p.program.slug}`);
+  const u = await prisma.player.update({ where: { id: p.id }, data, include: { program: { select: { slug: true, schoolSlug: true } } } });
+  revalidatePath(`/players/${u.slug}`); revalidatePath("/"); revalidatePath(`/${u.sport}`);
+  if ("published" in b || data.sport) revalidatePath("/sitemap.xml");
+  if (u.program) revalidatePath(schoolHref(u.program));
+  if (p.program && p.program.schoolSlug !== u.program?.schoolSlug) revalidatePath(schoolHref(p.program));
   return json({ ok: true, slug: u.slug, updatedAt: u.updatedAt });
 }
 
@@ -82,6 +87,7 @@ export async function DELETE(req: Request) {
   const p = await target(req);
   if (!s || !p) return bad("Not signed in.", 401);
   if (p.userId) await prisma.user.delete({ where: { id: p.userId } }); else await prisma.player.delete({ where: { id: p.id } });
-  revalidatePath("/"); revalidatePath(`/players/${p.slug}`);
+  revalidatePath("/"); revalidatePath(`/players/${p.slug}`); revalidatePath(`/${p.sport}`); revalidatePath("/sitemap.xml");
+  if (p.program) revalidatePath(schoolHref(p.program));
   return json({ ok: true });
 }

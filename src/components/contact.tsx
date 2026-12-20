@@ -22,16 +22,16 @@ export function EmailButton({ email, label = "Email", small = false, dark = fals
 }
 
 /** JUCO head coach contact block (public data from official athletics sites). */
-export function CoachLine({ program, compact = false }: {
+export function CoachLine({ program, compact = false, sport }: {
   program: { school: string; headCoachName: string | null; headCoachTitle: string | null; headCoachEmail: string | null; headCoachPhone: string | null; athleticsPhone: string | null; coachSourceUrl: string | null };
-  compact?: boolean;
+  compact?: boolean; sport?: string;
 }) {
   const phone = program.headCoachPhone || program.athleticsPhone;
   if (!program.headCoachName && !phone)
     return <p className="text-sm text-ink-3">Head coach contact not listed yet.</p>;
   return (
     <div>
-      <p className="eyebrow">JUCO head coach</p>
+      <p className="eyebrow">{sport ? `${sport} head coach` : "JUCO head coach"}</p>
       <p className={`mt-1 font-serif ${compact ? "text-lg" : "text-2xl"} leading-tight`}>{program.headCoachName || "Not listed"}</p>
       {!compact && (
         <div className="mt-2 space-y-0.5 font-mono text-[13px] text-ink-2">

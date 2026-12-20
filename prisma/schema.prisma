@@ -27,10 +27,12 @@ model User {
   shortlist Shortlist[]
 }
 
-/// A JUCO program (one school + one sport) in the public directory.
+/// A JUCO program: one school + one sport, each with its own head coach contact.
+/// All sports at a school share `schoolSlug`; /programs/{schoolSlug} shows every sport's coach.
 model Program {
   id             String   @id @default(cuid())
-  slug           String   @unique
+  slug           String   @unique // row slug: schoolSlug for baseball (as first seeded), schoolSlug-sport otherwise
+  schoolSlug     String
   sport          String   @default("baseball")
   school         String
   association    String // NJCAA | CCCAA | NWAC
@@ -59,6 +61,7 @@ model Program {
 
   players Player[]
 
+  @@unique([schoolSlug, sport])
   @@index([sport, state])
   @@index([sport, division])
   @@index([conferenceSlug])
@@ -132,6 +135,7 @@ model CoachProfile {
   userId    String   @unique
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   school    String
+  sport     String   @default("baseball")
   level     String // NCAA D1 | NCAA D2 | NCAA D3 | NAIA | Other
   title     String?
   phone     String?

@@ -2,19 +2,22 @@ import Link from "next/link";
 import { Avatar } from "./avatar";
 import { telHref } from "./contact";
 import { keyLine, schoolOf, heightStr, type PublicPlayer } from "@/lib/data";
+import { sportOf } from "@/lib/sports";
 
-export function PlayerCard({ p, priority = false }: { p: PublicPlayer; priority?: boolean }) {
+export function PlayerCard({ p, showSport = false }: { p: PublicPlayer; priority?: boolean; showSport?: boolean }) {
   const line = keyLine(p);
+  const sport = sportOf(p.sport);
   const coachPhone = p.program?.headCoachPhone || p.program?.athleticsPhone;
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-[#FBF9F4] transition hover:border-ink/40">
-      <Link href={`/players/${p.slug}`} className="absolute inset-0 z-10" aria-label={`${p.firstName} ${p.lastName}, ${p.primaryPosition}, ${schoolOf(p)}`} />
+      <Link href={`/players/${p.slug}`} className="absolute inset-0 z-10" aria-label={`${p.firstName} ${p.lastName}, ${sport.name} ${p.primaryPosition}, ${schoolOf(p)}`} />
       <div className="flex gap-4 p-4">
         <div className="h-[104px] w-[84px] shrink-0 overflow-hidden rounded-xl">
           <Avatar p={p} text="text-3xl" />
         </div>
         <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            {showSport && <span className="rounded bg-field px-1.5 py-0.5 font-mono text-[11px] font-medium tracking-wider text-paper">{sport.name}</span>}
             <span className="rounded bg-ink px-1.5 py-0.5 font-mono text-[11px] font-medium tracking-wider text-paper">{p.primaryPosition}</span>
             {p.gradYear && <span className="font-mono text-[11px] uppercase tracking-wider text-ink-3">Transfer {p.transferTerm || p.gradYear}</span>}
             {p.status === "COMMITTED" && <span className="font-mono text-[11px] uppercase tracking-wider text-clay">Committed</span>}
@@ -22,7 +25,7 @@ export function PlayerCard({ p, priority = false }: { p: PublicPlayer; priority?
           <h3 className="mt-1.5 truncate font-serif text-[22px] leading-tight tracking-[-0.01em] group-hover:text-field">{p.firstName} {p.lastName}</h3>
           <p className="truncate text-[13.5px] text-ink-2">{schoolOf(p)}</p>
           <p className="mt-0.5 truncate font-mono text-[11px] uppercase tracking-wider text-ink-3">
-            {[p.program?.division, p.program?.state, heightStr(p.heightIn), p.weightLb && `${p.weightLb} lb`, p.bats && p.throws && `${p.bats}/${p.throws}`].filter(Boolean).join(" · ")}
+            {[p.program?.division, p.program?.state, heightStr(p.heightIn), p.weightLb && `${p.weightLb} lb`, sport.handed && p.bats && p.throws && `${p.bats}/${p.throws}`].filter(Boolean).join(" · ")}
           </p>
         </div>
       </div>

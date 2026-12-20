@@ -1,10 +1,10 @@
 import { Prisma } from "@prisma/client";
 import { prisma } from "./db";
 import { REGIONS } from "./geo";
-import { num, isPitcher } from "./sports";
+import { sportOf, positionMembers, readField, fieldDef, fmtStat, compValue, markValue, isSport, num } from "./sports";
 
 export const programCardSelect = {
-  id: true, slug: true, school: true, division: true, conference: true, conferenceSlug: true, region: true, city: true, state: true,
+  id: true, slug: true, schoolSlug: true, sport: true, school: true, division: true, conference: true, conferenceSlug: true, region: true, city: true, state: true,
   nickname: true, logoUrl: true, athleticsUrl: true, athleticsPhone: true,
   headCoachName: true, headCoachTitle: true, headCoachEmail: true, headCoachPhone: true, coachSourceUrl: true, coachCheckedAt: true,
 } satisfies Prisma.ProgramSelect;
@@ -33,15 +33,19 @@ export function heightStr(inches?: number | null) {
   return `${Math.floor(inches / 12)}′${inches % 12}″`;
 }
 
-export type PlayerFilters = {
-  q?: string; pos?: string; state?: string; region?: string; level?: string; year?: string; bats?: string; throws?: string;
-  minAvg?: string; maxEra?: string; minFb?: string; minEv?: string; minGpa?: string; status?: string; sort?: string; page?: string;
+export type PlayerFilters = Record<string, string | undefined> & {
+  q?: string; sport?: string; pos?: string; state?: string; region?: string; level?: string; year?: string; bats?: string; throws?: string;
+  minGpa?: string; status?: string; sort?: string; page?: string;
 };
+/** Filter keys every sport shares; each sport adds its own numeric filters (see sports.ts). */
+export const BASE_FILTER_KEYS = ["q", "sport", "pos", "state", "region", "level", "year", "bats", "throws", "minGpa", "status", "sort", "page"];
 
 export const PAGE_SIZE = 24;
 
 export async function searchPlayers(f: PlayerFilters, opts: { limit?: number } = {}) {
-  const where: Prisma.PlayerWhereInput = { published: true, sport: "baseball" };
+  const where: Prisma.PlayerWhereInput = { published: true };
+  const sport = isSport(f.sport) ? sportOf(f.sport) : null;
+  if (sport) where.sport = sport.slug;
   const and: Prisma.PlayerWhereInput[] = [];
   if (f.q) {
     const q = f.q.trim();
@@ -52,9 +56,9 @@ export async function searchPlayers(f: PlayerFilters, opts: { limit?: number } =
       ...(q.includes(" ") ? [{ AND: [{ firstName: { contains: q.split(" ")[0], mode: "insensitive" as const } }, { lastName: { contains: q.split(" ").slice(1).join(" "), mode: "insensitive" as const } }] }] : []),
     ] });
   }
-  if (f.pos) {
-    if (f.pos === "P") and.push({ OR: [{ primaryPosition: { in: ["RHP", "LHP"] } }, { positions: { hasSome: ["RHP", "LHP"] } }] });
-    else and.push({ OR: [{ primaryPosition: f.pos }, { positions: { has: f.pos } }] });
+  if (f.pos && sport) {
+    const members = positionMembers(sport, f.pos);
+    and.push({ OR: [{ primaryPosition: { in: members } }, { positions: { hasSome: members } }] });
   }
   if (f.state) and.push({ program: { state: f.state } });
   if (f.region && REGIONS[f.region]) and.push({ program: { state: { in: REGIONS[f.region] } } });
@@ -71,21 +75,24 @@ export async function searchPlayers(f: PlayerFilters, opts: { limit?: number } =
 
   let rows = await prisma.player.findMany({ where, select: publicPlayerSelect, orderBy, take: 2000 });
 
-  // Stat thresholds live in JSON; filter in memory (fine at JUCO scale).
-  const minAvg = num(f.minAvg), maxEra = num(f.maxEra), minFb = num(f.minFb), minEv = num(f.minEv);
-  if (minAvg || maxEra || minFb || minEv) {
-    rows = rows.filter((p) => {
-      const s = (p.stats || {}) as { hitting?: Record<string, string>; pitching?: Record<string, string> };
-      const m = (p.measurables || {}) as Record<string, string>;
-      if (minAvg) { const v = num(s.hitting?.avg); if (v === null || (v >= 1 ? v / 1000 : v) < (minAvg >= 1 ? minAvg / 1000 : minAvg)) return false; }
-      if (maxEra) { const v = num(s.pitching?.era); if (v === null || v > maxEra) return false; }
-      if (minFb) { const v = num(m.fbMax); if (v === null || v < minFb) return false; }
-      if (minEv) { const v = num(m.exitVelo); if (v === null || v < minEv) return false; }
-      return true;
+  // Sport stat thresholds live in JSON; filter in memory (fine at JUCO scale).
+  if (sport) {
+    const active = sport.filters.map((x) => ({ ...x, v: markValue(f[x.param]) })).filter((x) => x.v !== null);
+    if (active.length) {
+      rows = rows.filter((p) => active.every((x) => {
+        const fd = fieldDef(sport, x.field);
+        const want = fd?.decimals === 3 && x.v! >= 1 && x.v! <= 1000 ? x.v! / 1000 : x.v!;
+        const have = compValue(p, sport, x.field);
+        return have !== null && (x.op === "min" ? have >= want : have <= want);
+      }));
+    }
+    const so = sport.sorts?.find((x) => x.key === f.sort);
+    if (so) rows.sort((a, b) => {
+      const va = compValue(a, sport, so.field), vb = compValue(b, sport, so.field);
+      if (va === null) return 1; if (vb === null) return -1;
+      return so.dir === "asc" ? va - vb : vb - va;
     });
   }
-  if (f.sort === "velo") rows.sort((a, b) => (num((b.measurables as Record<string, string>)?.fbMax) ?? 0) - (num((a.measurables as Record<string, string>)?.fbMax) ?? 0));
-  if (f.sort === "avg") rows.sort((a, b) => (num((b.stats as { hitting?: Record<string, string> })?.hitting?.avg) ?? 0) - (num((a.stats as { hitting?: Record<string, string> })?.hitting?.avg) ?? 0));
 
   const total = rows.length;
   const page = Math.max(1, Number(f.page) || 1);
@@ -93,33 +100,53 @@ export async function searchPlayers(f: PlayerFilters, opts: { limit?: number } =
   return { total, page, pages: Math.max(1, Math.ceil(total / limit)), players: rows.slice((page - 1) * limit, page * limit) };
 }
 
-export function keyLine(p: PublicPlayer): { label: string; value: string }[] {
-  const s = (p.stats || {}) as { hitting?: Record<string, string>; pitching?: Record<string, string> };
-  const m = (p.measurables || {}) as Record<string, string>;
+/** The headline numbers for a player's card and share image, per his/her sport. */
+export function keyLine(p: Pick<PublicPlayer, "sport" | "primaryPosition" | "measurables" | "stats" | "gpa">): { label: string; value: string }[] {
+  const sport = sportOf(p.sport);
+  const line = sport.card.find((c) => !c.when || c.when.includes(p.primaryPosition)) || sport.card[sport.card.length - 1];
   const out: { label: string; value: string }[] = [];
-  const add = (label: string, v?: string, suffix = "") => { if (v && String(v).trim()) out.push({ label, value: String(v).trim() + suffix }); };
-  if (isPitcher(p.primaryPosition)) {
-    add("FB", m.fbMax); add("ERA", s.pitching?.era); add("IP", s.pitching?.ip); add("K", s.pitching?.so); add("WHIP", s.pitching?.whip);
-  } else {
-    add("AVG", s.hitting?.avg); add("OPS", ops(s.hitting)); add("HR", s.hitting?.hr); add("EV", m.exitVelo); add("60", m.sixty); add("Pop", m.popTime);
+  for (const path of line?.fields || []) {
+    const v = readField(p, path);
+    if (!v || !String(v).trim()) continue;
+    const fd = fieldDef(sport, path);
+    out.push({ label: fd?.short || path, value: fmtStat(v, fd) + (fd?.unit === "in" && !fd.text ? "″" : "") });
+    if (out.length >= (line.firstFilled ? 4 : 5)) break;
   }
-  if (p.gpa) add("GPA", p.gpa.toFixed(2));
+  if (p.gpa && out.length < 5) out.push({ label: "GPA", value: p.gpa.toFixed(2) });
   return out.slice(0, 5);
 }
 
-function ops(h?: Record<string, string>) {
-  const o = num(h?.obp), s = num(h?.slg);
-  if (o === null || s === null) return undefined;
-  const norm = (x: number) => (x >= 1 && x <= 1000 && String(x).length >= 3 && x > 1.5 ? x / 1000 : x);
-  return (norm(o) + norm(s)).toFixed(3).replace(/^0/, "");
+export async function siteCounts(sport?: string) {
+  const ps: Prisma.ProgramWhereInput = sport ? { sport } : {};
+  const [players, programs, schools, coaches, withContacts, sports] = await Promise.all([
+    prisma.player.count({ where: { published: true, ...(sport ? { sport } : {}) } }),
+    prisma.program.count({ where: ps }),
+    prisma.program.findMany({ where: ps, distinct: ["schoolSlug"], select: { schoolSlug: true } }).then((r) => r.length),
+    prisma.coachProfile.count(),
+    prisma.program.count({ where: { ...ps, OR: [{ headCoachEmail: { not: null } }, { headCoachPhone: { not: null } }] } }),
+    prisma.player.groupBy({ by: ["sport"], where: { published: true }, _count: { _all: true } }),
+  ]);
+  return { players, programs, schools, coaches, withContacts, playersBySport: Object.fromEntries(sports.map((x) => [x.sport, x._count._all])) as Record<string, number> };
 }
 
-export async function siteCounts() {
-  const [players, programs, coaches, withContacts] = await Promise.all([
-    prisma.player.count({ where: { published: true } }),
-    prisma.program.count(),
-    prisma.coachProfile.count(),
-    prisma.program.count({ where: { OR: [{ headCoachEmail: { not: null } }, { headCoachPhone: { not: null } }] } }),
-  ]);
-  return { players, programs, coaches, withContacts };
+/** School page (all sports). Pass a sport to jump to that sport's section. */
+export const schoolHref = (p: { schoolSlug: string }, sport?: string) => `/programs/${p.schoolSlug}${sport ? `#${sport}` : ""}`;
+
+/**
+ * The Program row for a school + sport. `anyProgramId` may point at any sport's row for that school
+ * (the school picker returns schools). Creates the sport's row on first use, copying only the
+ * school's own facts; the head coach stays empty until it is read from the official site.
+ */
+export async function ensureProgram(anyProgramId: string, sport: string) {
+  const base = await prisma.program.findUnique({ where: { id: anyProgramId } });
+  if (!base) return null;
+  if (base.sport === sport) return base;
+  const ex = await prisma.program.findUnique({ where: { schoolSlug_sport: { schoolSlug: base.schoolSlug, sport } } });
+  if (ex) return ex;
+  return prisma.program.create({ data: {
+    slug: `${base.schoolSlug}-${sport}`, schoolSlug: base.schoolSlug, sport, school: base.school, association: base.association,
+    division: base.association === "NJCAA" ? "NJCAA" : base.division, region: base.region, conference: null, conferenceSlug: null,
+    city: base.city, state: base.state, website: base.website, athleticsUrl: base.athleticsUrl, logoUrl: base.logoUrl, nickname: base.nickname,
+    athleticsPhone: base.athleticsPhone, sourceNote: "Added when a player listed this sport here. Head coach contact not collected yet.",
+  } });
 }

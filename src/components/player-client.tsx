@@ -34,10 +34,10 @@ export function ShortlistButton({ id, initial, compact = false }: { id: string; 
   );
 }
 
-export function PlayerActions({ id, slug, name, pos, school }: { id: string; slug: string; name: string; pos: string; school: string }) {
+export function PlayerActions({ id, slug, name, pos, school, sport }: { id: string; slug: string; name: string; pos: string; school: string; sport: string }) {
   const [copied, setCopied] = useState(false);
   const url = typeof window !== "undefined" ? `${location.origin}/players/${slug}` : `/players/${slug}`;
-  const tweet = `${pos} ${name} (${school}) is on The JUCO Portal. Stats, video and his coach's direct line:`;
+  const tweet = `JUCO ${sport}: ${pos} ${name} (${school}) is on The JUCO Portal. Stats, video and the coach's direct line:`;
   return (
     <div className="flex flex-wrap gap-2">
       <ShortlistButton id={id} />
@@ -65,7 +65,7 @@ export function PlayerContact({ id, name }: { id: string; name: string }) {
                 {c.email && <EmailButton email={c.email} small />}
               </div>
             </div>
-          ) : <p className="mt-2 text-sm text-ink-3">{name} hasn&rsquo;t added direct contact info. Reach his coach.</p>
+          ) : <p className="mt-2 text-sm text-ink-3">{name} hasn&rsquo;t added direct contact info. Reach the head coach.</p>
         ) : (
           <div className="mt-2">
             <p className="text-sm text-ink-2">Signed-in college coaches see {name}&rsquo;s phone and email.</p>
