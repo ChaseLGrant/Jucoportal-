@@ -25,7 +25,7 @@ export function SiteHeader() {
   useEffect(() => setOpen(false), [path]);
   const dash = me?.role === "ADMIN" ? "/admin" : "/dashboard";
   return (
-    <header className="sticky top-0 z-40 border-b-2 border-gold bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
+    <header className="sticky top-0 z-40 border-b-2 border-gold bg-white">
       <div className="wrap flex h-[68px] items-center justify-between gap-6">
         <Link href="/" aria-label="JUCO Portal home"><Wordmark height={50} /></Link>
         <nav className="hidden items-center gap-7 md:flex">
