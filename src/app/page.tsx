@@ -88,7 +88,7 @@ export default async function Home() {
                 <li key={s.slug} className="bg-[#FBF9F4]">
                   <Link href={`/${s.slug}`} className="group flex h-full min-h-[132px] flex-col justify-between gap-4 p-5 hover:bg-paper">
                     <span className="font-serif text-[26px] leading-[1.05] group-hover:text-field">{s.name}</span>
-                    <span className="font-mono text-[11px] uppercase tracking-wider text-ink-3">{n ? `${n} ${s.athlete}s` : "Board open"}{pr ? ` · ${pr} programs` : ""}</span>
+                    <span className="font-mono text-[11px] uppercase tracking-wider text-ink-3">{n ? `${n} ${s.athlete}${n === 1 ? "" : "s"}` : "Board open"}{pr ? ` · ${pr} program${pr === 1 ? "" : "s"}` : ""}</span>
                   </Link>
                 </li>
               );

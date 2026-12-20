@@ -113,14 +113,16 @@ export default async function PlayerPage({ params }: { params: Promise<{ slug: s
           {measFilled.length > 0 && (
             <section>
               <H2>Measurables</H2>
-              <dl className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4">
+              <div className="mt-5 overflow-hidden rounded-2xl border border-line bg-[#FBF9F4]">
+              <dl className="-mb-px -mr-px grid grid-cols-2 sm:grid-cols-4">
                 {measFilled.map((f) => (
-                  <div key={f.key} className="bg-[#FBF9F4] p-4">
+                  <div key={f.key} className="border-b border-r border-line p-4">
                     <dt className="eyebrow">{f.label}</dt>
                     <dd className="num mt-2 text-3xl">{meas[f.key]}<span className="ml-1 text-sm text-ink-3">{f.unit}</span></dd>
                   </div>
                 ))}
               </dl>
+              </div>
             </section>
           )}
           {groups.map(({ key, label, filled: fields }) => { const vals = stats[key]; const wide = fields.some((f) => f.text); return (
@@ -130,7 +132,7 @@ export default async function PlayerPage({ params }: { params: Promise<{ slug: s
                   {wide ? (
                     <dl className="divide-y divide-line">{fields.map((f) => <div key={f.key} className="flex items-baseline justify-between gap-4 px-5 py-3"><dt className="text-ink-2">{f.label}</dt><dd className="num text-right text-[18px]">{fmtStat(vals?.[f.key], f)}</dd></div>)}</dl>
                   ) : (
-                  <table className="w-full min-w-[520px] text-center">
+                  <table className="w-full text-center" style={{ minWidth: Math.min(520, fields.length * 64) }}>
                     <thead><tr className="border-b border-line">{fields.map((f) => <th key={f.key} scope="col" title={f.label} className="px-3 py-2.5 font-mono text-[11px] font-normal uppercase tracking-wider text-ink-3">{f.short}</th>)}</tr></thead>
                     <tbody><tr>{fields.map((f) => <td key={f.key} className="num px-3 py-3.5 text-[18px]">{fmtStat(vals?.[f.key], f)}</td>)}</tr></tbody>
                   </table>

@@ -27,7 +27,7 @@ export default async function SportsIndex() {
           <li key={s.slug} className="bg-[#FBF9F4]">
             <Link href={`/${s.slug}`} className="group flex h-full flex-col justify-between gap-6 p-6 hover:bg-paper">
               <span className="font-serif text-3xl leading-tight group-hover:text-field">{s.name}</span>
-              <span className="font-mono text-[11px] uppercase tracking-wider text-ink-3">{n(players, s.slug)} {s.athlete}s · {n(programs, s.slug)} programs</span>
+              <span className="font-mono text-[11px] uppercase tracking-wider text-ink-3">{n(players, s.slug)} {s.athlete}{n(players, s.slug) === 1 ? "" : "s"} · {n(programs, s.slug)} program{n(programs, s.slug) === 1 ? "" : "s"}</span>
             </Link>
           </li>
         ))}
