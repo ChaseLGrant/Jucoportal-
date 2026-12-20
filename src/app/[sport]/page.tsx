@@ -43,7 +43,7 @@ export default async function SportHub({ params }: { params: P }) {
       <JsonLd data={{ "@context": "https://schema.org", "@type": "CollectionPage", name: `JUCO ${sport.name}`, url: abs(`/${s}`), about: { "@type": "Thing", name: `Junior college ${sport.noun}` } }} />
       <section className="border-b border-ink">
         <div className="wrap py-12 md:py-16">
-          <nav className="font-mono text-[11px] uppercase tracking-wider text-ink-3" aria-label="Breadcrumb"><Link href="/" className="hover:text-ink">Home</Link> / <Link href="/sports" className="hover:text-ink">Sports</Link></nav>
+          <nav className="font-display text-[13px] font-semibold uppercase tracking-label text-ink-3" aria-label="Breadcrumb"><Link href="/" className="hover:text-ink">Home</Link> / <Link href="/sports" className="hover:text-ink">Sports</Link></nav>
           <div className="mt-6 grid gap-10 md:grid-cols-[1.6fr_1fr]">
             <div>
               <p className="eyebrow">The transfer portal for junior college {sport.noun}</p>
@@ -72,7 +72,7 @@ export default async function SportHub({ params }: { params: P }) {
         ) : (
           <div className="mt-8 grid gap-6 rounded-2xl border border-dashed border-ink/30 p-8 md:grid-cols-[1fr_auto] md:items-center md:p-12">
             <div>
-              <p className="font-serif text-3xl leading-tight md:text-4xl">The {sport.noun} board just opened. The first {sport.athlete}s to list get seen first.</p>
+              <p className="text-balance font-display text-3xl font-bold leading-tight md:text-4xl">The {sport.noun} board just opened. The first {sport.athlete}s to list get seen first.</p>
               <p className="mt-3 max-w-xl text-ink-2">Two minutes: your {sport.positionLabel.toLowerCase()}, school, transfer year and the numbers coaches ask for. Add film and grades whenever you&rsquo;re ready.</p>
             </div>
             <Link href={`/join/player?sport=${s}`} className="btn-ink">List yourself free</Link>
@@ -88,7 +88,7 @@ export default async function SportHub({ params }: { params: P }) {
               <ul className="mt-5 divide-y divide-line border-y border-line">
                 {sport.positions.map((p) => (
                   <li key={p.code}><Link href={`/players?sport=${s}&pos=${p.code}`} className="flex items-baseline justify-between py-2.5 hover:text-field">
-                    <span className="font-serif text-xl">{p.label}</span><span className="font-mono text-xs text-ink-3">{p.code === p.label.replace(" lb", "") ? "" : p.code}</span></Link></li>
+                    <span className="font-display font-bold text-xl">{p.label}</span><span className="font-display text-[13px] font-semibold text-ink-3">{p.code === p.label.replace(" lb", "") ? "" : p.code}</span></Link></li>
                 ))}
               </ul>
             </div>
@@ -99,7 +99,7 @@ export default async function SportHub({ params }: { params: P }) {
               <ul className="mt-5 divide-y divide-line border-y border-line">
                 {levels.map((l) => (
                   <li key={l}><Link href={`/${s}/level/${levelSlug(l)}`} className="flex items-baseline justify-between py-2.5 hover:text-field">
-                    <span className="font-serif text-xl">{LEVEL_NAMES[l]}</span><span className="num text-xs text-ink-3">{byLevel.find((b) => b.division === l)?._count._all}</span></Link></li>
+                    <span className="font-display font-bold text-xl">{LEVEL_NAMES[l]}</span><span className="num text-xs text-ink-3">{byLevel.find((b) => b.division === l)?._count._all}</span></Link></li>
                 ))}
               </ul>
             ) : <p className="mt-5 text-ink-2">The {sport.noun} coach directory is being built from official athletics sites. Every school is in the <Link href="/programs" className="link">full directory</Link>.</p>}
@@ -130,8 +130,8 @@ export default async function SportHub({ params }: { params: P }) {
 function Ledger({ n, label }: { n: number; label: string }) {
   return (
     <div className="border-t border-ink pt-3">
-      <p className="num text-3xl tracking-tight text-ink md:text-5xl">{n.toLocaleString()}</p>
-      <p className="mt-1 text-[12px] leading-snug text-ink-3 md:text-[14px]">{label}</p>
+      <p className="num text-4xl leading-none text-ink md:text-6xl">{n.toLocaleString()}</p>
+      <p className="mt-1.5 font-display text-[13px] font-semibold uppercase leading-tight tracking-label text-ink-3 md:text-[15px]">{label}</p>
     </div>
   );
 }

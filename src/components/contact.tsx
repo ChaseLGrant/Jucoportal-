@@ -32,9 +32,9 @@ export function CoachLine({ program, compact = false, sport }: {
   return (
     <div>
       <p className="eyebrow">{sport ? `${sport} head coach` : "JUCO head coach"}</p>
-      <p className={`mt-1 font-serif ${compact ? "text-lg" : "text-2xl"} leading-tight`}>{program.headCoachName || "Not listed"}</p>
+      <p className={`mt-1 font-display font-bold ${compact ? "text-lg" : "text-2xl"} leading-tight`}>{program.headCoachName || "Not listed"}</p>
       {!compact && (
-        <div className="mt-2 space-y-0.5 font-mono text-[13px] text-ink-2">
+        <div className="mt-2 space-y-0.5 font-sans text-[14px] font-medium tabular-nums text-ink-2">
           {program.headCoachPhone && <p>{program.headCoachPhone}</p>}
           {!program.headCoachPhone && program.athleticsPhone && <p>{program.athleticsPhone} <span className="text-ink-4">(athletics office)</span></p>}
           {program.headCoachEmail && <p className="break-all">{program.headCoachEmail}</p>}

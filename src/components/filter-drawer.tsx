@@ -12,7 +12,7 @@ export function FilterDrawer({ count, children }: { count: number; children: Rea
   return (
     <details ref={ref} className="group">
       <summary className="flex cursor-pointer list-none items-center justify-between rounded-xl border border-line px-4 py-3 lg:hidden">
-        <span className="font-mono text-xs uppercase tracking-wider">Filters{count ? ` · ${count}` : ""}</span>
+        <span className="font-display text-[13px] font-semibold uppercase tracking-label">Filters{count ? ` · ${count}` : ""}</span>
         <span className="text-ink-3 transition group-open:rotate-180">⌄</span>
       </summary>
       {children}

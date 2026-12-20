@@ -31,7 +31,7 @@ export function SiteHeader() {
         <nav className="hidden items-center gap-7 md:flex">
           {NAV.map((n) => (
             <Link key={n.href} href={n.href}
-              className={`text-[14px] ${path?.startsWith(n.href) || (n.href === "/sports" && QUICK.some((q) => path?.startsWith(q.href))) ? "font-medium text-field underline decoration-gold decoration-2 underline-offset-[6px]" : "text-ink-3 hover:text-field"}`}>
+              className={`font-display text-[15px] font-semibold uppercase tracking-label ${path?.startsWith(n.href) || (n.href === "/sports" && QUICK.some((q) => path?.startsWith(q.href))) ? "text-field underline decoration-gold decoration-2 underline-offset-[6px]" : "text-ink-3 hover:text-field"}`}>
               {n.label}
             </Link>
           ))}
@@ -41,7 +41,7 @@ export function SiteHeader() {
             <Link href={dash} className="btn-ink btn-sm">{me.role === "PLAYER" ? "My profile" : me.role === "ADMIN" ? "Admin" : "My board"}</Link>
           ) : me === null ? (
             <>
-              <Link href="/login" className="text-[14px] text-ink-3 hover:text-ink">Sign in</Link>
+              <Link href="/login" className="font-display text-[15px] font-semibold uppercase tracking-label text-ink-3 hover:text-ink">Sign in</Link>
               <Link href="/join" className="btn-ink btn-sm">Join free</Link>
             </>
           ) : <span className="h-9 w-24" />}
@@ -53,7 +53,7 @@ export function SiteHeader() {
       {open && (
         <div className="border-t border-line md:hidden">
           <nav className="wrap flex flex-col py-3">
-            {NAV.map((n) => <Link key={n.href} href={n.href} className="border-b border-line/60 py-3.5 font-serif text-2xl">{n.label}</Link>)}
+            {NAV.map((n) => <Link key={n.href} href={n.href} className="border-b border-line/60 py-3.5 font-display text-2xl font-bold uppercase tracking-[0.01em]">{n.label}</Link>)}
             <p className="eyebrow pt-4">Browse by sport</p>
             <div className="mt-2 flex flex-wrap gap-1.5">{QUICK.map((n) => <Link key={n.href} href={n.href} className="chip">{n.label}</Link>)}</div>
             <div className="flex gap-3 pt-4">

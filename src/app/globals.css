@@ -4,7 +4,7 @@
 
 @layer base {
   html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
-  body { @apply bg-paper text-ink font-sans; font-feature-settings: "ss01", "cv11"; }
+  body { @apply bg-paper text-ink font-sans; }
   ::selection { background: #0B1A33; color: #F5D36B; }
   :focus-visible { outline: 2px solid #86620F; outline-offset: 2px; }
   input, select, textarea { font: inherit; }
@@ -12,19 +12,21 @@
 
 @layer components {
   .wrap { @apply mx-auto w-full max-w-page px-5 sm:px-8; }
-  .eyebrow { @apply font-mono text-[11px] uppercase tracking-[0.14em] text-ink-3; }
+  .eyebrow { @apply font-display text-[13px] font-semibold uppercase leading-tight tracking-label text-ink-3; }
   .rule { @apply border-t border-ink; }
   .hair { @apply border-line; }
-  .num { font-variant-numeric: tabular-nums; @apply font-mono; }
-  .h-display { @apply font-serif font-normal leading-[0.97]; letter-spacing: -0.022em; font-variation-settings: "opsz" 144, "SOFT" 0; word-spacing: 0.04em; }
-  .btn { @apply inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-[15px] font-medium transition-colors duration-150 disabled:opacity-50; }
+  .num { font-variant-numeric: tabular-nums; @apply font-display font-bold; }
+  /* Athletic display: Barlow Condensed 800, uppercase, tight but not cramped. Italic words echo the logo's slanted "JUCO". */
+  .h-display { @apply font-display font-extrabold uppercase leading-[0.92]; letter-spacing: -0.004em; text-wrap: balance; }
+  .h-display em, .h-display .italic { padding-right: 0.03em; }
+  .btn { @apply inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 font-display text-[16px] font-semibold uppercase tracking-label transition-colors duration-150 disabled:opacity-50; }
   .btn-ink { @apply btn bg-field text-paper hover:bg-field-3; }
-  .btn-gold { @apply btn bg-gold font-semibold text-field hover:bg-gold-2; }
+  .btn-gold { @apply btn bg-gold font-bold text-field hover:bg-gold-2; }
   .btn-line { @apply btn border border-field/80 text-field hover:bg-field hover:text-paper; }
-  .btn-sm { @apply h-9 px-4 text-sm; }
-  .field-label { @apply mb-1.5 block font-mono text-[11px] uppercase tracking-[0.12em] text-ink-3; }
+  .btn-sm { @apply h-9 px-4 text-[14px]; }
+  .field-label { @apply mb-1.5 block font-display text-[13px] font-semibold uppercase tracking-label text-ink-3; }
   .input { @apply h-11 w-full rounded-lg border border-line bg-white px-3.5 text-[15px] text-ink placeholder:text-ink-4 outline-none transition focus:border-field focus:bg-white; }
-  .chip { @apply inline-flex items-center gap-1 rounded-full border border-line bg-white px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-wider text-ink-2; }
+  .chip { @apply inline-flex items-center gap-1 rounded-full border border-line bg-white px-2.5 py-0.5 font-display text-[13px] font-semibold uppercase tracking-label text-ink-2; }
   .card { @apply rounded-2xl border border-line bg-white; }
   .link { @apply underline decoration-ink/30 underline-offset-4 hover:decoration-gold; }
 }

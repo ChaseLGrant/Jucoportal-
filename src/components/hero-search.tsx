@@ -19,13 +19,13 @@ export function HeroSearch({ sport: fixed }: { sport?: string }) {
       <div className="flex gap-2">
         {!fixed && (<>
           <label className="sr-only" htmlFor="hs">Sport</label>
-          <select id="hs" value={sport} onChange={(e) => { setSport(e.target.value); setPos(""); }} className="h-12 min-w-0 flex-1 rounded-xl border border-line bg-paper px-3 font-mono text-[13px] uppercase tracking-wider sm:w-40 sm:flex-none">
+          <select id="hs" value={sport} onChange={(e) => { setSport(e.target.value); setPos(""); }} className="h-12 min-w-0 flex-1 rounded-xl border border-line bg-paper px-3 font-display text-[15px] font-semibold uppercase tracking-label sm:w-40 sm:flex-none">
             <SportOptions any="Any sport" />
           </select>
         </>)}
         {def && def.positions.length > 1 && (<>
           <label className="sr-only" htmlFor="hp">{def.positionLabel}</label>
-          <select id="hp" value={pos} onChange={(e) => setPos(e.target.value)} className="h-12 w-28 rounded-xl border border-line bg-paper px-3 font-mono text-[13px] uppercase tracking-wider">
+          <select id="hp" value={pos} onChange={(e) => setPos(e.target.value)} className="h-12 w-28 rounded-xl border border-line bg-paper px-3 font-display text-[15px] font-semibold uppercase tracking-label">
             <option value="">Any</option>
             {def.positionGroups?.map((g) => <option key={g.code} value={g.code}>{g.label}</option>)}
             {def.positions.map((p) => <option key={p.code} value={p.code}>{p.code}</option>)}

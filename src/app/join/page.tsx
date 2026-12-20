@@ -11,13 +11,13 @@ export default function Join() {
           <p className="eyebrow !text-field/75">JUCO athlete · any sport</p>
           <p className="h-display mt-6 text-5xl">Get on the board.</p>
           <p className="mt-4 max-w-sm text-field/90">Two minutes to list. Add stats, video and grades later. Coaches see your profile and your coach&rsquo;s line.</p>
-          <span className="mt-10 inline-block font-mono text-sm uppercase tracking-wider">Create my profile →</span>
+          <span className="mt-10 inline-block font-display text-[15px] font-semibold uppercase tracking-label">Create my profile →</span>
         </Link>
         <Link href="/join/coach" className="group rounded-3xl bg-field p-8 text-paper transition hover:bg-field-2 md:p-10">
           <p className="eyebrow !text-paper/70">Four-year college coach</p>
           <p className="h-display mt-6 text-5xl">Build your board.</p>
           <p className="mt-4 max-w-sm text-paper/85">Search every listed JUCO athlete in your sport, save a shortlist, and see athletes&rsquo; direct phone and email.</p>
-          <span className="mt-10 inline-block font-mono text-sm uppercase tracking-wider">Create coach account →</span>
+          <span className="mt-10 inline-block font-display text-[15px] font-semibold uppercase tracking-label">Create coach account →</span>
         </Link>
       </div>
       <p className="mt-8 text-center text-sm text-ink-3">Already have an account? <Link href="/login" className="link">Sign in</Link></p>

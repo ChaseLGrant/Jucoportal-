@@ -24,7 +24,7 @@ export default async function StatesIndex() {
       <div className="mt-10 grid gap-10 md:grid-cols-2 lg:grid-cols-3">
         {Object.entries(REGIONS).map(([region, states]) => (
           <section key={region}>
-            <h2 className="border-t border-ink pt-3 font-serif text-2xl">{region}</h2>
+            <h2 className="border-t border-ink pt-3 font-display font-bold text-2xl">{region}</h2>
             <ul className="mt-2 divide-y divide-line">
               {states.filter((s) => count[s]).map((s) => (
                 <li key={s}><Link href={`/states/${stateSlug(s)}`} className="flex items-baseline justify-between py-2.5 hover:text-field">

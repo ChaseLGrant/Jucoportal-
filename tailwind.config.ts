@@ -15,11 +15,11 @@ export default {
         line: "#D9D5CA",
       },
       fontFamily: {
-        serif: ["var(--f-serif)", "Georgia", "serif"],
+        // Barlow Condensed: headlines, labels, nav, buttons, stat numbers. Barlow: body.
+        display: ["var(--f-display)", "Arial Narrow", "system-ui", "sans-serif"],
         sans: ["var(--f-sans)", "system-ui", "sans-serif"],
-        mono: ["var(--f-mono)", "ui-monospace", "monospace"],
       },
-      letterSpacing: { tightest: "-0.04em" },
+      letterSpacing: { tightest: "-0.04em", label: "0.06em" },
       maxWidth: { page: "1240px" },
     },
   },

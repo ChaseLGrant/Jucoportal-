@@ -30,7 +30,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
         <div><p className="eyebrow">Admin · {s.name}</p><h1 className="h-display mt-3 text-5xl">Control <span className="italic">room</span></h1></div>
         <div className="flex items-center gap-4"><Link href="/dashboard" className="btn-line btn-sm">My board</Link><LogoutButton /></div>
       </header>
-      <nav className="mt-6 flex gap-1 font-mono text-[12px] uppercase tracking-wider">
+      <nav className="mt-6 flex gap-1 font-display text-[13px] font-semibold uppercase tracking-label">
         {TABS.map(([k, l]) => <Link key={k} href={`/admin?tab=${k}`} className={`rounded-full px-4 py-2 ${tab === k ? "bg-ink text-paper" : "hover:bg-paper-2"}`}>{l}</Link>)}
       </nav>
 
@@ -70,7 +70,7 @@ async function PlayersTab({ q }: { q: string }) {
         {rows.map((p) => (
           <li key={p.id} className="flex flex-col gap-2 p-4 md:flex-row md:items-center md:justify-between">
             <div className="min-w-0">
-              <Link href={`/players/${p.slug}`} className="font-serif text-lg hover:text-field">{p.firstName} {p.lastName}</Link>{p.isTest && <span className="chip ml-2">test</span>}
+              <Link href={`/players/${p.slug}`} className="font-display font-bold text-lg hover:text-field">{p.firstName} {p.lastName}</Link>{p.isTest && <span className="chip ml-2">test</span>}
               <p className="text-[13px] text-ink-3">{sportName(p.sport)} · {p.primaryPosition} · {p.program?.school || p.schoolName} · {p.user?.email || p.email} · {p.views} views · joined {p.createdAt.toLocaleDateString()}</p>
             </div>
             <div className="flex flex-wrap gap-1.5">
@@ -92,7 +92,7 @@ async function CoachesTab() {
     <ul className="mt-8 divide-y divide-line rounded-2xl border border-line bg-[#FBF9F4]">
       {rows.map((u) => (
         <li key={u.id} className="flex flex-col gap-2 p-4 md:flex-row md:items-center md:justify-between">
-          <div><p className="font-serif text-lg">{u.name}{u.isTest && <span className="chip ml-2">test</span>}</p>
+          <div><p className="font-display font-bold text-lg">{u.name}{u.isTest && <span className="chip ml-2">test</span>}</p>
             <p className="text-[13px] text-ink-3">{u.coach?.title ? u.coach.title + ", " : ""}{u.coach?.school} · {sportName(u.coach?.sport)} · {u.coach?.level} · {u.email}{u.coach?.phone ? ` · ${u.coach.phone}` : ""} · {u._count.shortlist} saved</p></div>
           <div className="flex gap-1.5">{u.coach && <AdminToggle action="coach.verify" id={u.coach.id} value={u.coach.verified} on="✓ Verified" off="Verify" />}<AdminDelete action="user.delete" id={u.id} /></div>
         </li>
@@ -110,7 +110,7 @@ async function ProgramsTab({ q, sport }: { q: string; sport: string }) {
   return (
     <div className="mt-8">
       <p className="mb-3 text-sm text-ink-3">{q ? "Search results." : `Coverage gaps: ${rows.length} programs missing a coach name, email or phone.`} Fill from the college&rsquo;s official staff page and paste that page as the source.</p>
-      <div className="mb-4 flex flex-wrap gap-1.5 font-mono text-[12px]">
+      <div className="mb-4 flex flex-wrap gap-1.5 font-display text-[13px] font-semibold">
         <Link href="/admin?tab=programs" className={`chip ${!sport ? "!border-ink" : ""}`}>All sports</Link>
         {SPORT_LIST.filter((s) => bySport.some((b) => b.sport === s.slug)).map((s) => { const b = bySport.find((x) => x.sport === s.slug)!; return (
           <Link key={s.slug} href={`/admin?tab=programs&sport=${s.slug}`} className={`chip ${sport === s.slug ? "!border-ink" : ""}`}>{s.name} · {b._count.headCoachName}/{b._count._all} coaches</Link>); })}
@@ -120,7 +120,7 @@ async function ProgramsTab({ q, sport }: { q: string; sport: string }) {
         {rows.map((p) => (
           <li key={p.id} className="p-4">
             <div className="flex flex-col justify-between gap-2 md:flex-row md:items-center">
-              <div><Link href={schoolHref(p, p.sport)} className="font-serif text-lg hover:text-field">{p.school}</Link> <span className="chip ml-1">{sportName(p.sport)}</span>
+              <div><Link href={schoolHref(p, p.sport)} className="font-display font-bold text-lg hover:text-field">{p.school}</Link> <span className="chip ml-1">{sportName(p.sport)}</span>
                 <p className="text-[13px] text-ink-3">{p.division} · {p.state} · {p.headCoachName || "— no coach"} · {p.headCoachEmail || "— no email"} · {p.headCoachPhone || "— no phone"}{p.athleticsUrl && <> · <a className="underline" target="_blank" href={p.athleticsUrl}>athletics site</a></>}</p></div>
               <div className="flex flex-wrap gap-1.5"><ProgramEditor p={p} /><ProgramEditor p={p} addSport /></div>
             </div>
@@ -136,7 +136,7 @@ async function Corrections() {
   const progs = await prisma.program.findMany({ where: { id: { in: rows.map((r) => r.programId).filter(Boolean) as string[] } }, select: { id: true, school: true, slug: true } });
   return (
     <section>
-      <h2 className="border-t border-ink pt-3 font-serif text-2xl">Reported changes <span className="num text-base text-ink-3">{rows.length}</span></h2>
+      <h2 className="border-t border-ink pt-3 font-display font-bold text-2xl">Reported changes <span className="num text-base text-ink-3">{rows.length}</span></h2>
       <ul className="mt-3 divide-y divide-line">
         {rows.map((r) => { const pg = progs.find((x) => x.id === r.programId); return (
           <li key={r.id} className="flex flex-col justify-between gap-2 py-3 md:flex-row md:items-center">

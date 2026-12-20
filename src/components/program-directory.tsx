@@ -24,7 +24,7 @@ export function ProgramDirectory({ programs, initialSport = "" }: { programs: Pr
         <label><span className="field-label">State</span><select value={state} onChange={(e) => setState(e.target.value)} className="input"><option value="">All states</option>{states.sort((a, b) => (STATES[a] || a).localeCompare(STATES[b] || b)).map((c) => <option key={c} value={c}>{STATES[c] || c}</option>)}</select></label>
         <label className="flex h-11 items-center gap-2 text-sm"><input type="checkbox" checked={contact} onChange={(e) => setContact(e.target.checked)} className="h-4 w-4 accent-[#0B1A33]" /> Has coach contact</label>
       </div>
-      <p className="mt-6 font-mono text-[12px] uppercase tracking-wider text-ink-3" aria-live="polite">{list.length} {sport ? sportName(sport).toLowerCase() + " " : ""}programs</p>
+      <p className="mt-6 font-display text-[13px] font-semibold uppercase tracking-label text-ink-3" aria-live="polite">{list.length} {sport ? sportName(sport).toLowerCase() + " " : ""}programs</p>
       <div className="mt-3"><ProgramTable programs={list} showSport={!sport} /></div>
     </>
   );

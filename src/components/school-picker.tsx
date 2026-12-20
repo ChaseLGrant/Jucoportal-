@@ -27,13 +27,13 @@ export function SchoolPicker({ value, onChange, id = "school" }: { value: Picked
           if (e.key === "ArrowUp") { e.preventDefault(); setActive((a) => Math.max(a - 1, 0)); }
           if (e.key === "Enter" && open) { e.preventDefault(); choose(opts[active]); }
         }} />
-      {value?.id && <span className="pointer-events-none absolute right-3 top-3 font-mono text-[11px] uppercase tracking-wider text-field">✓ {value.division}</span>}
+      {value?.id && <span className="pointer-events-none absolute right-3 top-3 font-display text-[13px] font-semibold uppercase tracking-label text-field">✓ {value.division}</span>}
       {open && opts.length > 0 && (
         <ul id={id + "-list"} role="listbox" className="absolute z-30 mt-1 max-h-72 w-full overflow-auto rounded-xl border border-ink bg-[#FBF9F4] py-1 shadow-xl">
           {opts.map((o, i) => (
             <li key={o.id} role="option" aria-selected={i === active} onMouseDown={() => choose(o)} onMouseEnter={() => setActive(i)}
               className={`flex cursor-pointer items-baseline justify-between gap-3 px-3.5 py-2.5 ${i === active ? "bg-paper-2" : ""}`}>
-              <span>{o.school}</span><span className="shrink-0 font-mono text-[11px] text-ink-3">{o.division} · {o.state}</span>
+              <span>{o.school}</span><span className="shrink-0 font-display text-[13px] font-semibold uppercase tracking-label text-ink-3">{o.division} · {o.state}</span>
             </li>
           ))}
         </ul>

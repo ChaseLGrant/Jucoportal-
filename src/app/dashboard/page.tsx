@@ -73,7 +73,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
               <li key={p.id} className="grid gap-4 p-4 md:grid-cols-[64px_1.2fr_1fr_1.3fr] md:items-center">
                 <div className="h-20 w-16 overflow-hidden rounded-lg"><Avatar p={p} text="text-xl" /></div>
                 <div className="min-w-0">
-                  <Link href={`/players/${p.slug}`} className="font-serif text-xl hover:text-field">{p.firstName} {p.lastName}</Link>
+                  <Link href={`/players/${p.slug}`} className="font-display font-bold text-xl hover:text-field">{p.firstName} {p.lastName}</Link>
                   <p className="truncate text-[13px] text-ink-3">{sportOf(p.sport).name} · {p.primaryPosition} · {schoolOf(p)} · {p.transferTerm || p.gradYear || ""}</p>
                   <p className="num mt-1 text-[12px] text-ink-2">{keyLine(p).map((k) => `${k.label} ${k.value}`).join("  ·  ")}</p>
                 </div>
@@ -97,7 +97,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
         </ul>
       ) : (
         <div className="mt-8 rounded-2xl border border-dashed border-ink/30 p-10 text-center">
-          <p className="font-serif text-3xl">Your board is empty.</p>
+          <p className="font-display font-bold text-3xl">Your board is empty.</p>
           <p className="mx-auto mt-2 max-w-md text-ink-2">Search athletes and tap &ldquo;Save to board&rdquo; on any profile. Notes you add here are private to you.</p>
           <Link href={me?.coach ? `/players?sport=${me.coach.sport}` : "/players"} className="btn-ink mt-6">Search athletes</Link>
         </div>

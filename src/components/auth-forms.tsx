@@ -63,7 +63,7 @@ export function PlayerSignup({ initialSchool, initialSport }: { initialSchool?: 
           <div className="grid grid-cols-4 gap-1.5 sm:grid-cols-7">
             {sport.positions.map((p) => (
               <button type="button" key={p.code} onClick={() => setF({ ...f, position: p.code })} aria-pressed={f.position === p.code} title={p.label}
-                className={`h-11 rounded-lg border font-mono text-[13px] ${f.position === p.code ? "border-ink bg-ink text-paper" : "border-line bg-[#FBF9F4] hover:border-ink"}`}>{p.code}</button>
+                className={`h-11 rounded-lg border font-display text-[15px] font-semibold ${f.position === p.code ? "border-ink bg-ink text-paper" : "border-line bg-[#FBF9F4] hover:border-ink"}`}>{p.code}</button>
             ))}
           </div>
           {f.position && <p className="mt-1.5 text-[12.5px] text-ink-3">{sport.positions.find((p) => p.code === f.position)?.label}</p>}

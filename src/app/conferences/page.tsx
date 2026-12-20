@@ -26,7 +26,7 @@ export default async function ConfIndex() {
             <div className="mt-4 grid gap-10 md:grid-cols-3">
               {groups.map((g) => (
                 <div key={g.a}>
-                  <h3 className="border-t border-ink pt-3 font-serif text-2xl">{g.a}</h3>
+                  <h3 className="border-t border-ink pt-3 font-display font-bold text-2xl">{g.a}</h3>
                   <ul className="mt-2 divide-y divide-line">
                     {g.rows.map((r) => (
                       <li key={r.conferenceSlug}><Link href={`/${s.slug}/conference/${r.conferenceSlug}`} className="flex items-baseline justify-between gap-3 py-2.5 hover:text-field">

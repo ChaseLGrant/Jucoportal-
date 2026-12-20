@@ -59,7 +59,7 @@ export function PlayerContact({ id, name }: { id: string; name: string }) {
         c.role === "COACH" || c.role === "ADMIN" || c.role === "SELF" ? (
           c.email || c.phone ? (
             <div className="mt-2">
-              <div className="space-y-0.5 font-mono text-[13px] text-ink-2">{c.phone && <p>{c.phone}</p>}{c.email && <p className="break-all">{c.email}</p>}</div>
+              <div className="space-y-0.5 font-sans text-[14px] font-medium tabular-nums text-ink-2">{c.phone && <p>{c.phone}</p>}{c.email && <p className="break-all">{c.email}</p>}</div>
               <div className="mt-3 flex flex-wrap gap-2">
                 {c.phone && <CallButton phone={c.phone} small dark label={`Call ${name}`} />}
                 {c.email && <EmailButton email={c.email} small />}

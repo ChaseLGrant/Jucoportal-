@@ -25,8 +25,8 @@ export default async function ForCoaches() {
           ["Every coach's direct line", `${c.withContacts} JUCO head coaches with an email or phone from their official athletics site, and more sports being added. One tap to call.`],
           ["Your board, your notes", "Save athletes to a private board, jot what you saw, and see their own phone and email once you're signed in."]].map(([t, d], i) => (
           <div key={t} className="border-t border-ink pt-5 md:pr-10">
-            <p className="font-serif text-5xl italic text-gold-ink">{i + 1}</p>
-            <h2 className="mt-3 font-serif text-3xl">{t}</h2>
+            <p className="font-display text-6xl font-extrabold italic leading-none text-gold-ink">{i + 1}</p>
+            <h2 className="mt-3 font-display font-bold text-3xl">{t}</h2>
             <p className="mt-2 text-ink-2">{d}</p>
           </div>
         ))}
