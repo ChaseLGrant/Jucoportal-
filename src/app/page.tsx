@@ -36,7 +36,7 @@ export default async function Home() {
           <div className="grid gap-10 py-12 md:grid-cols-[1.6fr_1fr] md:py-20">
             <div>
               <p className="eyebrow">The transfer portal for junior college athletes</p>
-              <h1 className="h-display mt-5 text-[clamp(46px,7vw,96px)]">
+              <h1 className="h-display mt-5 text-[clamp(44px,6.4vw,88px)]">
                 Find your next <em className="italic text-field">JUCO</em> athlete.<br className="hidden md:block" /> Call the coach today.
               </h1>
               <p className="mt-7 max-w-[34rem] text-[18px] leading-relaxed text-ink-2">
@@ -50,8 +50,8 @@ export default async function Home() {
               <Ledger n={counts.withContacts} label="Head coaches with a direct email or phone" />
               {counts.players >= 25 ? <Ledger n={counts.players} label="Athletes listed on the portal" /> : <Ledger n={SPORT_LIST.length - 1} label="Sports with their own board" />}
               <div className="col-span-3 grid grid-cols-2 gap-3 pt-2">
-                <Link href="/join/player" className="btn-gold px-3"><span className="hidden lg:inline">I&rsquo;m a&nbsp;</span>JUCO athlete</Link>
-                <Link href="/join/coach" className="btn-line px-3"><span className="hidden lg:inline">I&rsquo;m a&nbsp;</span>College coach</Link>
+                <Link href="/join/player" className="btn-gold gap-0 px-3"><span className="hidden lg:inline">I&rsquo;m a&nbsp;</span>JUCO athlete</Link>
+                <Link href="/join/coach" className="btn-line gap-0 px-3"><span className="hidden lg:inline">I&rsquo;m a&nbsp;</span>College coach</Link>
               </div>
             </aside>
           </div>
@@ -68,7 +68,7 @@ export default async function Home() {
         ) : (
           <div className="mt-8 grid gap-8 rounded-2xl border border-dashed border-ink/30 p-8 md:grid-cols-[1fr_auto] md:items-center md:p-12">
             <div>
-              <p className="font-display font-bold text-3xl leading-tight md:text-4xl">The board just opened. The first athletes to list get seen first.</p>
+              <p className="text-balance font-display text-3xl font-bold leading-tight md:text-4xl">The board just opened. The first athletes to list get seen first.</p>
               <p className="mt-3 max-w-xl text-ink-2">Two minutes to list: your sport, position, school, transfer year, and the numbers coaches ask for. Add film and grades whenever you&rsquo;re ready.</p>
             </div>
             <Link href="/join/player" className="btn-ink">List yourself free</Link>
@@ -146,7 +146,7 @@ export default async function Home() {
                 ["Share your link", "Your profile has its own page and card made for X and Instagram."]].map(([t, d], i) => (
                 <li key={t} className="grid grid-cols-[48px_1fr] gap-4">
                   <span className="font-display text-5xl font-extrabold italic leading-none text-gold-ink">{i + 1}</span>
-                  <div><p className="text-lg font-medium">{t}</p><p className="text-ink-2">{d}</p></div>
+                  <div><p className="font-display text-2xl font-bold leading-tight">{t}</p><p className="text-ink-2">{d}</p></div>
                 </li>
               ))}
             </ol>

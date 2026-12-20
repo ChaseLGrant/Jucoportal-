@@ -72,7 +72,7 @@ export default async function SportHub({ params }: { params: P }) {
         ) : (
           <div className="mt-8 grid gap-6 rounded-2xl border border-dashed border-ink/30 p-8 md:grid-cols-[1fr_auto] md:items-center md:p-12">
             <div>
-              <p className="font-display font-bold text-3xl leading-tight md:text-4xl">The {sport.noun} board just opened. The first {sport.athlete}s to list get seen first.</p>
+              <p className="text-balance font-display text-3xl font-bold leading-tight md:text-4xl">The {sport.noun} board just opened. The first {sport.athlete}s to list get seen first.</p>
               <p className="mt-3 max-w-xl text-ink-2">Two minutes: your {sport.positionLabel.toLowerCase()}, school, transfer year and the numbers coaches ask for. Add film and grades whenever you&rsquo;re ready.</p>
             </div>
             <Link href={`/join/player?sport=${s}`} className="btn-ink">List yourself free</Link>

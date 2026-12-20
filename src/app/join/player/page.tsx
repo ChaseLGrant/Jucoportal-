@@ -10,7 +10,7 @@ export default async function JoinPlayer({ searchParams }: { searchParams: Promi
     <div className="wrap grid gap-12 py-12 md:grid-cols-[1fr_1.1fr] md:py-16">
       <div>
         <p className="eyebrow">For JUCO athletes · every sport · ~2 minutes</p>
-        <h1 className="h-display mt-3 text-5xl md:text-6xl">Put yourself in front of <span className="italic">four-year coaches.</span></h1>
+        <h1 className="h-display mt-3 text-5xl md:text-6xl">Put yourself in front of <span className="italic"><span className="whitespace-nowrap">four-year</span> coaches.</span></h1>
         <ul className="mt-8 space-y-3 border-t border-line pt-6 text-ink-2">
           <li>— Free. No paid tiers for players, ever.</li>
           <li>— Coaches search by sport, position, the numbers your sport is judged on, GPA and transfer year.</li>
