@@ -79,8 +79,10 @@ export function ProfileBuilder({ initial, adminPlayerId }: { initial: BuilderPla
 
   async function save() {
     setState("saving"); setMsg("");
+    // Players flip visibility with the switch on the dashboard; only the admin view sends it from here.
+    const { published, ...rest } = p;
     const body = {
-      ...p, programId: school?.id || null, schoolName: school?.id ? null : school?.school || null,
+      ...(q ? { ...rest, published } : rest), programId: school?.id || null, schoolName: school?.id ? null : school?.school || null,
       videos: videos.map((v) => v.trim()).filter(Boolean),
     };
     const r = await fetch("/api/profile" + q, { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
@@ -136,7 +138,7 @@ export function ProfileBuilder({ initial, adminPlayerId }: { initial: BuilderPla
               {sport.positions.map((x) => (
                 <button type="button" key={x.code} title={x.label} aria-pressed={p.primaryPosition === x.code}
                   onClick={() => { up("primaryPosition", x.code); if (!p.positions.includes(x.code)) up("positions", [x.code, ...p.positions.filter((y) => y !== x.code)]); }}
-                  className={`h-11 rounded-lg border font-display text-[15px] font-semibold ${p.primaryPosition === x.code ? "border-ink bg-ink text-paper" : "border-line bg-[#FBF9F4] hover:border-ink"}`}>{x.code}</button>
+                  className={`h-11 rounded-lg border font-display text-[15px] font-semibold ${p.primaryPosition === x.code ? "border-ink bg-ink text-paper" : "border-line bg-white hover:border-ink"}`}>{x.code}</button>
               ))}
             </div>
             {sport.positions.length > 1 && <><span className="field-label mt-4">{sport.slug === "track-and-field" ? "Also competes in" : sport.slug === "wrestling" ? "Can also wrestle" : "Also plays"}</span>
@@ -240,11 +242,11 @@ export function ProfileBuilder({ initial, adminPlayerId }: { initial: BuilderPla
             <F label="X handle"><input className="input" placeholder="@yourhandle" value={p.twitter || ""} onChange={(e) => up("twitter", e.target.value)} /></F>
           </div>
           <F label="A few lines about you" className="mt-4" hint="What kind of athlete you are, what you're looking for, anything a coach should know."><textarea className="input h-32 py-2.5" maxLength={1200} value={p.bio || ""} onChange={(e) => up("bio", e.target.value)} /></F>
-          <label className="mt-5 flex items-center gap-2.5 text-sm"><input type="checkbox" className="h-4 w-4 accent-[#0B1A33]" checked={p.published} onChange={(e) => up("published", e.target.checked)} /> Show my profile on the portal</label>
+          {q && <label className="mt-5 flex items-center gap-2.5 text-sm"><input type="checkbox" className="h-4 w-4 accent-[#0B1A33]" checked={p.published} onChange={(e) => up("published", e.target.checked)} /> Show this profile on the portal</label>}
         </Sec>
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-ink bg-paper/95 backdrop-blur">
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/95 backdrop-blur">
         <div className="wrap flex h-16 items-center justify-between gap-3">
           <p className={`text-sm ${state === "error" ? "text-alert" : "text-ink-3"}`} role="status">
             {state === "saving" ? "Saving…" : state === "saved" ? "Saved. Your profile is live." : state === "error" ? msg : msg || "Changes save when you press Save."}

@@ -4,29 +4,45 @@
 
 @layer base {
   html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
-  body { @apply bg-paper text-ink font-sans; }
+  body { @apply bg-white text-ink font-sans; overflow-x: hidden; }
   ::selection { background: #0B1A33; color: #F5D36B; }
-  :focus-visible { outline: 2px solid #86620F; outline-offset: 2px; }
+  :focus-visible { outline: 2px solid #C9971F; outline-offset: 2px; }
   input, select, textarea { font: inherit; }
 }
 
 @layer components {
   .wrap { @apply mx-auto w-full max-w-page px-5 sm:px-8; }
-  .eyebrow { @apply font-display text-[13px] font-semibold uppercase leading-tight tracking-label text-ink-3; }
+  /* Small section label above a headline (gold-ink on light, gold on navy). */
+  .eyebrow { @apply font-display text-[14px] font-bold uppercase leading-tight tracking-label text-gold-ink; }
+  .eyebrow-light { @apply font-display text-[14px] font-bold uppercase leading-tight tracking-label text-gold; }
   .rule { @apply border-t border-ink; }
   .hair { @apply border-line; }
   .num { font-variant-numeric: tabular-nums; @apply font-display font-bold; }
-  /* Athletic display: Barlow Condensed 800, uppercase, tight but not cramped. Italic words echo the logo's slanted "JUCO". */
+  /* Athletic display: Barlow Condensed 800, uppercase. Italic words echo the logo's slanted "JUCO". */
   .h-display { @apply font-display font-extrabold uppercase leading-[0.92]; letter-spacing: -0.004em; text-wrap: balance; }
   .h-display em, .h-display .italic { padding-right: 0.03em; }
-  .btn { @apply inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 font-display text-[16px] font-semibold uppercase tracking-label transition-colors duration-150 disabled:opacity-50; }
-  .btn-ink { @apply btn bg-field text-paper hover:bg-field-3; }
-  .btn-gold { @apply btn bg-gold font-bold text-field hover:bg-gold-2; }
-  .btn-line { @apply btn border border-field/80 text-field hover:bg-field hover:text-paper; }
-  .btn-sm { @apply h-9 px-4 text-[14px]; }
-  .field-label { @apply mb-1.5 block font-display text-[13px] font-semibold uppercase tracking-label text-ink-3; }
-  .input { @apply h-11 w-full rounded-lg border border-line bg-white px-3.5 text-[15px] text-ink placeholder:text-ink-4 outline-none transition focus:border-field focus:bg-white; }
-  .chip { @apply inline-flex items-center gap-1 rounded-full border border-line bg-white px-2.5 py-0.5 font-display text-[13px] font-semibold uppercase tracking-label text-ink-2; }
-  .card { @apply rounded-2xl border border-line bg-white; }
-  .link { @apply underline decoration-ink/30 underline-offset-4 hover:decoration-gold; }
+  .h-section { @apply h-display text-[40px] sm:text-[52px] md:text-[60px]; }
+  .lede { @apply text-[17px] leading-relaxed text-ink-2 md:text-[18px]; }
+
+  .btn { @apply inline-flex h-12 shrink-0 items-center whitespace-nowrap justify-center gap-2 rounded-lg px-6 font-display text-[17px] font-bold uppercase tracking-[0.04em] transition-colors duration-150 disabled:opacity-50; }
+  .btn-ink { @apply btn bg-field text-white hover:bg-field-3; }
+  .btn-gold { @apply btn bg-gold text-field hover:bg-gold-2; }
+  .btn-line { @apply btn border-2 border-field text-field hover:bg-field hover:text-white; }
+  .btn-white { @apply btn bg-white text-field hover:bg-paper-2; }
+  .btn-ghost-light { @apply btn border-2 border-white/70 text-white hover:bg-white hover:text-field; }
+  .btn-sm { @apply h-10 px-4 text-[15px]; }
+
+  .field-label { @apply mb-1.5 block font-display text-[14px] font-bold uppercase tracking-label text-ink-2; }
+  .input { @apply h-12 w-full rounded-lg border border-line bg-white px-3.5 text-[16px] text-ink placeholder:text-ink-4 outline-none transition focus:border-field focus:ring-2 focus:ring-field/10; }
+  .chip { @apply inline-flex items-center gap-1 rounded-md border border-line bg-white px-2.5 py-1 font-display text-[14px] font-semibold uppercase tracking-label text-ink-2 transition-colors; }
+  .chip-on { @apply border-field bg-field text-white; }
+  .card { @apply rounded-xl border border-line bg-white; }
+  .link { @apply font-medium text-field underline decoration-field/30 underline-offset-4 hover:decoration-gold; }
+
+  /* Choice button used in the 2-step sign-up (sport, position, transfer year). */
+  .pick { @apply flex h-12 items-center justify-center rounded-lg border border-line bg-white px-3 font-display text-[16px] font-bold uppercase tracking-[0.03em] text-ink transition-colors hover:border-field; }
+  .pick[aria-pressed="true"] { @apply border-field bg-field text-white; }
+
+  /* Real photo under a navy wash, used by the home hero and sport headers. */
+  .photo-wash { @apply absolute inset-0 bg-field/80; }
 }

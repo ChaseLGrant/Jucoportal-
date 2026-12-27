@@ -1,166 +1,188 @@
 import Link from "next/link";
 import { prisma } from "@/lib/db";
-import { publicPlayerSelect, programCardSelect, siteCounts } from "@/lib/data";
+import { publicPlayerSelect, programCardSelect, siteCounts, schoolHref } from "@/lib/data";
 import { PlayerCard } from "@/components/player-card";
-import { HeroSearch } from "@/components/hero-search";
-import { CallButton, EmailButton } from "@/components/contact";
-import { STATES, stateSlug } from "@/lib/geo";
+import { telHref } from "@/components/contact";
+import { SchoolLogo, hasLogo } from "@/components/school-logo";
+import { Photo, SPORT_PHOTO, type PhotoKey } from "@/components/photo";
 import { SPORT_LIST, sportOf } from "@/lib/sports";
 
 export const revalidate = 600;
 
 export default async function Home() {
-  const [counts, latest, spotlight, byState, bySport] = await Promise.all([
+  const [counts, latest, spotlight, schools] = await Promise.all([
     siteCounts(),
     prisma.player.findMany({ where: { published: true }, select: publicPlayerSelect, orderBy: [{ featured: "desc" }, { createdAt: "desc" }], take: 6 }),
-    prisma.program.findMany({ where: { headCoachEmail: { not: null }, headCoachPhone: { not: null } }, select: programCardSelect, orderBy: { updatedAt: "desc" }, take: 40 }),
-    prisma.program.groupBy({ by: ["state"], _count: { _all: true }, orderBy: { _count: { state: "desc" } } }),
-    prisma.program.groupBy({ by: ["sport"], _count: { _all: true } }),
+    prisma.program.findMany({ where: { headCoachName: { not: null }, OR: [{ headCoachEmail: { not: null } }, { headCoachPhone: { not: null } }] }, select: programCardSelect, orderBy: { school: "asc" } }),
+    prisma.program.findMany({ distinct: ["schoolSlug"], select: { schoolSlug: true, school: true, state: true, association: true }, orderBy: { school: "asc" } }),
   ]);
-  // A stable-but-rotating sample of coach contacts (changes daily).
+  // A stable-but-rotating sample that changes daily.
   const day = Math.floor(Date.now() / 864e5);
-  const sample = spotlight.length ? Array.from({ length: Math.min(4, spotlight.length) }, (_, i) => spotlight[(day * 7 + i * 11) % spotlight.length]) : [];
-  const states = byState.filter((s) => s.state).length;
-  const today = new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: "America/Los_Angeles" });
+  const rotate = <T,>(arr: T[], n: number, step: number) => (arr.length ? Array.from({ length: Math.min(n, arr.length) }, (_, i) => arr[(day * step + i * Math.max(1, Math.floor(arr.length / n))) % arr.length]) : []);
+  const withLogo = spotlight.filter((p) => hasLogo(p.schoolSlug));
+  const coaches = rotate(withLogo.length >= 6 ? withLogo : spotlight, 6, 7);
+  const wall = rotate(schools.filter((s) => hasLogo(s.schoolSlug)), 18, 5);
+  const sportsCount = SPORT_LIST.filter((s) => s.slug !== "other").length;
+  const tiles: { slug: string; photo: PhotoKey }[] = [
+    { slug: "baseball", photo: "baseball-batter" }, { slug: "softball", photo: "softball-swing" }, { slug: "football", photo: "football-play" },
+    { slug: "mens-basketball", photo: "basketball-tipoff" }, { slug: "womens-soccer", photo: "soccer-run" },
+  ];
 
   return (
     <>
-      {/* Masthead */}
-      <section className="border-b border-ink">
-        <div className="wrap">
-          <div className="flex items-center justify-between border-b border-line py-2.5 font-display text-[13px] font-semibold uppercase tracking-label text-ink-3">
-            <span className="hidden sm:inline">{today}</span><span className="sm:hidden">{today.split(", ").slice(1, 2).join("")}</span>
-            <span className="hidden sm:inline">Every sport · {counts.schools} junior colleges · {states} states</span>
-            <span>Free for coaches</span>
+      {/* Hero: real game photos under a navy wash */}
+      <section className="relative overflow-hidden bg-field text-white">
+        <div className="absolute inset-0 grid grid-cols-2 grid-rows-2 gap-[3px] md:grid-cols-[1.3fr_1fr_1fr]" aria-hidden>
+          <div className="row-span-2 overflow-hidden"><Photo k="baseball-pitcher" priority sizes="(min-width: 768px) 40vw, 50vw" /></div>
+          <div className="overflow-hidden"><Photo k="softball-swing" sizes="(min-width: 768px) 30vw, 50vw" /></div>
+          <div className="hidden overflow-hidden md:block"><Photo k="basketball-tipoff" sizes="30vw" pos="50% 22%" /></div>
+          <div className="overflow-hidden md:col-span-2"><Photo k="football-team" sizes="(min-width: 768px) 60vw, 50vw" /></div>
+        </div>
+        <div className="photo-wash" />
+        <div className="wrap relative pb-10 pt-14 md:pb-16 md:pt-24">
+          <p className="eyebrow-light">The transfer portal for junior college athletes</p>
+          <h1 className="h-display mt-4 max-w-[15ch] text-[clamp(52px,8.4vw,112px)]">Where <em className="italic text-gold">JUCO</em> athletes get recruited.</h1>
+          <p className="mt-6 max-w-[38rem] text-[17px] leading-relaxed text-white/85 md:text-[19px]">
+            Athletes in every sport list free in two minutes. Four-year coaches search free, save a board, and call the JUCO head coach straight from the page.
+          </p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Link href="/join/player" className="btn-gold sm:px-7">I&rsquo;m a JUCO athlete <span aria-hidden>→</span></Link>
+            <Link href="/join/coach" className="btn-white sm:px-7">I&rsquo;m a college coach <span aria-hidden>→</span></Link>
           </div>
-          <div className="grid gap-10 py-12 md:grid-cols-[1.6fr_1fr] md:py-20">
-            <div>
-              <p className="eyebrow">The transfer portal for junior college athletes</p>
-              <h1 className="h-display mt-5 text-[clamp(44px,6.4vw,88px)]">
-                Find your next <em className="italic text-field">JUCO</em> athlete.<br className="hidden md:block" /> Call the coach today.
-              </h1>
-              <p className="mt-7 max-w-[34rem] text-[18px] leading-relaxed text-ink-2">
-                Stats, film, academics and transfer timeline for JUCO athletes in every sport, next to their head coach&rsquo;s direct line.
-                Built for four-year staffs who don&rsquo;t have time to dig.
-              </p>
-              <div className="mt-8 max-w-xl"><HeroSearch /></div>
-            </div>
-            <aside className="grid grid-cols-3 gap-4 md:flex md:flex-col md:justify-end md:gap-6 md:border-l md:border-line md:pl-10">
-              <Ledger n={counts.schools} label="Junior colleges in the directory" />
-              <Ledger n={counts.withContacts} label="Head coaches with a direct email or phone" />
-              {counts.players >= 25 ? <Ledger n={counts.players} label="Athletes listed on the portal" /> : <Ledger n={SPORT_LIST.length - 1} label="Sports with their own board" />}
-              <div className="col-span-3 grid grid-cols-2 gap-3 pt-2">
-                <Link href="/join/player" className="btn-gold gap-0 px-3"><span className="hidden lg:inline">I&rsquo;m a&nbsp;</span>JUCO athlete</Link>
-                <Link href="/join/coach" className="btn-line gap-0 px-3"><span className="hidden lg:inline">I&rsquo;m a&nbsp;</span>College coach</Link>
-              </div>
-            </aside>
+          <p className="mt-4 text-[14px] font-medium text-white/70">Free for athletes and coaches. No paid tiers.</p>
+
+          <div className="mt-12 grid grid-cols-2 gap-3 md:mt-16 md:grid-cols-4 md:gap-4">
+            <StatCard n={counts.schools.toLocaleString()} label="Junior colleges in the directory" tone="gold" />
+            <StatCard n={counts.withContacts.toLocaleString()} label="Head coaches with a direct line" tone="navy" />
+            <StatCard n={String(sportsCount)} label="Sports, each with its own board" tone="white" />
+            <StatCard n="$0" label="For athletes and coaches" tone="white" />
           </div>
         </div>
       </section>
 
-      {/* Board */}
-      <section className="wrap py-16">
-        <SectionHead kicker="The board" title="Newest on the portal" href="/players" cta="Search every athlete" />
-        {latest.length ? (
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {latest.map((p) => <PlayerCard key={p.id} p={p} showSport />)}
+      {/* How it works */}
+      <section className="bg-white">
+        <div className="wrap py-16 md:py-24">
+          <p className="eyebrow">How it works</p>
+          <h2 className="h-section mt-3 max-w-[18ch]">Two sides. <span className="italic">One phone call.</span></h2>
+          <div className="mt-12 grid gap-12 md:grid-cols-2 md:gap-16">
+            <Steps title="For JUCO athletes" cta={{ href: "/join/player", label: "Create my profile" }} gold steps={[
+              ["Sign up in two minutes", "Your sport, your school, your position and when you can transfer. That is enough to be found."],
+              ["Add your numbers", "Photo, the stats and measurables your sport is judged on, film and grades. Edit any time."],
+              ["Get the call", "Coaches find you by sport, position and transfer year, with your JUCO coach's line right beside you."],
+            ]} />
+            <Steps title="For four-year coaches" cta={{ href: "/join/coach", label: "Create a coach account" }} steps={[
+              ["Search your sport", "Filter by position, state, level, transfer year, GPA and the numbers you recruit on."],
+              ["Save a board", "Shortlist athletes, keep private notes, and see athletes' direct contact once signed in."],
+              ["Call the JUCO coach", "Every program page has the head coach's phone and email from the official athletics site."],
+            ]} />
           </div>
-        ) : (
-          <div className="mt-8 grid gap-8 rounded-2xl border border-dashed border-ink/30 p-8 md:grid-cols-[1fr_auto] md:items-center md:p-12">
-            <div>
-              <p className="text-balance font-display text-3xl font-bold leading-tight md:text-4xl">The board just opened. The first athletes to list get seen first.</p>
-              <p className="mt-3 max-w-xl text-ink-2">Two minutes to list: your sport, position, school, transfer year, and the numbers coaches ask for. Add film and grades whenever you&rsquo;re ready.</p>
-            </div>
-            <Link href="/join/player" className="btn-ink">List yourself free</Link>
-          </div>
-        )}
+        </div>
       </section>
 
-      {/* Browse by sport */}
-      <section id="sports" className="border-y border-line bg-paper-2/60">
-        <div className="wrap py-16">
-          <SectionHead kicker="Browse by sport" title="Every JUCO sport has its own board." href="/sports" cta="All sports" />
-          <ul className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-3 lg:grid-cols-5">
-            {SPORT_LIST.filter((s) => s.core).map((s) => {
-              const n = counts.playersBySport[s.slug] || 0;
-              const pr = bySport.find((b) => b.sport === s.slug)?._count._all || 0;
+      {/* The board */}
+      <section className="bg-paper-2">
+        <div className="wrap py-16 md:py-24">
+          <SectionHead kicker="The board" title="Newest on the portal" href="/players" cta="Search every athlete" />
+          {latest.length ? (
+            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{latest.map((p) => <PlayerCard key={p.id} p={p} showSport />)}</div>
+          ) : (
+            <div className="mt-10 flex flex-col gap-6 rounded-xl bg-field p-7 text-white md:flex-row md:items-center md:justify-between md:p-10">
+              <div>
+                <p className="font-display text-[28px] font-extrabold uppercase leading-[1.02] md:text-[36px]">The board just opened. The first athletes to list get seen first.</p>
+                <p className="mt-3 max-w-xl text-white/80">Two minutes: sport, school, position and transfer year. Add film and grades whenever you&rsquo;re ready.</p>
+              </div>
+              <Link href="/join/player" className="btn-gold shrink-0">List yourself free</Link>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* The directory: real college logos */}
+      <section className="bg-white">
+        <div className="wrap py-16 md:py-24">
+          <SectionHead kicker={`The directory · ${counts.schools} junior colleges`} title="Every JUCO program. Every head coach's line." href="/programs" cta="Open the directory" />
+          <ul className="mt-10 grid grid-cols-3 gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-4 lg:grid-cols-6">
+            {wall.map((s) => (
+              <li key={s.schoolSlug} className="bg-white">
+                <Link href={schoolHref(s)} className="group flex h-full flex-col items-center gap-3 px-2 py-5 text-center transition-colors hover:bg-paper-2 md:px-3 md:py-6">
+                  <SchoolLogo slug={s.schoolSlug} name={s.school} size={76} tile={false} />
+                  <span className="line-clamp-2 text-[13px] font-medium leading-snug text-ink-2 group-hover:text-field md:text-[14px]">{s.school}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 text-[13px] text-ink-3">College names and logos identify each program in the directory. They do not mean the college endorses or works with JUCO Portal.</p>
+        </div>
+      </section>
+
+      {/* Coach contacts */}
+      <section className="bg-paper-2">
+        <div className="wrap py-16 md:py-24">
+          <SectionHead kicker="Coach contacts" title="JUCO head coaches. One tap to call." href="/programs" cta="All programs" />
+          <p className="lede mt-5 max-w-2xl">Names, emails and phone numbers read from each college&rsquo;s official athletics site, with the source linked on every program page.</p>
+          <ul className="mt-10 divide-y divide-line overflow-hidden rounded-xl border border-line bg-white">
+            {coaches.map((p) => {
+              const phone = p.headCoachPhone || p.athleticsPhone;
               return (
-                <li key={s.slug} className="bg-[#FBF9F4]">
-                  <Link href={`/${s.slug}`} className="group flex h-full min-h-[132px] flex-col justify-between gap-4 p-5 hover:bg-paper">
-                    <span className="font-display font-bold text-[26px] leading-[1.05] group-hover:text-field">{s.name}</span>
-                    <span className="font-display text-[13px] font-semibold uppercase tracking-label text-ink-3">{n ? `${n} ${s.athlete}${n === 1 ? "" : "s"}` : "Board open"}{pr ? ` · ${pr} program${pr === 1 ? "" : "s"}` : ""}</span>
+                <li key={p.id} className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between md:px-6">
+                  <Link href={schoolHref(p, p.sport)} className="group flex min-w-0 items-center gap-4">
+                    <SchoolLogo slug={p.schoolSlug} name={p.school} size={48} />
+                    <span className="min-w-0">
+                      <span className="block truncate font-display text-[21px] font-bold uppercase leading-tight group-hover:text-field">{p.school}</span>
+                      <span className="block truncate text-[14px] text-ink-3">{p.headCoachName} · Head {sportOf(p.sport).name.toLowerCase()} coach · {p.division}{p.state ? ` · ${p.state}` : ""}</span>
+                    </span>
+                  </Link>
+                  <span className="flex shrink-0 gap-2">
+                    {phone && <a href={telHref(phone)} className="btn-ink btn-sm">Call</a>}
+                    {p.headCoachEmail && <a href={`mailto:${p.headCoachEmail}`} className="btn-line btn-sm">Email</a>}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+
+      {/* Sports */}
+      <section className="bg-field text-white">
+        <div className="wrap py-16 md:py-24">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <p className="eyebrow-light">Browse by sport</p>
+              <h2 className="h-section mt-3">Every JUCO sport has <span className="italic text-gold">its own board.</span></h2>
+            </div>
+            <Link href="/sports" className="shrink-0 font-display text-[16px] font-semibold uppercase tracking-label text-white/80 hover:text-white">All sports →</Link>
+          </div>
+          <ul className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-5 md:gap-4">
+            {tiles.map((t) => {
+              const s = sportOf(t.slug);
+              return (
+                <li key={t.slug} className={t.slug === "baseball" ? "col-span-2 md:col-span-1" : ""}>
+                  <Link href={`/${s.slug}`} className="group relative flex aspect-[4/5] items-end overflow-hidden rounded-xl md:aspect-[3/4]">
+                    <span className="absolute inset-0"><Photo k={SPORT_PHOTO[t.slug] || t.photo} sizes="(min-width: 768px) 20vw, 50vw" className="transition-transform duration-500 group-hover:scale-[1.03]" /></span>
+                    <span className="absolute inset-0 bg-gradient-to-t from-field/90 via-field/20 to-transparent" />
+                    <span className="relative p-4 font-display text-[24px] font-extrabold uppercase leading-none md:text-[26px]">{s.name}<span className="mt-1 block text-[13px] font-semibold tracking-label text-gold">Open the board →</span></span>
                   </Link>
                 </li>
               );
             })}
           </ul>
-          <div className="mt-10 grid gap-10 md:grid-cols-[1fr_2fr]">
-            <div>
-              <p className="eyebrow">More sports</p>
-              <div className="mt-4 flex flex-wrap gap-2">{SPORT_LIST.filter((s) => !s.core).map((s) => <Link key={s.slug} href={`/${s.slug}`} className="chip hover:border-ink">{s.name}</Link>)}</div>
-            </div>
-            <div>
-              <p className="eyebrow">By state</p>
-              <ul className="mt-4 grid grid-cols-2 gap-x-6 border-t border-line sm:grid-cols-3">
-                {byState.filter((s) => s.state && STATES[s.state]).slice(0, 18).map((s) => (
-                  <li key={s.state} className="border-b border-line"><Link href={`/states/${stateSlug(s.state!)}`} className="flex items-baseline justify-between py-2.5 hover:text-field">
-                    <span className="truncate text-[15px]">{STATES[s.state!]}</span><span className="num text-xs text-ink-3">{s._count._all}</span></Link></li>
-                ))}
-              </ul>
-              <Link href="/states" className="link mt-4 inline-block text-sm">All states</Link>
-            </div>
+          <div className="mt-6 flex flex-wrap gap-2">
+            {SPORT_LIST.filter((s) => !tiles.some((t) => t.slug === s.slug) && s.slug !== "other").map((s) => (
+              <Link key={s.slug} href={`/${s.slug}`} className="chip !border-white/20 !bg-white/5 !text-white hover:!bg-white/15">{s.name}</Link>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Coach contacts */}
-      <section className="wrap py-16">
-        <SectionHead kicker="The directory" title="JUCO head coaches. One tap to call." href="/programs" cta="Open the directory" />
-        <p className="mt-4 max-w-2xl text-ink-2">Names, emails and phone numbers pulled from each college&rsquo;s official athletics site, with the source linked on every program page. Baseball is complete; more sports&rsquo; staffs are being added.</p>
-        <div className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
-          {sample.map((p) => (
-            <div key={p.id} className="flex flex-col justify-between gap-4 bg-[#FBF9F4] p-6">
-              <div>
-                <p className="font-display text-[13px] font-semibold uppercase tracking-label text-ink-3">{sportOf(p.sport).name} · {p.division} · {p.state}</p>
-                <Link href={`/programs/${p.schoolSlug}#${p.sport}`} className="mt-1 block font-display font-bold text-2xl leading-tight hover:text-field">{p.school}</Link>
-                <p className="mt-1 text-ink-2">{p.headCoachName}<span className="text-ink-3">, {p.headCoachTitle}</span></p>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {p.headCoachPhone && <CallButton phone={p.headCoachPhone} small dark label={p.headCoachPhone} />}
-                {p.headCoachEmail && <EmailButton email={p.headCoachEmail} small />}
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* How it works */}
-      <section className="border-t border-ink">
-        <div className="wrap grid gap-12 py-16 md:grid-cols-2">
-          <div>
-            <p className="eyebrow">For JUCO athletes</p>
-            <h2 className="h-display mt-4 text-5xl">Two minutes to get on the board.</h2>
-            <ol className="mt-8 space-y-6">
-              {[["Sign up", "Name, sport, school, position and when you can transfer. That's enough to be found."],
-                ["Build it out", "Photo, the measurables and stats your sport is judged on, film, GPA and units. Edit anytime."],
-                ["Share your link", "Your profile has its own page and card made for X and Instagram."]].map(([t, d], i) => (
-                <li key={t} className="grid grid-cols-[48px_1fr] gap-4">
-                  <span className="font-display text-5xl font-extrabold italic leading-none text-gold-ink">{i + 1}</span>
-                  <div><p className="font-display text-2xl font-bold leading-tight">{t}</p><p className="text-ink-2">{d}</p></div>
-                </li>
-              ))}
-            </ol>
-            <Link href="/join/player" className="btn-ink mt-8">Create my profile</Link>
-          </div>
-          <div className="rounded-2xl bg-field p-8 text-paper md:p-10">
-            <p className="eyebrow !text-paper/60">For four-year coaches</p>
-            <h2 className="h-display mt-4 text-5xl">Search free. Save a board. Make the call.</h2>
-            <ul className="mt-8 space-y-4 text-[17px] text-paper/85">
-              <li>Pick your sport, then filter by position, state, level, transfer year, GPA and the numbers that matter: velo, 40 time, PPG, kills per set, race times.</li>
-              <li>Every athlete card carries their JUCO head coach&rsquo;s phone and email.</li>
-              <li>Shortlist athletes and see their direct contact info once you&rsquo;re signed in.</li>
-            </ul>
-            <Link href="/join/coach" className="btn mt-8 bg-paper text-ink hover:bg-white">Create a free coach account</Link>
+      {/* Closing CTA */}
+      <section className="bg-gold">
+        <div className="wrap flex flex-col gap-6 py-12 md:flex-row md:items-center md:justify-between md:py-14">
+          <p className="h-display max-w-[22ch] text-[34px] text-field md:text-[44px]">Play JUCO? Get in front of <span className="whitespace-nowrap">four-year</span> coaches today.</p>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <Link href="/join/player" className="btn-ink">List yourself free</Link>
+            <Link href="/players" className="btn-line">Search athletes</Link>
           </div>
         </div>
       </section>
@@ -168,21 +190,39 @@ export default async function Home() {
   );
 }
 
-function Ledger({ n, label }: { n: number; label: string }) {
+function StatCard({ n, label, tone }: { n: string; label: string; tone: "gold" | "navy" | "white" }) {
+  const c = tone === "gold" ? "bg-gold text-field" : tone === "navy" ? "bg-field-3 text-white" : "bg-white text-field";
   return (
-    <div className="border-t border-ink pt-3">
-      <p className="num text-4xl leading-none text-ink md:text-6xl">{n.toLocaleString()}</p>
-      <p className="mt-1.5 font-display text-[13px] font-semibold uppercase leading-tight tracking-label text-ink-3 md:text-[15px]">{label}</p>
+    <div className={`rounded-xl p-4 md:p-6 ${c}`}>
+      <p className="num text-[40px] leading-none md:text-[56px]">{n}</p>
+      <p className={`mt-2 text-[14px] font-medium leading-snug md:text-[15px] ${tone === "navy" ? "text-white/85" : "text-field/80"}`}>{label}</p>
+    </div>
+  );
+}
+
+function Steps({ title, steps, cta, gold = false }: { title: string; steps: [string, string][]; cta: { href: string; label: string }; gold?: boolean }) {
+  return (
+    <div>
+      <h3 className="font-display text-[26px] font-extrabold uppercase leading-none md:text-[30px]">{title}</h3>
+      <ol className="mt-6 space-y-6">
+        {steps.map(([t, d], i) => (
+          <li key={t} className="grid grid-cols-[44px_1fr] gap-4 border-t-2 border-field pt-4">
+            <span className={`font-display text-[40px] font-extrabold italic leading-none ${gold ? "text-gold-ink" : "text-field-3"}`}>{i + 1}</span>
+            <div><p className="font-display text-[21px] font-bold uppercase leading-tight">{t}</p><p className="mt-1 text-ink-2">{d}</p></div>
+          </li>
+        ))}
+      </ol>
+      <Link href={cta.href} className={`${gold ? "btn-gold" : "btn-ink"} mt-8`}>{cta.label} <span aria-hidden>→</span></Link>
     </div>
   );
 }
 
 function SectionHead({ kicker, title, href, cta }: { kicker: string; title: string; href: string; cta: string }) {
   return (
-    <div className="flex flex-col justify-between gap-4 border-t border-ink pt-5 sm:flex-row sm:items-end">
+    <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
       <div>
         <p className="eyebrow">{kicker}</p>
-        <h2 className="h-display mt-3 text-4xl md:text-5xl">{title}</h2>
+        <h2 className="h-section mt-3 max-w-[20ch]">{title}</h2>
       </div>
       <Link href={href} className="link shrink-0 text-[15px]">{cta} →</Link>
     </div>

@@ -21,16 +21,16 @@ export default async function ProgramsPage() {
   const schools = new Set(programs.map((p) => p.schoolSlug)).size;
   const bySport = SPORT_LIST.map((s) => ({ s, n: programs.filter((p) => p.sport === s.slug).length })).filter((x) => x.n);
   return (
-    <div className="wrap py-10 md:py-14">
+    <div>
       <JsonLd data={{ "@context": "https://schema.org", "@type": "CollectionPage", name: "JUCO athletics program directory", url: abs("/programs"),
         mainEntity: { "@type": "ItemList", numberOfItems: schools, itemListElement: programs.slice(0, 100).map((p, i) => ({ "@type": "ListItem", position: i + 1, url: abs(schoolHref(p)), name: p.school })) } }} />
-      <header className="border-b border-ink pb-6">
-        <p className="eyebrow">The directory · All sports</p>
-        <h1 className="h-display mt-3 text-5xl md:text-7xl">Every JUCO program. <span className="italic">Every coach&rsquo;s line.</span></h1>
-        <p className="mt-4 max-w-2xl text-ink-2">{schools} junior colleges and {programs.length} sport programs across the NJCAA, CCCAA and NWAC; {withC} with the head coach&rsquo;s direct email or phone. Contacts are read from each college&rsquo;s official athletics site, and every program page links its source. More sports&rsquo; coaching staffs are being added.</p>
-        <div className="mt-5 flex flex-wrap gap-2">{bySport.map(({ s, n }) => <Link key={s.slug} href={`/${s.slug}`} className="chip hover:border-ink">{s.name} <span className="num ml-1 text-ink-3">{n}</span></Link>)}</div>
-      </header>
-      <ProgramDirectory programs={programs} />
+      <header className="bg-field text-white"><div className="wrap py-12 md:py-16">
+        <p className="eyebrow-light">The directory · All sports</p>
+        <h1 className="h-display mt-3 text-[clamp(46px,7vw,92px)]">Every JUCO program. <span className="italic text-gold">Every coach&rsquo;s line.</span></h1>
+        <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-white/80">{schools} junior colleges and {programs.length} sport programs across the NJCAA, CCCAA and NWAC; {withC} with the head coach&rsquo;s direct email or phone. Contacts are read from each college&rsquo;s official athletics site, and every program page links its source. More sports&rsquo; coaching staffs are being added.</p>
+        <div className="mt-6 flex flex-wrap gap-2">{bySport.map(({ s, n }) => <Link key={s.slug} href={`/${s.slug}`} className="chip !border-white/25 !bg-white/10 !text-white hover:!bg-white/20">{s.name} <span className="num ml-1 text-gold">{n}</span></Link>)}</div>
+      </div></header>
+      <div className="wrap pb-16 pt-2"><ProgramDirectory programs={programs} /></div>
     </div>
   );
 }

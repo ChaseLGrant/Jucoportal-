@@ -10,6 +10,7 @@ import { LogoutButton } from "@/components/logout-button";
 import { BoardNote, RemoveFromBoard } from "@/components/board-client";
 import { Avatar } from "@/components/avatar";
 import { telHref } from "@/components/contact";
+import { VisibilityToggle } from "@/components/visibility-toggle";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Dashboard", robots: { index: false, follow: false } };
@@ -33,8 +34,8 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
       views: p.views,
     };
     return (
-      <div className="wrap py-10">
-        <header className="mb-10 flex flex-col justify-between gap-4 border-b border-ink pb-6 sm:flex-row sm:items-end">
+      <div className="wrap py-10 pb-20">
+        <header className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="eyebrow">{welcome ? "You're on the board" : "Your profile"}</p>
             <h1 className="h-display mt-3 text-5xl">{welcome ? <>Welcome, <span className="italic">{p.firstName}</span>.</> : <>{p.firstName} <span className="italic">{p.lastName}</span></>}</h1>
@@ -42,6 +43,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
           </div>
           <LogoutButton />
         </header>
+        <div className="mb-10"><VisibilityToggle initial={p.published} slug={p.slug} /></div>
         <ProfileBuilder initial={init} />
       </div>
     );
@@ -53,7 +55,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
     prisma.shortlist.findMany({ where: { userId: s.uid }, orderBy: { createdAt: "desc" }, include: { player: { select: { ...publicPlayerSelect, email: true, phone: true } } } }),
   ]);
   return (
-    <div className="wrap py-10">
+    <div className="wrap py-10 pb-20">
       <header className="flex flex-col justify-between gap-4 border-b border-ink pb-6 sm:flex-row sm:items-end">
         <div>
           <p className="eyebrow">{me?.coach ? `${me.coach.school} · ${sportOf(me.coach.sport).name} · ${me.coach.level}` : "Admin"}{me?.coach?.verified ? " · ✓ Verified" : ""}</p>
@@ -66,7 +68,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
         </div>
       </header>
       {board.length ? (
-        <ul className="mt-8 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-[#FBF9F4]">
+        <ul className="mt-8 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white">
           {board.map(({ player: p, note }) => {
             const cp = p.program?.headCoachPhone || p.program?.athleticsPhone;
             return (

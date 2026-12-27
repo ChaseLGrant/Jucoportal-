@@ -11,7 +11,7 @@ export function HeroSearch({ sport: fixed }: { sport?: string }) {
   const [pos, setPos] = useState("");
   const def = sport ? sportOf(sport) : null;
   return (
-    <form role="search" className="flex flex-col gap-2 rounded-2xl border border-ink bg-[#FBF9F4] p-2 sm:flex-row"
+    <form role="search" className="flex flex-col gap-2 rounded-2xl border border-ink bg-white p-2 sm:flex-row"
       onSubmit={(e) => { e.preventDefault(); const p = new URLSearchParams(); if (sport) p.set("sport", sport); if (q) p.set("q", q); if (pos) p.set("pos", pos); r.push(`/players${p.size ? "?" + p : ""}`); }}>
       <label className="sr-only" htmlFor="hq">Search athletes or schools</label>
       <input id="hq" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Athlete, school or hometown"

@@ -8,6 +8,7 @@ import { sportOf, positionLabel, groupsFor, fmtStat, type StatBlock } from "@/li
 import { STATES, stateSlug } from "@/lib/geo";
 import { videoEmbed } from "@/lib/video";
 import { SITE, abs } from "@/lib/site";
+import { SchoolLogo } from "@/components/school-logo";
 import { Avatar } from "@/components/avatar";
 import { CoachLine } from "@/components/contact";
 import { PlayerCard } from "@/components/player-card";
@@ -77,24 +78,24 @@ export default async function PlayerPage({ params }: { params: Promise<{ slug: s
         ] },
       ]} />
       <ViewPing id={p.id} />
-      <div className="border-b border-ink">
+      <div className="border-b border-line bg-paper-2">
         <div className="wrap py-8 md:py-12">
-          <nav className="font-display text-[13px] font-semibold uppercase tracking-label text-ink-3" aria-label="Breadcrumb">
+          <nav className="font-display text-[14px] font-semibold uppercase tracking-label text-ink-3" aria-label="Breadcrumb">
             <Link href={`/${sport.slug}`} className="hover:text-ink">JUCO {sport.name}</Link>
             {p.program && <> / <Link href={schoolHref(p.program, sport.slug)} className="hover:text-ink">{p.program.school}</Link></>}
           </nav>
           <div className="mt-6 grid gap-8 md:grid-cols-[260px_1fr] md:gap-12">
-            <div className="aspect-[4/5] w-48 overflow-hidden rounded-2xl md:w-full"><Avatar p={p} text="text-8xl" /></div>
+            <div className="aspect-[4/5] w-48 overflow-hidden rounded-xl md:w-full"><Avatar p={p} text="text-8xl" /></div>
             <div className="flex flex-col">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded bg-field px-2 py-1 font-display text-[13px] font-semibold tracking-label text-paper">{sport.name}</span>
-                <span className="rounded bg-ink px-2 py-1 font-display text-[13px] font-semibold tracking-label text-paper">{p.primaryPosition}</span>
+                <span className="rounded bg-gold px-2 py-1 font-display text-[13px] font-bold uppercase tracking-label text-field">{sport.name}</span>
+                <span className="rounded bg-field px-2 py-1 font-display text-[13px] font-bold tracking-label text-white">{p.primaryPosition}</span>
                 {p.positions.filter((x) => x !== p.primaryPosition).map((x) => <span key={x} className="chip">{x}</span>)}
                 <span className={`chip ${p.status === "COMMITTED" ? "!border-gold !text-gold-ink" : "!border-field !text-field"}`}>{p.status === "COMMITTED" ? `Committed${p.committedTo ? ` · ${p.committedTo}` : ""}` : "Available"}</span>
               </div>
-              <h1 className="h-display mt-4 text-[clamp(44px,7vw,96px)]">{p.firstName} <span className="italic">{p.lastName}</span></h1>
-              <p className="mt-3 text-lg text-ink-2">
-                {pos} · {p.program ? <Link href={schoolHref(p.program, sport.slug)} className="link">{p.program.school}</Link> : schoolOf(p)}
+              <h1 className="h-display mt-4 text-[clamp(44px,7vw,96px)]">{p.firstName} <span className="italic text-field-3">{p.lastName}</span></h1>
+              <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-lg text-ink-2">
+                {pos} · <SchoolLogo slug={p.program?.schoolSlug} name={schoolOf(p)} size={28} tile={false} /> {p.program ? <Link href={schoolHref(p.program, sport.slug)} className="link">{p.program.school}</Link> : schoolOf(p)}
                 {p.program && <span className="text-ink-3"> · {p.program.division}{p.program.state ? ` · ${p.program.state}` : ""}</span>}
               </p>
               <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-3 border-t border-line pt-5 sm:grid-cols-4">
@@ -113,7 +114,7 @@ export default async function PlayerPage({ params }: { params: Promise<{ slug: s
           {measFilled.length > 0 && (
             <section>
               <H2>Measurables</H2>
-              <div className="mt-5 overflow-hidden rounded-2xl border border-line bg-[#FBF9F4]">
+              <div className="mt-5 overflow-hidden rounded-xl border border-line bg-white">
               <dl className="-mb-px -mr-px grid grid-cols-2 sm:grid-cols-4">
                 {measFilled.map((f) => (
                   <div key={f.key} className="border-b border-r border-line p-4">
@@ -128,7 +129,7 @@ export default async function PlayerPage({ params }: { params: Promise<{ slug: s
           {groups.map(({ key, label, filled: fields }) => { const vals = stats[key]; const wide = fields.some((f) => f.text); return (
               <section key={key}>
                 <H2>{label}{p.statsSeason ? <span className="ml-3 font-display text-[15px] font-semibold text-ink-3">{p.statsSeason} season</span> : null}</H2>
-                <div className="mt-5 overflow-x-auto rounded-2xl border border-line bg-[#FBF9F4]">
+                <div className="mt-5 overflow-x-auto rounded-xl border border-line bg-white">
                   {wide ? (
                     <dl className="divide-y divide-line">{fields.map((f) => <div key={f.key} className="flex items-baseline justify-between gap-4 px-5 py-3"><dt className="text-ink-2">{f.label}</dt><dd className="num text-right text-[18px]">{fmtStat(vals?.[f.key], f)}</dd></div>)}</dl>
                   ) : (
@@ -151,7 +152,7 @@ export default async function PlayerPage({ params }: { params: Promise<{ slug: s
                       <span><span className="eyebrow">{e.label}</span><span className="mt-1 block font-display font-bold text-xl">Watch film</span></span><span aria-hidden>↗</span>
                     </a>
                   ) : (
-                    <div key={v} className="aspect-video overflow-hidden rounded-2xl border border-line bg-ink">
+                    <div key={v} className="aspect-video overflow-hidden rounded-xl border border-line bg-ink">
                       <iframe src={e.src} title={`${p.firstName} ${p.lastName} video`} loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowFullScreen className="h-full w-full" />
                     </div>
                   );
@@ -187,7 +188,7 @@ export default async function PlayerPage({ params }: { params: Promise<{ slug: s
 
       {more.length > 0 && (
         <section className="wrap pb-6">
-          <div className="border-t border-ink pt-5"><p className="eyebrow">Keep scouting</p><h2 className="h-display mt-2 text-4xl">More {sport.name.toLowerCase()} {pos.toLowerCase()}s{p.program ? ` and ${p.program.school} players` : ""}</h2></div>
+          <div><p className="eyebrow">Keep scouting</p><h2 className="h-section mt-2">More {sport.name.toLowerCase()} {pos.toLowerCase()}s{p.program ? ` and ${p.program.school} players` : ""}</h2></div>
           <div className="mt-6 grid gap-4 md:grid-cols-3">{more.map((m) => <PlayerCard key={m.id} p={m} />)}</div>
           <p className="mt-6 text-sm text-ink-3">
             Browse <Link className="link" href={`/players?sport=${sport.slug}&pos=${p.primaryPosition}`}>all {sport.name} {p.primaryPosition}s</Link>
