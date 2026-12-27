@@ -11,7 +11,7 @@ import { JsonLd } from "@/components/json-ld";
 import { Photo, SPORT_PHOTO } from "@/components/photo";
 
 export const revalidate = 600;
-export const dynamicParams = false;
+export const dynamicParams = true; // unknown slugs hit notFound(); "false" made revalidatePath() 404 the page (Next 15 NoFallbackError)
 export function generateStaticParams() { return SPORT_LIST.map((s) => ({ sport: s.slug })); }
 type P = Promise<{ sport: string }>;
 
