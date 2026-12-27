@@ -27,7 +27,7 @@ export default async function ProgramsPage() {
       <header className="bg-field text-white"><div className="wrap py-12 md:py-16">
         <p className="eyebrow-light">The directory · All sports</p>
         <h1 className="h-display mt-3 text-[clamp(46px,7vw,92px)]">Every JUCO program. <span className="italic text-gold">Every coach&rsquo;s line.</span></h1>
-        <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-white/80">{schools} junior colleges and {programs.length} sport programs across the NJCAA, CCCAA and NWAC; {withC} with the head coach&rsquo;s direct email or phone. Contacts are read from each college&rsquo;s official athletics site, and every program page links its source. More sports&rsquo; coaching staffs are being added.</p>
+        <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-white/80">{schools} junior colleges and {programs.length} sport programs across the NJCAA, CCCAA and NWAC; {withC} with the head coach&rsquo;s direct email or phone. Contacts are read from each college&rsquo;s official athletics site, and every program page links its source. Where an official page lists no head coach yet, the program shows &ldquo;Not listed yet&rdquo;.</p>
         <div className="mt-6 flex flex-wrap gap-2">{bySport.map(({ s, n }) => <Link key={s.slug} href={`/${s.slug}`} className="chip !border-white/25 !bg-white/10 !text-white hover:!bg-white/20">{s.name} <span className="num ml-1 text-gold">{n}</span></Link>)}</div>
       </div></header>
       <div className="wrap pb-16 pt-2"><ProgramDirectory programs={programs} /></div>

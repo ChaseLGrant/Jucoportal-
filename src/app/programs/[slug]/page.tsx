@@ -6,7 +6,7 @@ import { prisma } from "@/lib/db";
 import { publicPlayerSelect, programCardSelect, schoolHref } from "@/lib/data";
 import { STATES, stateSlug } from "@/lib/geo";
 import { abs } from "@/lib/site";
-import { SPORT_LIST, sportOf, CORE_SPORTS } from "@/lib/sports";
+import { SPORT_LIST, sportOf } from "@/lib/sports";
 import { telHref } from "@/components/contact";
 import { PlayerCard } from "@/components/player-card";
 import { ProgramTable } from "@/components/program-table";
@@ -51,7 +51,6 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
     prisma.player.findMany({ where: { programId: { in: rows.map((r) => r.id) }, published: true }, select: publicPlayerSelect, orderBy: { updatedAt: "desc" } }),
     prisma.program.findMany({ where: { schoolSlug: { not: p.schoolSlug }, sport: p.sport, OR: [{ conferenceSlug: p.conferenceSlug || "__" }, { state: p.state || "__" }] }, select: programCardSelect, orderBy: { school: "asc" }, take: 12 }),
   ]);
-  const missing = CORE_SPORTS.filter((s) => !rows.some((r) => r.sport === s.slug));
   return (
     <article>
       <JsonLd data={[
@@ -154,9 +153,8 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
 
       <section className="wrap pb-12">
         <div className="rounded-xl border border-line bg-white p-6 md:p-8">
-          <p className="eyebrow">Other sports at {p.school}</p>
-          <p className="mt-2 max-w-2xl text-ink-2">Play {missing.slice(0, 4).map((s) => s.noun).join(", ")} or another sport here? List yourself and your sport&rsquo;s page appears on this school. Coaches: know the head coach? <span className="whitespace-nowrap">Use &ldquo;Report a change&rdquo; above.</span></p>
-          <div className="mt-4 flex flex-wrap gap-2">{missing.map((s) => <Link key={s.slug} href={`/join/player?program=${p.slug}&sport=${s.slug}`} className="chip hover:border-ink">{s.name}</Link>)}</div>
+          <p className="eyebrow">{rows.length} sport{rows.length === 1 ? "" : "s"} at {p.school}</p>
+          <p className="mt-2 max-w-2xl text-ink-2">This page lists the sports {p.school} sponsors, from the {p.association} team lists and the college&rsquo;s athletics site. Compete in a sport that&rsquo;s missing? <Link href={`/join/player?program=${p.slug}`} className="link">List yourself</Link> and it appears here. Coaches: know a head coach who changed? <span className="whitespace-nowrap">Use &ldquo;Report a change&rdquo; above.</span></p>
         </div>
       </section>
 
