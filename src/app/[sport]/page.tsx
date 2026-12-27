@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/db";
-import { publicPlayerSelect, siteCounts } from "@/lib/data";
+import { publicPlayerSelect, siteCounts, schoolHref } from "@/lib/data";
 import { SPORT_LIST, SPORTS, LEVELS, LEVEL_NAMES, isSport } from "@/lib/sports";
 import { STATES, stateSlug, levelSlug } from "@/lib/geo";
 import { abs } from "@/lib/site";
 import { PlayerCard } from "@/components/player-card";
+import { ProgramDirectory } from "@/components/program-directory";
 import { JsonLd } from "@/components/json-ld";
 import { Photo, SPORT_PHOTO } from "@/components/photo";
 
@@ -28,13 +29,14 @@ export default async function SportHub({ params }: { params: P }) {
   const s = (await params).sport;
   if (!isSport(s)) notFound();
   const sport = SPORTS[s];
-  const [counts, allSchools, latest, byState, byLevel, confs] = await Promise.all([
+  const [counts, allSchools, latest, byState, byLevel, confs, programs] = await Promise.all([
     siteCounts(s),
     prisma.program.findMany({ distinct: ["schoolSlug"], select: { schoolSlug: true } }).then((r) => r.length),
     prisma.player.findMany({ where: { published: true, sport: s }, select: publicPlayerSelect, orderBy: [{ featured: "desc" }, { createdAt: "desc" }], take: 6 }),
     prisma.program.groupBy({ by: ["state"], where: { sport: s }, _count: { _all: true }, orderBy: { _count: { state: "desc" } } }),
     prisma.program.groupBy({ by: ["division"], where: { sport: s }, _count: { _all: true } }),
     prisma.program.groupBy({ by: ["conference", "conferenceSlug"], where: { sport: s, conferenceSlug: { not: null } }, _count: { _all: true }, orderBy: { conference: "asc" } }),
+    prisma.program.findMany({ where: { sport: s }, select: { id: true, slug: true, schoolSlug: true, sport: true, school: true, city: true, state: true, division: true, conference: true, headCoachName: true, headCoachEmail: true, headCoachPhone: true, athleticsPhone: true }, orderBy: { school: "asc" } }),
   ]);
   const playerStates = await prisma.player.findMany({ where: { published: true, sport: s, program: { state: { not: null } } }, distinct: ["programId"], select: { program: { select: { state: true } } } });
   const states = Array.from(new Set([...byState.map((x) => x.state), ...playerStates.map((p) => p.program?.state)].filter((x): x is string => !!x && !!STATES[x])));
@@ -42,7 +44,8 @@ export default async function SportHub({ params }: { params: P }) {
   const others = SPORT_LIST.filter((x) => x.core && x.slug !== s);
   return (
     <>
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "CollectionPage", name: `JUCO ${sport.name}`, url: abs(`/${s}`), about: { "@type": "Thing", name: `Junior college ${sport.noun}` } }} />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "CollectionPage", name: `JUCO ${sport.name}`, url: abs(`/${s}`), about: { "@type": "Thing", name: `Junior college ${sport.noun}` },
+        ...(programs.length ? { mainEntity: { "@type": "ItemList", name: `JUCO ${sport.noun} programs`, numberOfItems: programs.length, itemListElement: programs.slice(0, 200).map((p, i) => ({ "@type": "ListItem", position: i + 1, url: abs(schoolHref(p, s)), name: `${p.school} ${sport.name}` })) } } : {}) }} />
       <section className="relative overflow-hidden bg-field text-white">
         <div className="absolute inset-0" aria-hidden><Photo k={SPORT_PHOTO[s] || "baseball-slide"} priority /></div>
         <div className="photo-wash" />
@@ -123,6 +126,14 @@ export default async function SportHub({ params }: { params: P }) {
           </div>
         </div>
       </section>
+
+      {programs.length > 0 && (
+        <section className="wrap py-16 md:py-20">
+          <Head kicker="Head coach directory" title={`Every JUCO ${sport.noun} head coach`} href={`/programs`} cta="Full directory" />
+          <p className="lede mt-4 max-w-2xl">{programs.length.toLocaleString()} programs that sponsor {sport.noun}. Names, emails and phone numbers come from each college&rsquo;s official athletics site; the source is linked on every program page.</p>
+          <ProgramDirectory programs={programs} initialSport={s} />
+        </section>
+      )}
 
       <section className="wrap py-14 md:py-16">
         <p className="eyebrow">Other sports</p>

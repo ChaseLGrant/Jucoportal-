@@ -1,4 +1,4 @@
-// Loads the public JUCO baseball program directory (prisma/data/programs.json).
+// Loads the public JUCO program directory: prisma/data/programs.json (baseball) and programs-sports.json (every other sport).
 // Inserts new programs; for existing ones fills only empty fields, so admin edits are never overwritten.
 // SEED_COACH_MODE=replace: also replaces the head-coach fields (name/title/email/phone/source) with the file's
 // values for every program,
@@ -11,7 +11,8 @@ type Row = Record<string, string | null>;
 const COACH = ["headCoachName", "headCoachTitle", "headCoachEmail", "headCoachPhone", "coachSourceUrl", "coachCheckedAt", "sourceNote"];
 
 async function main() {
-  const rows: Row[] = JSON.parse(readFileSync(new URL("./data/programs.json", import.meta.url), "utf8"));
+  const files = (process.env.SEED_FILES || "programs.json,programs-sports.json").split(",");
+  const rows: Row[] = files.flatMap((f) => JSON.parse(readFileSync(new URL(`./data/${f.trim()}`, import.meta.url), "utf8")));
   let created = 0, filled = 0;
   for (const r of rows) {
     // Baseball rows keep the school's slug as their row slug; other sports' rows are "<schoolSlug>-<sport>".

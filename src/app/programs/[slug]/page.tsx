@@ -6,7 +6,7 @@ import { prisma } from "@/lib/db";
 import { publicPlayerSelect, programCardSelect, schoolHref } from "@/lib/data";
 import { STATES, stateSlug } from "@/lib/geo";
 import { abs } from "@/lib/site";
-import { SPORT_LIST, sportOf, CORE_SPORTS } from "@/lib/sports";
+import { SPORT_LIST, sportOf } from "@/lib/sports";
 import { telHref } from "@/components/contact";
 import { PlayerCard } from "@/components/player-card";
 import { ProgramTable } from "@/components/program-table";
@@ -51,7 +51,6 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
     prisma.player.findMany({ where: { programId: { in: rows.map((r) => r.id) }, published: true }, select: publicPlayerSelect, orderBy: { updatedAt: "desc" } }),
     prisma.program.findMany({ where: { schoolSlug: { not: p.schoolSlug }, sport: p.sport, OR: [{ conferenceSlug: p.conferenceSlug || "__" }, { state: p.state || "__" }] }, select: programCardSelect, orderBy: { school: "asc" }, take: 12 }),
   ]);
-  const missing = CORE_SPORTS.filter((s) => !rows.some((r) => r.sport === s.slug));
   return (
     <article>
       <JsonLd data={[
@@ -139,6 +138,11 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
               <div className="min-w-0">
                 {list.length ? (
                   <div className="grid gap-4 md:grid-cols-2">{list.map((x) => <PlayerCard key={x.id} p={x} />)}</div>
+                ) : rows.length > 3 ? (
+                  <div className="flex flex-col gap-3 rounded-xl bg-paper-2 p-5 sm:flex-row sm:items-center sm:justify-between md:p-6">
+                    <p className="text-ink-2">No {s.noun} {s.athlete}s from {p.school} have listed yet.</p>
+                    <Link href={`/join/player?program=${r.slug}&sport=${s.slug}`} className="btn-gold shrink-0 self-start sm:self-auto">List yourself free <span aria-hidden>→</span></Link>
+                  </div>
                 ) : (
                   <div className="flex h-full flex-col justify-center gap-4 rounded-xl bg-paper-2 p-7 md:p-10">
                     <p className="font-display text-[26px] font-extrabold uppercase leading-[1.05] md:text-[30px]">Play {s.noun} at {p.school}?</p>
@@ -154,9 +158,8 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
 
       <section className="wrap pb-12">
         <div className="rounded-xl border border-line bg-white p-6 md:p-8">
-          <p className="eyebrow">Other sports at {p.school}</p>
-          <p className="mt-2 max-w-2xl text-ink-2">Play {missing.slice(0, 4).map((s) => s.noun).join(", ")} or another sport here? List yourself and your sport&rsquo;s page appears on this school. Coaches: know the head coach? <span className="whitespace-nowrap">Use &ldquo;Report a change&rdquo; above.</span></p>
-          <div className="mt-4 flex flex-wrap gap-2">{missing.map((s) => <Link key={s.slug} href={`/join/player?program=${p.slug}&sport=${s.slug}`} className="chip hover:border-ink">{s.name}</Link>)}</div>
+          <p className="eyebrow">{rows.length} sport{rows.length === 1 ? "" : "s"} at {p.school}</p>
+          <p className="mt-2 max-w-2xl text-ink-2">This page lists the sports {p.school} sponsors, from the {p.association} team lists and the college&rsquo;s athletics site. Compete in a sport that&rsquo;s missing? <Link href={`/join/player?program=${p.slug}`} className="link">List yourself</Link> and it appears here. Coaches: know a head coach who changed? <span className="whitespace-nowrap">Use &ldquo;Report a change&rdquo; above.</span></p>
         </div>
       </section>
 

@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/db";
-import { publicPlayerSelect, programCardSelect } from "@/lib/data";
+import { publicPlayerSelect, programCardSelect, schoolHref } from "@/lib/data";
 import { ProgramTable } from "./program-table";
+import { ProgramDirectory } from "./program-directory";
 import { PlayerCard } from "./player-card";
 import { JsonLd } from "./json-ld";
 import { abs } from "@/lib/site";
@@ -23,7 +24,7 @@ export async function GroupPage({ kicker, h1, intro, path, where, crumbs, relate
     <div>
       <JsonLd data={[
         { "@context": "https://schema.org", "@type": "CollectionPage", name: typeof h1 === "string" ? h1 : kicker, url: abs(path), description: intro,
-          mainEntity: { "@type": "ItemList", numberOfItems: programs.length, itemListElement: programs.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: abs(`/programs/${p.slug}`), name: `${p.school} ${sport ? sport.name : ""}`.trim() })) } },
+          mainEntity: { "@type": "ItemList", numberOfItems: programs.length, itemListElement: programs.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: abs(schoolHref(p, p.sport)), name: `${p.school} ${sport ? sport.name : ""}`.trim() })) } },
         { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [...crumbs, { name: kicker, href: path }].map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: abs(c.href) })) },
       ]} />
       <header className="bg-field text-white"><div className="wrap py-10 md:py-14">
@@ -51,7 +52,7 @@ export async function GroupPage({ kicker, h1, intro, path, where, crumbs, relate
       </section>
       <section className="mt-14">
         <h2 className="font-display text-[34px] font-extrabold uppercase leading-none">Programs &amp; head coach contacts</h2>
-        <div className="mt-6">{programs.length ? <ProgramTable programs={programs} showSport={!sport} /> : <p className="rounded-xl bg-paper-2 p-8 text-ink-2">{sport ? `The ${sport.noun} coach directory here is being built from official athletics sites.` : "No programs yet."} Every school is in the <Link href="/programs" className="link">full directory</Link>.</p>}</div>
+        <div className="mt-6">{programs.length ? (sport ? <ProgramTable programs={programs} /> : <ProgramDirectory programs={programs} />) : <p className="rounded-xl bg-paper-2 p-8 text-ink-2">{sport ? `The ${sport.noun} coach directory here is being built from official athletics sites.` : "No programs yet."} Every school is in the <Link href="/programs" className="link">full directory</Link>.</p>}</div>
       </section>
       {related && related.length > 0 && (
         <section className="mt-12 border-t border-line pt-6">

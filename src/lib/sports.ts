@@ -381,7 +381,7 @@ export function compValue(p: { measurables: unknown; stats: unknown }, sport: Sp
   return fd?.decimals === 3 && v >= 1 && v <= 1000 ? v / 1000 : v;
 }
 
-export const LEVELS = ["NJCAA D1", "NJCAA D2", "NJCAA D3", "CCCAA", "NWAC"] as const;
-export const LEVEL_NAMES: Record<string, string> = { "NJCAA D1": "NJCAA Division I", "NJCAA D2": "NJCAA Division II", "NJCAA D3": "NJCAA Division III", CCCAA: "California Community College (CCCAA)", NWAC: "Northwest Athletic Conference (NWAC)" };
+export const LEVELS = ["NJCAA D1", "NJCAA D2", "NJCAA D3", "NJCAA", "CCCAA", "NWAC"] as const;
+export const LEVEL_NAMES: Record<string, string> = { "NJCAA D1": "NJCAA Division I", "NJCAA D2": "NJCAA Division II", "NJCAA D3": "NJCAA Division III", NJCAA: "NJCAA (single division)", CCCAA: "California Community College (CCCAA)", NWAC: "Northwest Athletic Conference (NWAC)" };
 export const COACH_LEVELS = ["NCAA D1", "NCAA D2", "NCAA D3", "NAIA", "NJCAA", "Other"] as const;
 export const CLASS_YEARS = ["Freshman", "Sophomore", "Redshirt Freshman", "Redshirt Sophomore", "Third year"] as const;
