@@ -12,7 +12,8 @@ export async function POST(req: Request) {
   const kind = b.kind === "coach" ? "coach" : "player";
   const email = str(b.email, 200).toLowerCase();
   const password = str(b.password, 200);
-  const first = str(b.firstName, 60), last = str(b.lastName, 60);
+  const full = str(b.name, 120);
+  const first = str(b.firstName, 60) || full.split(/\s+/)[0] || "", last = str(b.lastName, 60) || full.split(/\s+/).slice(1).join(" ").slice(0, 60);
   if (!first || !last) return bad("Add your first and last name.");
   if (!emailOk(email)) return bad("That email doesn't look right.");
   if (password.length < 8) return bad("Use at least 8 characters for your password.");

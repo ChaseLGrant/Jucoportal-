@@ -48,20 +48,20 @@ export default async function PlayersPage({ searchParams }: { searchParams: SP }
   const sorts: [string, string][] = [["", "Newest"], ...(sport?.sorts || []).map((s) => [s.key, s.label] as [string, string]), ["gpa", "GPA"], ["name", "Name"]];
 
   return (
-    <div className="wrap py-10 md:py-14">
-      <header className="border-b border-ink pb-6">
-        <p className="eyebrow">The board · {sport ? sport.name : "All sports"}</p>
-        <h1 className="h-display mt-3 text-5xl md:text-7xl">{sport ? <>JUCO {sport.name.toLowerCase()} <span className="italic">{sport.athlete}s</span></> : <>Available JUCO <span className="italic">athletes</span></>}</h1>
-        <p className="mt-3 text-ink-2"><span className="num">{total}</span> {total === 1 ? "athlete" : "athletes"}{active.length ? " match your filters" : " listed"}.</p>
+    <div>
+      <header className="bg-field text-white"><div className="wrap pb-8 pt-12 md:pt-16">
+        <p className="eyebrow-light">The board · {sport ? sport.name : "All sports"}</p>
+        <h1 className="h-display mt-3 text-[clamp(46px,7vw,92px)]">{sport ? <>JUCO {sport.name.toLowerCase()} <span className="italic text-gold">{sport.athlete}s</span></> : <>Available JUCO <span className="italic text-gold">athletes</span></>}</h1>
+        <p className="mt-3 text-white/80"><span className="num text-white">{total}</span> {total === 1 ? "athlete" : "athletes"}{active.length ? " match your filters" : " listed"}.</p>
         <nav aria-label="Sport" className="-mx-1 mt-5 flex gap-1.5 overflow-x-auto px-1 pb-1">
-          <Link href="/players" className={`chip shrink-0 ${!sport ? "!border-ink !bg-ink !text-paper" : "hover:border-ink"}`}>All sports</Link>
+          <Link href="/players" className={`chip shrink-0 ${!sport ? "!border-gold !bg-gold !text-field" : "!border-white/25 !bg-white/10 !text-white hover:!bg-white/20"}`}>All sports</Link>
           {SPORT_LIST.filter((s) => s.core || s.slug === sport?.slug).map((s) => (
-            <Link key={s.slug} href={`/players?sport=${s.slug}`} className={`chip shrink-0 ${sport?.slug === s.slug ? "!border-ink !bg-ink !text-paper" : "hover:border-ink"}`}>{s.name}</Link>
+            <Link key={s.slug} href={`/players?sport=${s.slug}`} className={`chip shrink-0 ${sport?.slug === s.slug ? "!border-gold !bg-gold !text-field" : "!border-white/25 !bg-white/10 !text-white hover:!bg-white/20"}`}>{s.name}</Link>
           ))}
         </nav>
-      </header>
+      </div></header>
 
-      <div className="mt-8 grid gap-10 lg:grid-cols-[280px_1fr]">
+      <div className="wrap grid gap-10 pb-20 pt-8 lg:grid-cols-[280px_1fr]">
         <aside>
           <FilterDrawer count={active.length}>
             <form method="get" action="/players" className="mt-4 space-y-5 lg:mt-0">
@@ -128,17 +128,17 @@ export default async function PlayersPage({ searchParams }: { searchParams: SP }
             <div className="flex flex-wrap items-center gap-1 font-display text-[13px] font-semibold uppercase tracking-label text-ink-3">
               Sort:
               {sorts.map(([v, l]) => (
-                <Link key={v} href={qs({ sort: v || undefined, page: undefined })} className={`rounded-full px-2.5 py-1 ${(f.sort || "") === v ? "bg-ink text-paper" : "hover:text-ink"}`}>{l}</Link>
+                <Link key={v} href={qs({ sort: v || undefined, page: undefined })} className={`rounded-full px-2.5 py-1 ${(f.sort || "") === v ? "bg-field text-white" : "hover:text-ink"}`}>{l}</Link>
               ))}
             </div>
           </div>
           {players.length ? (
             <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">{players.map((p) => <PlayerCard key={p.id} p={p} showSport={!sport} />)}</div>
           ) : (
-            <div className="rounded-2xl border border-dashed border-ink/30 p-10 text-center">
-              <p className="font-display font-bold text-3xl">No {sport ? `${sport.noun} ${sport.athlete}s` : "athletes"} match yet.</p>
+            <div className="rounded-xl bg-paper-2 p-8 text-center md:p-12">
+              <p className="font-display text-3xl font-extrabold uppercase">No {sport ? `${sport.noun} ${sport.athlete}s` : "athletes"} match yet.</p>
               <p className="mx-auto mt-2 max-w-md text-ink-2">Loosen a filter, or check back. New JUCO athletes list every day. You can also go straight to the source in the <Link href="/programs" className="link">program directory</Link>.</p>
-              <Link href={`/join/player${sport ? `?sport=${sport.slug}` : ""}`} className="btn-ink mt-6">JUCO athletes: list free</Link>
+              <Link href={`/join/player${sport ? `?sport=${sport.slug}` : ""}`} className="btn-gold mt-6">JUCO athletes: list free</Link>
             </div>
           )}
           {pages > 1 && (

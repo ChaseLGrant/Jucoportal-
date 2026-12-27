@@ -14,6 +14,11 @@ const nextConfig = {
   async headers() {
     return [
       { source: "/(dashboard|admin|login)(.*)", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+      // Share-card images are for social previews, not search results.
+      { source: "/:path*/opengraph-image(.*)", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
+      { source: "/opengraph-image(.*)", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
+      { source: "/:path*/twitter-image(.*)", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
+      { source: "/twitter-image(.*)", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
       { source: "/:path*", headers: [
         { key: "X-Content-Type-Options", value: "nosniff" },
         { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },

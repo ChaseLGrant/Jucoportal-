@@ -12,6 +12,7 @@ import { PlayerCard } from "@/components/player-card";
 import { ProgramTable } from "@/components/program-table";
 import { ReportChange } from "@/components/report-change";
 import { JsonLd } from "@/components/json-ld";
+import { SchoolLogo, hasLogo } from "@/components/school-logo";
 
 export const revalidate = 3600;
 export const dynamicParams = true;
@@ -55,7 +56,7 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
     <article>
       <JsonLd data={[
         { "@context": "https://schema.org", "@type": "CollegeOrUniversity", name: p.school, url: abs(`/programs/${p.schoolSlug}`), ...(p.website ? { sameAs: p.website } : {}),
-          ...(p.logoUrl ? { logo: p.logoUrl } : {}),
+          ...(hasLogo(p.schoolSlug) ? { logo: abs(`/logos/${p.schoolSlug}.webp`) } : {}),
           ...(p.city || p.state ? { address: { "@type": "PostalAddress", addressLocality: p.city || undefined, addressRegion: p.state || undefined, addressCountry: p.state === "BC" ? "CA" : "US" } } : {}),
           subOrganization: rows.map((r) => { const s = sportOf(r.sport); return {
             "@type": "SportsTeam", name: `${r.school} ${s.name}`, sport: s.name, url: abs(schoolHref(r, r.sport)),
@@ -68,23 +69,26 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
           ...(p.state ? [{ "@type": "ListItem", position: 2, name: STATES[p.state] || p.state, item: abs(`/states/${stateSlug(p.state)}`) }] : []),
           { "@type": "ListItem", position: p.state ? 3 : 2, name: p.school, item: abs(`/programs/${p.schoolSlug}`) }] },
       ]} />
-      <header className="border-b border-ink">
+      <header className="bg-field text-white">
         <div className="wrap py-8 md:py-12">
-          <nav className="font-display text-[13px] font-semibold uppercase tracking-label text-ink-3" aria-label="Breadcrumb">
-            <Link href="/programs" className="hover:text-ink">Programs</Link>
-            {p.state && <> / <Link href={`/states/${stateSlug(p.state)}`} className="hover:text-ink">{STATES[p.state] || p.state}</Link></>}
+          <nav className="font-display text-[14px] font-semibold uppercase tracking-label text-white/65" aria-label="Breadcrumb">
+            <Link href="/programs" className="hover:text-white">JUCO directory</Link>
+            {p.state && <> / <Link href={`/states/${stateSlug(p.state)}`} className="hover:text-white">{STATES[p.state] || p.state}</Link></>}
           </nav>
-          <div className="mt-6 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <div>
-              <p className="eyebrow">{p.association}{p.nickname ? ` · ${p.nickname}` : ""}{p.city || p.state ? ` · ${[p.city, p.state].filter(Boolean).join(", ")}` : ""}</p>
-              <h1 className="h-display mt-4 text-[clamp(40px,6.5vw,88px)]">{p.school}</h1>
+          <div className="mt-6 flex flex-col gap-6 md:flex-row md:items-center md:gap-8">
+            <SchoolLogo slug={p.schoolSlug} name={p.school} size={112} className="!rounded-2xl" />
+            <div className="min-w-0">
+              <p className="eyebrow-light">{p.association}{p.nickname ? ` · ${p.nickname}` : ""}{p.city || p.state ? ` · ${[p.city, p.state].filter(Boolean).join(", ")}` : ""}</p>
+              <h1 className="h-display mt-3 text-[clamp(40px,6.5vw,84px)]">{p.school}</h1>
+              <p className="mt-4 max-w-2xl text-[16px] leading-relaxed text-white/80">
+                {p.school} is {/^[AEIOU]/.test(p.association) ? "an" : "a"} {p.association} junior college{p.city ? ` in ${p.city}` : ""}{p.state ? `, ${STATES[p.state] || p.state}` : ""}{p.conference ? `, competing in the ${p.conference}` : ""}.
+                {" "}{rows.filter((r) => r.headCoachName).length ? `Head coach contacts for ${rows.filter((r) => r.headCoachName).map((r) => sportOf(r.sport).noun).join(", ")} come from the college's official athletics site.` : "Head coach contacts are being added from the college's official athletics site."}
+              </p>
               <div className="mt-5 flex flex-wrap gap-2">
-                {rows.map((r) => <a key={r.sport} href={`#${r.sport}`} className="chip hover:border-ink">{sportOf(r.sport).name}</a>)}
+                {rows.map((r) => <a key={r.sport} href={`#${r.sport}`} className="chip !border-white/25 !bg-white/10 !text-white hover:!bg-white/20">{sportOf(r.sport).name}</a>)}
+                {p.athleticsUrl && <a href={p.athleticsUrl} target="_blank" rel="noopener" className="chip !border-white/25 !bg-transparent !text-white/85 hover:!text-white">Official athletics site ↗</a>}
+                {p.website && <a href={p.website} target="_blank" rel="noopener" className="chip !border-white/25 !bg-transparent !text-white/85 hover:!text-white">College website ↗</a>}
               </div>
-            </div>
-            <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm md:justify-end">
-              {p.athleticsUrl && <a href={p.athleticsUrl} target="_blank" rel="noopener" className="link">Official athletics site ↗</a>}
-              {p.website && <a href={p.website} target="_blank" rel="noopener" className="link">College website ↗</a>}
             </div>
           </div>
         </div>
@@ -96,11 +100,11 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
         const phone = r.headCoachPhone || r.athleticsPhone;
         const checked = r.coachCheckedAt ? new Date(r.coachCheckedAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "America/Los_Angeles" }) : null;
         return (
-          <section key={r.id} id={r.sport} className="wrap scroll-mt-20 py-12">
-            <div className="flex flex-col justify-between gap-3 border-t border-ink pt-5 sm:flex-row sm:items-end">
+          <section key={r.id} id={r.sport} className="wrap scroll-mt-20 py-12 md:py-16">
+            <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
               <div>
                 <p className="eyebrow">{[r.division, r.conference && !r.conference.startsWith(r.division) ? r.conference : null].filter(Boolean).join(" · ")}</p>
-                <h2 className="h-display mt-2 text-4xl md:text-5xl">{s.name}</h2>
+                <h2 className="h-section mt-2">{p.school.replace(/ (Community |Junior )?College$/, "")} {s.name}</h2>
               </div>
               <div className="flex flex-wrap gap-2 text-sm">
                 <Link href={`/${s.slug}`} className="chip hover:border-ink">JUCO {s.noun}</Link>
@@ -109,24 +113,24 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
               </div>
             </div>
             <div className="mt-6 grid gap-6 lg:grid-cols-[380px_1fr]">
-              <div className="self-start rounded-2xl bg-field p-6 text-paper md:p-7">
-                <p className="eyebrow !text-paper/60">Head {s.name.toLowerCase()} coach</p>
+              <div className="self-start rounded-xl border-t-4 border-gold bg-field p-6 text-white md:p-7">
+                <p className="eyebrow-light">Head {s.name.toLowerCase()} coach</p>
                 {r.headCoachName ? (
                   <>
-                    <p className="mt-2 font-display font-bold text-[34px] leading-tight">{r.headCoachName}</p>
-                    {r.headCoachTitle && <p className="mt-1 text-paper/70">{r.headCoachTitle}</p>}
+                    <p className="mt-2 font-display text-[36px] font-extrabold uppercase leading-none">{r.headCoachName}</p>
+                    {r.headCoachTitle && <p className="mt-1 text-white/70">{r.headCoachTitle}</p>}
                     <dl className="mt-5 space-y-1.5 font-sans text-[15px] font-medium tabular-nums">
-                      {r.headCoachPhone && <div className="flex gap-3"><dt className="w-14 text-paper/50">Phone</dt><dd>{r.headCoachPhone}</dd></div>}
-                      {r.headCoachEmail && <div className="flex gap-3"><dt className="w-14 text-paper/50">Email</dt><dd className="break-all">{r.headCoachEmail}</dd></div>}
-                      {!r.headCoachPhone && r.athleticsPhone && <div className="flex gap-3"><dt className="w-14 text-paper/50">Office</dt><dd>{r.athleticsPhone}</dd></div>}
+                      {r.headCoachPhone && <div className="flex gap-3"><dt className="w-14 text-white/50">Phone</dt><dd>{r.headCoachPhone}</dd></div>}
+                      {r.headCoachEmail && <div className="flex gap-3"><dt className="w-14 text-white/50">Email</dt><dd className="break-all">{r.headCoachEmail}</dd></div>}
+                      {!r.headCoachPhone && r.athleticsPhone && <div className="flex gap-3"><dt className="w-14 text-white/50">Office</dt><dd>{r.athleticsPhone}</dd></div>}
                     </dl>
                   </>
                 ) : <p className="mt-2 font-display font-bold text-2xl leading-snug">Not listed on the portal yet.{r.athleticsPhone ? " The athletics office can connect you." : ""}</p>}
                 <div className="mt-6 flex flex-wrap gap-2">
-                  {phone && <a href={telHref(phone)} className="btn bg-paper text-ink hover:bg-white">Call {r.headCoachPhone ? "coach" : "athletics office"}</a>}
-                  {r.headCoachEmail && <a href={`mailto:${r.headCoachEmail}`} className="btn border border-paper/50 text-paper hover:bg-paper hover:text-ink">Email coach</a>}
+                  {phone && <a href={telHref(phone)} className="btn-gold">Call {r.headCoachPhone ? "coach" : "athletics office"}</a>}
+                  {r.headCoachEmail && <a href={`mailto:${r.headCoachEmail}`} className="btn-ghost-light">Email coach</a>}
                 </div>
-                <p className="mt-6 text-[12px] leading-relaxed text-paper/55">
+                <p className="mt-6 text-[12px] leading-relaxed text-white/55">
                   {r.coachSourceUrl ? <>Source: <a href={r.coachSourceUrl} target="_blank" rel="noopener nofollow" className="underline">official staff page</a>{checked ? `, checked ${checked}` : ""}. </> : null}
                   Coaching staffs change.
                 </p>
@@ -136,9 +140,10 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
                 {list.length ? (
                   <div className="grid gap-4 md:grid-cols-2">{list.map((x) => <PlayerCard key={x.id} p={x} />)}</div>
                 ) : (
-                  <div className="flex h-full flex-col justify-center gap-4 rounded-2xl border border-dashed border-ink/30 p-8">
+                  <div className="flex h-full flex-col justify-center gap-4 rounded-xl bg-paper-2 p-7 md:p-10">
+                    <p className="font-display text-[26px] font-extrabold uppercase leading-[1.05] md:text-[30px]">Play {s.noun} at {p.school}?</p>
                     <p className="max-w-xl text-ink-2">No {p.school} {s.noun} {s.athlete}s have listed yet. Compete here? Get in front of four-year coaches in two minutes.</p>
-                    <Link href={`/join/player?program=${r.slug}&sport=${s.slug}`} className="btn-ink self-start">List yourself free</Link>
+                    <Link href={`/join/player?program=${r.slug}&sport=${s.slug}`} className="btn-gold self-start">List yourself free <span aria-hidden>→</span></Link>
                   </div>
                 )}
               </div>
@@ -148,7 +153,7 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
       })}
 
       <section className="wrap pb-12">
-        <div className="rounded-2xl border border-line bg-paper-2/60 p-6 md:p-8">
+        <div className="rounded-xl border border-line bg-white p-6 md:p-8">
           <p className="eyebrow">Other sports at {p.school}</p>
           <p className="mt-2 max-w-2xl text-ink-2">Play {missing.slice(0, 4).map((s) => s.noun).join(", ")} or another sport here? List yourself and your sport&rsquo;s page appears on this school. Coaches: know the head coach? <span className="whitespace-nowrap">Use &ldquo;Report a change&rdquo; above.</span></p>
           <div className="mt-4 flex flex-wrap gap-2">{missing.map((s) => <Link key={s.slug} href={`/join/player?program=${p.slug}&sport=${s.slug}`} className="chip hover:border-ink">{s.name}</Link>)}</div>
@@ -156,10 +161,10 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
       </section>
 
       {neighbors.length > 0 && (
-        <section className="wrap pb-6">
-          <div className="border-t border-ink pt-5">
+        <section className="wrap pb-16">
+          <div>
             <p className="eyebrow">Nearby · {sportOf(p.sport).name}</p>
-            <h2 className="h-display mt-2 text-4xl">More programs {p.conference ? `in ${p.conference}` : p.state ? `in ${STATES[p.state]}` : ""}</h2>
+            <h2 className="h-section mt-2">More programs {p.conference ? `in ${p.conference}` : p.state ? `in ${STATES[p.state]}` : ""}</h2>
           </div>
           <div className="mt-6"><ProgramTable programs={neighbors} /></div>
           <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">

@@ -16,22 +16,22 @@ export default async function SportsIndex() {
   ]);
   const n = (rows: { sport: string; _count: { _all: number } }[], s: string) => rows.find((r) => r.sport === s)?._count._all || 0;
   return (
-    <div className="wrap py-10 md:py-14">
-      <header className="border-b border-ink pb-6">
-        <p className="eyebrow">Browse by sport</p>
-        <h1 className="h-display mt-3 text-5xl md:text-7xl">Every JUCO sport. <span className="italic">One portal.</span></h1>
-        <p className="mt-4 max-w-2xl text-ink-2">Pick a sport to see its athletes on the board, the head coaches&rsquo; direct lines, and pages by state, level and conference.</p>
-      </header>
-      <ul className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+    <div>
+      <header className="bg-field text-white"><div className="wrap py-12 md:py-16">
+        <p className="eyebrow-light">Browse by sport</p>
+        <h1 className="h-display mt-3 text-[clamp(46px,7vw,92px)]">Every JUCO sport. <span className="italic text-gold">One portal.</span></h1>
+        <p className="mt-4 max-w-2xl text-[17px] text-white/80">Pick a sport to see its athletes on the board, the head coaches&rsquo; direct lines, and pages by state, level and conference.</p>
+      </div></header>
+      <div className="wrap py-12 md:py-16"><ul className="grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
         {SPORT_LIST.map((s) => (
-          <li key={s.slug} className="bg-[#FBF9F4]">
-            <Link href={`/${s.slug}`} className="group flex h-full flex-col justify-between gap-6 p-6 hover:bg-paper">
-              <span className="font-display font-bold text-3xl leading-tight group-hover:text-field">{s.name}</span>
+          <li key={s.slug} className="bg-white">
+            <Link href={`/${s.slug}`} className="group flex h-full flex-col justify-between gap-6 p-6 hover:bg-paper-2">
+              <span className="font-display text-3xl font-extrabold uppercase leading-none group-hover:text-field">{s.name}</span>
               <span className="font-display text-[13px] font-semibold uppercase tracking-label text-ink-3">{[n(players, s.slug) ? `${n(players, s.slug)} ${s.athlete}${n(players, s.slug) === 1 ? "" : "s"}` : "Board open", n(programs, s.slug) ? `${n(programs, s.slug)} program${n(programs, s.slug) === 1 ? "" : "s"}` : null].filter(Boolean).join(" · ")}</span>
             </Link>
           </li>
         ))}
-      </ul>
+      </ul></div>
     </div>
   );
 }

@@ -39,7 +39,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
           <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-4">
             {[["Players", players, `+${players7} this week`], ["College coaches", coaches, `+${coaches7} this week`], ["Saved to boards", shortlists, "shortlist adds"], ["Profile views", views._sum.views || 0, "all time"],
               ["Programs", programs, "in directory"], ["Head coach named", withName, `${Math.round((withName / Math.max(programs, 1)) * 100)}% coverage`], ["Coach email", withEmail, `${Math.round((withEmail / Math.max(programs, 1)) * 100)}%`], ["Coach phone", withPhone, `${Math.round((withPhone / Math.max(programs, 1)) * 100)}%`]].map(([l, n, sub]) => (
-              <div key={l as string} className="bg-[#FBF9F4] p-5"><p className="eyebrow">{l}</p><p className="num mt-2 text-4xl">{(n as number).toLocaleString()}</p><p className="text-[13px] text-ink-3">{sub}</p></div>
+              <div key={l as string} className="bg-white p-5"><p className="eyebrow">{l}</p><p className="num mt-2 text-4xl">{(n as number).toLocaleString()}</p><p className="text-[13px] text-ink-3">{sub}</p></div>
             ))}
           </div>
           <div className="flex flex-wrap gap-2">
@@ -66,7 +66,7 @@ async function PlayersTab({ q }: { q: string }) {
   return (
     <div className="mt-8">
       <form className="mb-4 flex max-w-md gap-2"><input type="hidden" name="tab" value="players" /><input name="q" defaultValue={q} className="input" placeholder="Search name or email" /><button className="btn-ink">Go</button></form>
-      <ul className="divide-y divide-line rounded-2xl border border-line bg-[#FBF9F4]">
+      <ul className="divide-y divide-line rounded-2xl border border-line bg-white">
         {rows.map((p) => (
           <li key={p.id} className="flex flex-col gap-2 p-4 md:flex-row md:items-center md:justify-between">
             <div className="min-w-0">
@@ -89,7 +89,7 @@ async function PlayersTab({ q }: { q: string }) {
 async function CoachesTab() {
   const rows = await prisma.user.findMany({ where: { role: "COACH" }, include: { coach: true, _count: { select: { shortlist: true } } }, orderBy: { createdAt: "desc" }, take: 300 });
   return (
-    <ul className="mt-8 divide-y divide-line rounded-2xl border border-line bg-[#FBF9F4]">
+    <ul className="mt-8 divide-y divide-line rounded-2xl border border-line bg-white">
       {rows.map((u) => (
         <li key={u.id} className="flex flex-col gap-2 p-4 md:flex-row md:items-center md:justify-between">
           <div><p className="font-display font-bold text-lg">{u.name}{u.isTest && <span className="chip ml-2">test</span>}</p>
@@ -116,7 +116,7 @@ async function ProgramsTab({ q, sport }: { q: string; sport: string }) {
           <Link key={s.slug} href={`/admin?tab=programs&sport=${s.slug}`} className={`chip ${sport === s.slug ? "!border-ink" : ""}`}>{s.name} · {b._count.headCoachName}/{b._count._all} coaches</Link>); })}
       </div>
       <form className="mb-4 flex max-w-md gap-2"><input type="hidden" name="tab" value="programs" />{sport && <input type="hidden" name="sport" value={sport} />}<input name="q" defaultValue={q} className="input" placeholder="Find a school" /><button className="btn-ink">Go</button></form>
-      <ul className="divide-y divide-line rounded-2xl border border-line bg-[#FBF9F4]">
+      <ul className="divide-y divide-line rounded-2xl border border-line bg-white">
         {rows.map((p) => (
           <li key={p.id} className="p-4">
             <div className="flex flex-col justify-between gap-2 md:flex-row md:items-center">
