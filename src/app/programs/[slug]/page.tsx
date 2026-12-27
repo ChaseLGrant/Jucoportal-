@@ -138,6 +138,11 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
               <div className="min-w-0">
                 {list.length ? (
                   <div className="grid gap-4 md:grid-cols-2">{list.map((x) => <PlayerCard key={x.id} p={x} />)}</div>
+                ) : rows.length > 3 ? (
+                  <div className="flex flex-col gap-3 rounded-xl bg-paper-2 p-5 sm:flex-row sm:items-center sm:justify-between md:p-6">
+                    <p className="text-ink-2">No {s.noun} {s.athlete}s from {p.school} have listed yet.</p>
+                    <Link href={`/join/player?program=${r.slug}&sport=${s.slug}`} className="btn-gold shrink-0 self-start sm:self-auto">List yourself free <span aria-hidden>→</span></Link>
+                  </div>
                 ) : (
                   <div className="flex h-full flex-col justify-center gap-4 rounded-xl bg-paper-2 p-7 md:p-10">
                     <p className="font-display text-[26px] font-extrabold uppercase leading-[1.05] md:text-[30px]">Play {s.noun} at {p.school}?</p>
